@@ -1,0 +1,51 @@
+{
+  "delta_dm": 0.29599999999999227,
+  "ref_freq_MHz": 1498.75,
+  "dm_delay_const_ms_GHz2": 4.148808,
+  "dt_us": 32.768,
+  "edge_handling": "NaN (linear-interp fractional shift; trailing edge NaN)",
+  "channel_order": "descending, row0=1498.75 MHz (fch1)",
+  "delay_ms_max_bottom_of_band": 0.16749700854141403,
+  "delay_samples_max": 5.1116030438663955,
+  "intra_channel_smearing_diff_us": 0.0332436179381386,
+  "files": [
+    {
+      "input": "/Users/jakobfaber/Data/Faber2026/dsa110/DSA_bursts/chromatica_dsa_I_272_368_2500b_cntr_bpc.npy",
+      "input_sha256": "93658a33b0facbc3f753480ea48d216b572cc2e0f8b7adaf7f61b92fdd7fe533",
+      "input_dtype": "float64",
+      "output": "/Users/jakobfaber/Data/Faber2026/dsa110/DSA_bursts/chromatica_dsa_I_272_664_2500b_cntr_bpc.npy",
+      "output_sha256": "e7d37a19e667e12558e0420af2f2591bc0e54af5efc574175bb1bdd55a70750e",
+      "snr_proxy_before": 26.091073840599243,
+      "snr_proxy_after": 31.547497161494793,
+      "subband_lags_before_samples": [
+        3,
+        3,
+        5
+      ],
+      "subband_lags_after_samples": [
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "input": "/Users/jakobfaber/Data/Faber2026/dsa110/DSA_bursts/uncorrected/chromatica_I_272_368_2500b.npy",
+      "input_sha256": "68c8f347a963af9d0ac8c9a62de92beadfe76cbb64112d91516255fb5d6a95be",
+      "input_dtype": "float64",
+      "output": "/Users/jakobfaber/Data/Faber2026/dsa110/DSA_bursts/uncorrected/chromatica_I_272_664_2500b.npy",
+      "output_sha256": "540453967058d10a3620549b6f9629edb5c1e7bf3e22f1cc8ab41d9b9028ee8d",
+      "snr_proxy_before": 26.23447117119534,
+      "snr_proxy_after": 31.27217049544301,
+      "subband_lags_before_samples": [
+        2,
+        3,
+        5
+      ],
+      "subband_lags_after_samples": [
+        -1,
+        1,
+        0
+      ]
+    }
+  ]
+}

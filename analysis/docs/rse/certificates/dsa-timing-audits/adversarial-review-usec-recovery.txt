@@ -1,0 +1,1627 @@
+Reading additional input from stdin...
+OpenAI Codex v0.145.0
+--------
+workdir: /Users/jakobfaber/Data/Faber2026/review
+model: gpt-5.6-sol
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: medium
+reasoning summaries: auto
+session id: 019fa553-1100-7a53-8b83-53090f10c81e
+--------
+user
+Adversarial review of a timing-recovery claim; try to REFUTE it. Claim: DSA-110 T2 trigger MJDs can be corrected to ~µs by T_exact = mjds_T2 + (elapsed_exact - round6(elapsed_exact))/86400, where elapsed_exact = (specnum/4 + 1907) * 131.072e-6 s and round6 = C++ default 6-significant-digit ostream serialization. Basis: dsa110-T2 cluster_heimdall.py@4ac0fa0 line 73 builds mjds = ret_time + heimdall_serialized_elapsed/86400, offset=1907 downsample=4; dsa110-mbheimdall pipeline.cu@ec8a258 lines 814-815 stream samp_idx and samp_idx*dt with default precision. Files: ~/Data/Faber2026/review/dsa-origin-metadata-20260727/trigger_mjd_microsecond_recovery.json (12 bursts, corrections -4.7..+4.6 ms) and dsastorage_capture.json (raw T2 records). Attack angles: (1) is heimdall dt really 131.072 us for these observations (check dsa110-mbheimdall/T2 configs), (2) does T2 read the serialized text column or the integer itime, (3) C++ %g vs setprecision rounding mode mismatches vs Python Decimal prec=6, (4) is samp_idx in the socket stream the same quantity T2 calls itime and uses in specnum=(itime-1907)*4, (5) gulp/first_idx offsets that would break elapsed=itime*dt, (6) float64 error accumulation in T2's mjds construction, (7) any era-dependence 2022-2024 across the 12 bursts (pinned commit was Feb 2022; casey is Feb 2024 - check whether offset/downsample/dt or serialization changed in dsa110-T2 and mbheimdall history between 2022-02 and 2024-03). Verdict per angle: REFUTED / SURVIVES / UNRESOLVED, with code citations. Print the full verdict to stdout.
+hook: SessionStart
+hook: SessionStart
+hook: SessionStart
+hook: SessionStart Completed
+hook: SessionStart Completed
+hook: SessionStart Completed
+hook: UserPromptSubmit
+hook: UserPromptSubmit
+hook: UserPromptSubmit Completed
+hook: UserPromptSubmit Completed
+**Planning local file and git history investigation**
+codex
+I’ll treat the formula as guilty until proven innocent: trace the exact producer→socket→T2 path, inspect configuration and history through March 2024, and independently test the numeric serialization/reconstruction assumptions against the 12 raw records. I’ll label every attack angle REFUTED, SURVIVES, or UNRESOLVED and cite commit-pinned code.
+mcp: repowire/set_description started
+mcp: repowire/set_description (completed)
+hook: PostToolUse
+hook: PostToolUse Completed
+mcp: repowire/list_peers started
+mcp: repowire/list_peers (completed)
+hook: PostToolUse
+hook: PostToolUse Completed
+mcp: repowire/ask started
+mcp: repowire/ask (failed)
+mcp: repowire/ask started
+mcp: repowire/ask (completed)
+hook: PostToolUse
+hook: PostToolUse Completed
+**Preparing to inspect shell cwd and memory registry**
+exec
+/bin/zsh -lc 'rg -n -i "T2|trigger MJD|heimdall|microsecond|arrival.*time|dsastorage" /Users/jakobfaber/.codex/memories/MEMORY.md | head -80' in /Users/jakobfaber/Data/Faber2026/review
+ succeeded in 198ms:
+3:scope: use before treating Faber2026 CHIME/DSA inputs, per-burst DMs, arrival times, or manuscript-facing products as authoritative; also routes the same-day documentation/peer coordination context without confusing it for scientific approval.
+16:- `/data/Faber2026/data/`, `chime-frb`, `singlebeam_<id>.h5`, `dsa-110`, `_dev_polcal_I.fil`, Stokes I, polcal, JSON sidecar, h17, h23, dsastorage, MJD, TOA, nominal DM, `fd`, `Command 'fd' not found`
+50:- when data hygiene competed with science readiness, the user redirected to “data quality, high priority, and science-ready native-resolution outputs” -> prioritize DM fitting and fully understood time axes (native resolution, absolute UTC, arrival-time MJD precision) before upchannelization/autocorrelation or downstream scintillation. [Task 2]
+58:- Treat `pipeline/configs/bursts.yaml` source-of-truth language as unsafe until its adopted-DM values and provenance labels have passed the fail-loud checks. `.fil` headers do not establish DM and have limited `tstart` precision; origin candidate JSONs remain needed for authoritative trigger MJD/DM. [Task 2] [chronicle memory]
+64:- Symptom: `ssh h23` from h17 reports `Could not resolve hostname` or `ssh dsastorage` closes during forwarding -> cause: that hop/path is unavailable, not proof that upstream metadata does not exist -> fix: retry through the intended direct local aliases or an authorized path; preserve missing sidecars as unresolved provenance meanwhile. [Task 1][Task 2]
+77:- rollout_summaries/2026-07-27T04-10-58-wA7F-repowire_health_roundtrip_ack_checks.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/Faber2026, rollout_path=/Users/jakobfaber/.codex/sessions/2026/07/26/rollout-2026-07-26T21-10-58-019fa1c4-d10e-7460-927e-159ab6c6925b.jsonl, updated_at=2026-07-27T05:30:31+00:00, thread_id=019fa1c4-d10e-7460-927e-159ab6c6925b, structured answer, retrying ack, and bare ack succeeded)
+87:- rollout_summaries/2026-07-27T05-55-37-ehGE-repowire_bidirectional_delivery_check.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/Faber2026, rollout_path=/Users/jakobfaber/.codex/sessions/2026/07/26/rollout-2026-07-26T22-55-37-019fa224-a2d8-72a2-9eee-3a4d69e43aa8.jsonl, updated_at=2026-07-27T05:56:33+00:00, thread_id=019fa224-a2d8-72a2-9eee-3a4d69e43aa8, receipt-confirmed full bidirectional delivery)
+120:- extensions/chronicle/resources/2026-07-26T23-23-00-RvaW-10min-memory-summary.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/Faber2026-analysis, rollout_path=/Users/jakobfaber/.codex/memories/extensions/chronicle/resources/2026-07-26T23-23-00-RvaW-10min-memory-summary.md, updated_at=2026-07-26T23:23:00+00:00, thread_id=None, [chronicle memory]; 24-file raw-input freeze and superseded tickets)
+121:- extensions/chronicle/resources/2026-07-26T23-33-00-aIfb-10min-memory-summary.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/Faber2026-analysis, rollout_path=/Users/jakobfaber/.codex/memories/extensions/chronicle/resources/2026-07-26T23-33-00-aIfb-10min-memory-summary.md, updated_at=2026-07-26T23:33:00+00:00, thread_id=None, [chronicle memory]; accepted raw-set chronology)
+131:- extensions/chronicle/resources/2026-07-26T23-43-00-RwVM-10min-memory-summary.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/Faber2026, rollout_path=/Users/jakobfaber/.codex/memories/extensions/chronicle/resources/2026-07-26T23-43-00-RwVM-10min-memory-summary.md, updated_at=2026-07-26T23:43:00+00:00, thread_id=None, [chronicle memory]; DM first-pass decision and PR #129)
+206:- rollout_summaries/2026-07-24T03-14-48-LumO-faber2026_wayfinder_final_approval_wave1a_canary.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/Faber2026, rollout_path=/Users/jakobfaber/.codex/sessions/2026/07/23/rollout-2026-07-23T20-14-48-019f921e-52b5-76d0-82a9-d5c3a803cf66.jsonl, updated_at=2026-07-24T03:30:14+00:00, thread_id=019f921e-52b5-76d0-82a9-d5c3a803cf66, approval packet passed; execution was not authorized or performed)
+207:- rollout_summaries/2026-07-24T03-04-01-1Wj7-correct_wayfinder_retirement_canary_selection.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/Faber2026, rollout_path=/Users/jakobfaber/.codex/sessions/2026/07/23/rollout-2026-07-23T20-04-01-019f9214-7402-7891-aaf5-c93355758c91.jsonl, updated_at=2026-07-24T03:14:25+00:00, thread_id=019f9214-7402-7891-aaf5-c93355758c91, corrected planning-only canary decision)
+218:- rollout_summaries/2026-07-24T06-17-02-AUD6-wave_1c_packet_failed_closed_on_registry_and_main_drift.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/Faber2026, rollout_path=/Users/jakobfaber/.codex/sessions/2026/07/23/rollout-2026-07-23T23-17-02-019f92c5-279c-77d3-9551-1a525d007bc8.jsonl, updated_at=2026-07-24T06:29:48+00:00, thread_id=019f92c5-279c-77d3-9551-1a525d007bc8, sealed failure packet after registry/ref/main drift)
+219:- rollout_summaries/2026-07-24T05-47-17-Pvmz-wave_1b_independent_approval_reject_live_drift.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/Faber2026, rollout_path=/Users/jakobfaber/.codex/sessions/2026/07/23/rollout-2026-07-23T22-47-17-019f92a9-eb3f-79c2-995d-26472070309b.jsonl, updated_at=2026-07-24T06:00:34+00:00, thread_id=019f92a9-eb3f-79c2-995d-26472070309b, independent approval rejected on live drift)
+220:- rollout_summaries/2026-07-24T05-24-56-VEF8-independent_worktree_marker_audit_and_git_semantics.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/Faber2026, rollout_path=/Users/jakobfaber/.codex/sessions/2026/07/23/rollout-2026-07-23T22-24-57-019f9295-7704-79b2-a9b4-fe648bf9c5ae.jsonl, updated_at=2026-07-24T05:33:01+00:00, thread_id=019f9295-7704-79b2-a9b4-fe648bf9c5ae, independent marker and receipt verification)
+221:- rollout_summaries/2026-07-24T05-01-39-1DKa-repowire_phase0_readonly_marker_audit.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/Faber2026, rollout_path=/Users/jakobfaber/.codex/sessions/2026/07/23/rollout-2026-07-23T22-01-40-019f9280-25a3-7bc3-b419-68462a4c7ac2.jsonl, updated_at=2026-07-24T05:24:38+00:00, thread_id=019f9280-25a3-7bc3-b419-68462a4c7ac2, marker audit had incomplete independent script validation)
+222:- rollout_summaries/2026-07-24T04-10-55-NDds-wave_1a_receipt_independent_verification_append_only.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/Faber2026, rollout_path=/Users/jakobfaber/.codex/sessions/2026/07/23/rollout-2026-07-23T21-10-55-019f9251-b1dd-7b22-9fe3-f8e66a64c5d6.jsonl, updated_at=2026-07-24T04:24:57+00:00, thread_id=019f9251-b1dd-7b22-9fe3-f8e66a64c5d6, append-only independent verification preserved NOT_ELIGIBLE blockers)
+223:- rollout_summaries/2026-07-24T04-01-50-Wvku-faber2026_wave_1a_pre_removal_not_eligible_receipt.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/Faber2026, rollout_path=/Users/jakobfaber/.codex/sessions/2026/07/23/rollout-2026-07-23T21-01-51-019f9249-631e-7be1-b1b5-6ac19cb8c5b2.jsonl, updated_at=2026-07-24T04:14:00+00:00, thread_id=019f9249-631e-7be1-b1b5-6ac19cb8c5b2, pre-removal receipt correctly failed closed)
+224:- rollout_summaries/2026-07-24T03-39-05-CVDi-publish_wave_1a_retirement_canary_spec.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/Faber2026, rollout_path=/Users/jakobfaber/.codex/sessions/2026/07/23/rollout-2026-07-23T20-39-05-019f9234-8cc5-7cd1-9247-31569f15fd78.jsonl, updated_at=2026-07-24T03:45:14+00:00, thread_id=019f9234-8cc5-7cd1-9247-31569f15fd78, issue #215 published as the single execution seam)
+225:- rollout_summaries/2026-07-24T06-49-55-Vd74-repowire_register_wave_1d_read_only_builder.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/Faber2026, rollout_path=/Users/jakobfaber/.codex/sessions/2026/07/23/rollout-2026-07-23T23-49-55-019f92e3-449c-7a92-8ef0-6f4e840aef72.jsonl, updated_at=2026-07-24T06:52:08+00:00, thread_id=019f92e3-449c-7a92-8ef0-6f4e840aef72, registration/readiness only; completion ask stayed open)
+235:- rollout_summaries/2026-07-23T23-18-39-xrqO-fab2026_background_codex_takeover_and_worktree_retirement_ha.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/Faber2026, rollout_path=/Users/jakobfaber/.codex/sessions/2026/07/23/rollout-2026-07-23T16-18-39-019f9146-1dde-75c3-9036-9a88b4254aa2.jsonl, updated_at=2026-07-24T19:47:42+00:00, thread_id=019f9146-1dde-75c3-9036-9a88b4254aa2, recovered prior artifacts and published a verified handoff; retirement delta remains unresolved)
+357:- rollout_summaries/2026-07-24T06-31-18-xYtH-read_only_coherent_router_smoke_test.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/coherent-router, rollout_path=/Users/jakobfaber/.codex/sessions/2026/07/23/rollout-2026-07-23T23-31-18-019f92d2-375f-7af0-be5f-326af4727769.jsonl, updated_at=2026-07-24T06:33:24+00:00, thread_id=019f92d2-375f-7af0-be5f-326af4727769, clean read-only smoke test)
+485:- rollout_summaries/2026-07-20T21-06-29-RUoo-register_dotfiles_repowire_circle.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/dotfiles, rollout_path=/Users/jakobfaber/.codex/sessions/2026/07/20/rollout-2026-07-20T14-06-29-019f815a-0918-7510-b803-707e68b16380.jsonl, updated_at=2026-07-20T21:09:59+00:00, thread_id=019f815a-0918-7510-b803-707e68b16380, verified daemon and MCP membership without repo edits)
+495:- rollout_summaries/2026-07-20T21-21-45-UQPH-install_mattpocock_skills.md (cwd=/Users/jakobfaber/Developer/scratch/worktrees/dotfiles-invariant-guard, rollout_path=/Users/jakobfaber/.codex/sessions/2026/07/20/rollout-2026-07-20T14-21-45-019f8168-02d5-7963-9acd-08be4bab9ce5.jsonl, updated_at=2026-07-20T21:23:51+00:00, thread_id=019f8168-02d5-7963-9acd-08be4bab9ce5, 22 skills installed; original migration was not started in this rollout)
+505:- rollout_summaries/2026-07-20T21-24-32-6mRP-python_invariant_guard_migration_partial.md (cwd=/Users/jakobfaber/Developer/scratch/worktrees/dotfiles-invariant-guard, rollout_path=/Users/jakobfaber/.codex/sessions/2026/07/20/rollout-2026-07-20T14-24-32-019f816a-9017-7f92-9688-688beb3f61e1.jsonl, updated_at=2026-07-20T21:41:09+00:00, thread_id=019f816a-9017-7f92-9688-688beb3f61e1, structural migration complete but external validation blocked)
+581:- rollout_summaries/2026-07-21T20-44-31-M0XX-mac_storage_audit_cache_thinning_ableton_external_packs.md (cwd=/Users/jakobfaber, rollout_path=/Users/jakobfaber/.codex/sessions/2026/07/21/rollout-2026-07-21T13-44-31-019f866c-4b6f-73b2-b69a-be1720637f45.jsonl, updated_at=2026-07-22T08:45:42+00:00, thread_id=019f866c-4b6f-73b2-b69a-be1720637f45, live APFS audit and quantified recovery targets)
+583:- rollout_summaries/2026-07-20T22-12-49-r5DG-disk_space_audit_and_ableton_move_stalled_by_process_exhaust.md (cwd=/Users/jakobfaber, rollout_path=/Users/jakobfaber/.codex/sessions/2026/07/20/rollout-2026-07-20T15-12-49-019f8196-c58f-7301-aa9c-eefa006284d8.jsonl, updated_at=2026-07-21T00:00:07+00:00, thread_id=019f8196-c58f-7301-aa9c-eefa006284d8, audit found 14 GiB free; no files moved)
+593:- rollout_summaries/2026-07-21T20-44-31-M0XX-mac_storage_audit_cache_thinning_ableton_external_packs.md (cwd=/Users/jakobfaber, rollout_path=/Users/jakobfaber/.codex/sessions/2026/07/21/rollout-2026-07-21T13-44-31-019f866c-4b6f-73b2-b69a-be1720637f45.jsonl, updated_at=2026-07-22T08:45:42+00:00, thread_id=019f866c-4b6f-73b2-b69a-be1720637f45, careful cache cleanup and snapshot thinning reached ~100.3 GB free)
+603:- rollout_summaries/2026-07-21T20-44-31-M0XX-mac_storage_audit_cache_thinning_ableton_external_packs.md (cwd=/Users/jakobfaber, rollout_path=/Users/jakobfaber/.codex/sessions/2026/07/21/rollout-2026-07-21T13-44-31-019f866c-4b6f-73b2-b69a-be1720637f45.jsonl, updated_at=2026-07-22T08:45:42+00:00, thread_id=019f866c-4b6f-73b2-b69a-be1720637f45, verified external Ableton Packs copy; local rollback source preserved)
+642:- rollout_summaries/2026-07-20T06-33-21-TQC5-codex_mcp_hang_review_and_machine_wide_audit.md (cwd=/Users/jakobfaber, rollout_path=/Users/jakobfaber/.codex/sessions/2026/07/19/rollout-2026-07-19T23-33-21-019f7e3a-ab36-78e0-b5f7-86abea3061e1.jsonl, updated_at=2026-07-20T15:58:57+00:00, thread_id=019f7e3a-ab36-78e0-b5f7-86abea3061e1, success; reviewed the safe disabled state and persisted a 333-line distributed-setup audit)
+662:- rollout_summaries/2026-07-21T20-34-24-HUdy-repair_computer_use_mcp_relative_registration.md (cwd=/Users/jakobfaber, rollout_path=/Users/jakobfaber/.codex/sessions/2026/07/21/rollout-2026-07-21T13-34-24-019f8663-07ad-7163-ab15-f14dbdfb8140.jsonl, updated_at=2026-07-21T20:40:55+00:00, thread_id=019f8663-07ad-7163-ab15-f14dbdfb8140, success; fresh `computer-use/list_apps` returned `AVAILABLE`)
+730:- rollout_summaries/2026-07-22T10-57-28-kSSq-repository_audit_foreground_catalog_adjudication_handoff.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/Faber2026, rollout_path=/Users/jakobfaber/.codex/sessions/2026/07/22/rollout-2026-07-22T03-57-28-019f8979-2f9d-74e0-90d6-7ae8b9407086.jsonl, updated_at=2026-07-23T21:14:07+00:00, thread_id=019f8979-2f9d-74e0-90d6-7ae8b9407086, owner decision, source-verifier update, and receiver-ready handoff)
+866:- rollout_summaries/2026-07-21T19-59-24-Eegk-localhost_checkout_test_browser_plugin_startup_failure.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/coherent-fold, rollout_path=/Users/jakobfaber/.codex/sessions/2026/07/21/rollout-2026-07-21T12-59-25-019f8642-fa8e-77c2-a195-a00fe3cd4d0c.jsonl, updated_at=2026-07-21T20:03:22+00:00, thread_id=019f8642-fa8e-77c2-a195-a00fe3cd4d0c, fail; checkout remained untested)
+937:- rollout_summaries/2026-07-21T06-45-08-CKCB-overleaf_bridge_and_faber2026_analysis_split_handoff.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/Faber2026, rollout_path=/Users/jakobfaber/.codex/archived_sessions/rollout-2026-07-20T23-45-08-019f836b-ceb6-7561-8654-3419ebb52591.jsonl, updated_at=2026-07-22T04:51:50+00:00, thread_id=019f836b-ceb6-7561-8654-3419ebb52591, planning-only map and PR #172)
+947:- rollout_summaries/2026-07-21T06-45-08-CKCB-overleaf_bridge_and_faber2026_analysis_split_handoff.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/Faber2026, rollout_path=/Users/jakobfaber/.codex/archived_sessions/rollout-2026-07-20T23-45-08-019f836b-ceb6-7561-8654-3419ebb52591.jsonl, updated_at=2026-07-22T04:51:50+00:00, thread_id=019f836b-ceb6-7561-8654-3419ebb52591, ticket 02 claimed/open; no live mutation)
+980:- rollout_summaries/2026-07-21T06-45-08-CKCB-overleaf_bridge_and_faber2026_analysis_split_handoff.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/Faber2026, rollout_path=/Users/jakobfaber/.codex/archived_sessions/rollout-2026-07-20T23-45-08-019f836b-ceb6-7561-8654-3419ebb52591.jsonl, updated_at=2026-07-22T04:51:50+00:00, thread_id=019f836b-ceb6-7561-8654-3419ebb52591, split implemented and validated; knowledge-base finish and pushes remained open)
+1178:- rollout_summaries/2026-07-20T05-20-16-DtQ6-jointtf_grok_harvest_handoff_revalidation.md (cwd=/Users/jakobfaber/.grok/sessions/%2FUsers%2Fjakobfaber%2FDeveloper%2Frepos%2Fgithub.com%2Fjakobtfaber%2FFaber2026, rollout_path=/Users/jakobfaber/.codex/sessions/2026/07/19/rollout-2026-07-19T22-20-16-019f7df7-c0d3-7ec1-bbb9-3438bdeb694a.jsonl, updated_at=2026-07-20T06:30:45+00:00, thread_id=019f7df7-c0d3-7ec1-bbb9-3438bdeb694a, success; repo-local resume handoff with explicit validation gates, live h17 evidence, and a classified dirty-state closeout packet)
+1413:- rollout_summaries/2026-07-17T18-06-00-Xqh8-chromatica_vetted_measurement_provenance_audit.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/Faber2026, rollout_path=/Users/jakobfaber/.codex/sessions/2026/07/17/rollout-2026-07-17T11-06-01-019f7141-baf0-7e91-9560-79fa2b1e9cb6.jsonl, updated_at=2026-07-18T20:11:37+00:00, thread_id=019f7141-baf0-7e91-9560-79fa2b1e9cb6, success; answered the scientific-status question by separating stale legacy labels from the current rigorous qualification gate)
+1456:- rollout_summaries/2026-07-15T05-55-40-0RSG-gpu_ffa_hpcc_control_plane_and_phase4_paired_pilot_handoff.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/gpu-ffa, rollout_path=/Users/jakobfaber/.codex/sessions/2026/07/14/rollout-2026-07-14T22-55-40-019f6458-5e0a-7370-af43-ec20f69e7a92.jsonl, updated_at=2026-07-17T21:47:10+00:00, thread_id=019f6458-5e0a-7370-af43-ec20f69e7a92, success; established the provenance-first control plane, live HPCC directory map, and paired-pilot scope handoff)
+1466:- rollout_summaries/2026-07-17T21-52-13-R85d-gpu_ffa_phase4_discovery_readiness_handoff.md (cwd=/Users/jakobfaber/Developer/scratch/worktrees/gpu-ffa-phase4-finalization, rollout_path=/Users/jakobfaber/.codex/sessions/2026/07/17/rollout-2026-07-17T14-52-13-019f7210-d369-70e3-93c1-7500cc348d2b.jsonl, updated_at=2026-07-18T22:13:46+00:00, thread_id=019f7210-d369-70e3-93c1-7500cc348d2b, success; created the post-Phase-4 discovery-readiness handoff while keeping the dirty canonical checkout separate)
+1467:- extensions/chronicle/resources/2026-07-18T22-12-00-wvNK-10min-memory-summary.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/gpu-ffa, rollout_path=/Users/jakobfaber/.codex/memories/extensions/chronicle/resources/2026-07-18T22-12-00-wvNK-10min-memory-summary.md, updated_at=2026-07-18T22:12:00+00:00, thread_id=None, synthetic from chronicle; showed the same discovery-readiness handoff in active review) [chronicle memory]
+1477:- extensions/chronicle/resources/2026-07-19T21-13-00-ekVe-10min-memory-summary.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/gpu-ffa, rollout_path=/Users/jakobfaber/.codex/memories/extensions/chronicle/resources/2026-07-19T21-13-00-ekVe-10min-memory-summary.md, updated_at=2026-07-19T21:13:00+00:00, thread_id=None, synthetic from chronicle; showed the verified adjacent-evidence archive plus the h17-to-hpcc public-key regression and the interactive re-seed attempt) [chronicle memory]
+1478:- extensions/chronicle/resources/2026-07-19T21-40-00-pzsC-10min-memory-summary.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/gpu-ffa, rollout_path=/Users/jakobfaber/.codex/memories/extensions/chronicle/resources/2026-07-19T21-40-00-pzsC-10min-memory-summary.md, updated_at=2026-07-19T21:40:00+00:00, thread_id=None, synthetic from chronicle; confirmed `master-established`, recorded the surviving ControlMaster on h17, and resumed discovery-readiness planning) [chronicle memory]
+1479:- extensions/chronicle/resources/2026-07-19T21-23-00-YuFQ-10min-memory-summary.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/gpu-ffa, rollout_path=/Users/jakobfaber/.codex/memories/extensions/chronicle/resources/2026-07-19T21-23-00-YuFQ-10min-memory-summary.md, updated_at=2026-07-19T21:23:00+00:00, thread_id=None, synthetic from chronicle; showed the explicit `ssh hpcc` + Duo login path in a real terminal) [chronicle memory]
+1518:- extensions/chronicle/resources/2026-07-19T21-03-00-czBd-10min-memory-summary.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/dsa110-continuum, rollout_path=/Users/jakobfaber/.codex/memories/extensions/chronicle/resources/2026-07-19T21-03-00-czBd-10min-memory-summary.md, updated_at=2026-07-19T21:03:00+00:00, thread_id=None, synthetic from chronicle; showed `convert_h22.py`, the timed conversion plan, and the production-cutover checklist for ticket `#145`) [chronicle memory]
+1519:- extensions/chronicle/resources/2026-07-19T21-13-00-ekVe-10min-memory-summary.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/dsa110-continuum, rollout_path=/Users/jakobfaber/.codex/memories/extensions/chronicle/resources/2026-07-19T21-13-00-ekVe-10min-memory-summary.md, updated_at=2026-07-19T21:13:00+00:00, thread_id=None, synthetic from chronicle; kept the same ticket `#145` workflow visible while the user switched between Overleaf, terminals, and Cursor) [chronicle memory]
+1529:- extensions/chronicle/resources/2026-07-19T21-03-00-czBd-10min-memory-summary.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/dsa110-continuum, rollout_path=/Users/jakobfaber/.codex/memories/extensions/chronicle/resources/2026-07-19T21-03-00-czBd-10min-memory-summary.md, updated_at=2026-07-19T21:03:00+00:00, thread_id=None, synthetic from chronicle; recorded the active 75 GB move, the renamed January reference mosaic, and the explicit “do not touch the MS directory yet” boundary) [chronicle memory]
+1539:- extensions/chronicle/resources/2026-07-19T21-13-00-ekVe-10min-memory-summary.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/dsa110-continuum, rollout_path=/Users/jakobfaber/.codex/memories/extensions/chronicle/resources/2026-07-19T21-13-00-ekVe-10min-memory-summary.md, updated_at=2026-07-19T21:13:00+00:00, thread_id=None, synthetic from chronicle; showed the live `codex --version` result, the `AGENTS.md` update summary, and the index refresh counts in Cursor) [chronicle memory]
+1540:- extensions/chronicle/resources/2026-07-19T21-23-00-YuFQ-10min-memory-summary.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/dsa110-continuum, rollout_path=/Users/jakobfaber/.codex/memories/extensions/chronicle/resources/2026-07-19T21-23-00-YuFQ-10min-memory-summary.md, updated_at=2026-07-19T21:23:00+00:00, thread_id=None, synthetic from chronicle; kept the same Cursor result visible with the `h17` context and repo changes) [chronicle memory]
+1794:- extensions/chronicle/resources/2026-07-17T22-26-00-FxsE-10min-memory-summary.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/Faber2026, rollout_path=/Users/jakobfaber/.codex/memories/extensions/chronicle/resources/2026-07-17T22-26-00-FxsE-10min-memory-summary.md, updated_at=2026-07-17T22:26:00+00:00, thread_id=None, synthetic from chronicle; kept regenerated figure resubmission blocked pending DM/frequency-axis audit and named `PR #106`, `FLITS #192`, and `FLITS #193`) [chronicle memory]
+1804:- extensions/chronicle/resources/2026-07-17T22-26-00-FxsE-10min-memory-summary.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/Faber2026, rollout_path=/Users/jakobfaber/.codex/memories/extensions/chronicle/resources/2026-07-17T22-26-00-FxsE-10min-memory-summary.md, updated_at=2026-07-17T22:26:00+00:00, thread_id=None, synthetic from chronicle; identified the deleted `flits-window-tuning` worktree as the missing source of reviewed PNGs and raw CHIME products) [chronicle memory]
+1805:- extensions/chronicle/resources/2026-07-17T22-36-00-ZRtA-10min-memory-summary.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/Faber2026, rollout_path=/Users/jakobfaber/.codex/memories/extensions/chronicle/resources/2026-07-17T22-36-00-ZRtA-10min-memory-summary.md, updated_at=2026-07-17T22:36:00+00:00, thread_id=None, synthetic from chronicle; recorded the recovered bundle, validation concerns, and retained detached recovery worktree) [chronicle memory]
+1806:- extensions/chronicle/resources/2026-07-17T23-06-00-LRfB-10min-memory-summary.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/Faber2026, rollout_path=/Users/jakobfaber/.codex/memories/extensions/chronicle/resources/2026-07-17T23-06-00-LRfB-10min-memory-summary.md, updated_at=2026-07-17T23:06:00+00:00, thread_id=None, synthetic from chronicle; showed the `_hi` terminology correction and the bounded Chromatica high-band fit status) [chronicle memory]
+1816:- extensions/chronicle/resources/2026-07-17T22-36-00-ZRtA-10min-memory-summary.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/Faber2026, rollout_path=/Users/jakobfaber/.codex/memories/extensions/chronicle/resources/2026-07-17T22-36-00-ZRtA-10min-memory-summary.md, updated_at=2026-07-17T22:36:00+00:00, thread_id=None, synthetic from chronicle; showed 8 of 12 production fits running and node resources packed at 40/40 CPUs) [chronicle memory]
+1922:- extensions/chronicle/resources/2026-07-17T23-06-00-LRfB-10min-memory-summary.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/dsa110-continuum, rollout_path=/Users/jakobfaber/.codex/memories/extensions/chronicle/resources/2026-07-17T23-06-00-LRfB-10min-memory-summary.md, updated_at=2026-07-17T23:06:00+00:00, thread_id=None, synthetic from chronicle; showed the `MODEL_DATA` population improvement, `rfi_preflight.py` edits, and the still-failing bounded control gate) [chronicle memory]
+1956:- rollout_summaries/2026-07-15T19-04-26-9XWJ-provisional_joint_fit_dsa_audit_and_handoff.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/Faber2026, rollout_path=/Users/jakobfaber/.codex/sessions/2026/07/15/rollout-2026-07-15T12-04-26-019f672a-7f03-7b82-8797-9bdb664ea61d.jsonl, updated_at=2026-07-15T23:56:38+00:00, thread_id=019f672a-7f03-7b82-8797-9bdb664ea61d, success; audited trusted-versus-provisional figure provenance, corrected the scientific policy for two-screen work, and merged the manuscript lane)
+1966:- rollout_summaries/2026-07-15T19-04-26-9XWJ-provisional_joint_fit_dsa_audit_and_handoff.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/Faber2026, rollout_path=/Users/jakobfaber/.codex/sessions/2026/07/15/rollout-2026-07-15T12-04-26-019f672a-7f03-7b82-8797-9bdb664ea61d.jsonl, updated_at=2026-07-15T23:56:38+00:00, thread_id=019f672a-7f03-7b82-8797-9bdb664ea61d, success; published the next-session handoff after re-validating the merged state and classifying concurrent unrelated files)
+2050:- rollout_summaries/2026-07-15T05-55-40-0RSG-gpu_ffa_hpcc_control_plane_and_phase4_paired_pilot_handoff.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/gpu-ffa, rollout_path=/Users/jakobfaber/.codex/sessions/2026/07/14/rollout-2026-07-14T22-55-40-019f6458-5e0a-7370-af43-ec20f69e7a92.jsonl, updated_at=2026-07-17T21:47:10+00:00, thread_id=019f6458-5e0a-7370-af43-ec20f69e7a92, success; named the real HPCC roots and made scratch ephemerality explicit)
+2060:- rollout_summaries/2026-07-15T05-55-40-0RSG-gpu_ffa_hpcc_control_plane_and_phase4_paired_pilot_handoff.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/gpu-ffa, rollout_path=/Users/jakobfaber/.codex/sessions/2026/07/14/rollout-2026-07-14T22-55-40-019f6458-5e0a-7370-af43-ec20f69e7a92.jsonl, updated_at=2026-07-17T21:47:10+00:00, thread_id=019f6458-5e0a-7370-af43-ec20f69e7a92, partial; built and stress-tested the preservation flow, then monitored the live copy while final verification remained pending)
+2070:- rollout_summaries/2026-07-15T05-55-40-0RSG-gpu_ffa_hpcc_control_plane_and_phase4_paired_pilot_handoff.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/gpu-ffa, rollout_path=/Users/jakobfaber/.codex/sessions/2026/07/14/rollout-2026-07-14T22-55-40-019f6458-5e0a-7370-af43-ec20f69e7a92.jsonl, updated_at=2026-07-17T21:47:10+00:00, thread_id=019f6458-5e0a-7370-af43-ec20f69e7a92, success; proved the Mac was only orchestration/monitoring and that the live sender/receiver path was direct)
+2351:- rollout_summaries/2026-07-14T21-16-50-XcXD-faber2026_chime_repair_closeout_and_detailed_handoff.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/Faber2026, rollout_path=/Users/jakobfaber/.codex/sessions/2026/07/14/rollout-2026-07-14T14-16-51-019f627d-5db5-7121-83ee-e1b8c701d7d9.jsonl, updated_at=2026-07-15T02:33:28+00:00, thread_id=019f627d-5db5-7121-83ee-e1b8c701d7d9, success; rechecked live `Faber2026` and FLITS state instead of trusting stale handoff text)
+2361:- rollout_summaries/2026-07-14T21-16-50-XcXD-faber2026_chime_repair_closeout_and_detailed_handoff.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/Faber2026, rollout_path=/Users/jakobfaber/.codex/sessions/2026/07/14/rollout-2026-07-14T14-16-51-019f627d-5db5-7121-83ee-e1b8c701d7d9.jsonl, updated_at=2026-07-15T02:33:28+00:00, thread_id=019f627d-5db5-7121-83ee-e1b8c701d7d9, success; published the detailed handoff through PR `#42`, merged it, and restored the root checkout to clean synchronized `main`)
+2371:- rollout_summaries/2026-07-14T21-16-50-XcXD-faber2026_chime_repair_closeout_and_detailed_handoff.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/Faber2026, rollout_path=/Users/jakobfaber/.codex/sessions/2026/07/14/rollout-2026-07-14T14-16-51-019f627d-5db5-7121-83ee-e1b8c701d7d9.jsonl, updated_at=2026-07-15T02:33:28+00:00, thread_id=019f627d-5db5-7121-83ee-e1b8c701d7d9, success; preserved rejected evidence while merging the durable figure-review contract)
+2409:- rollout_summaries/2026-07-13T05-19-38-0Vsm-faber2026_dirty_partition_publish_workflow.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/Faber2026, rollout_path=/Users/jakobfaber/.codex/sessions/2026/07/12/rollout-2026-07-12T22-19-38-019f59ea-a836-75f3-b66c-b89688871072.jsonl, updated_at=2026-07-13T08:33:27+00:00, thread_id=019f59ea-a836-75f3-b66c-b89688871072, success; verified the manuscript’s baseline bound, separated stored projection sign from physical arrival order, and traced the relevant association-card figure surface)
+2419:- rollout_summaries/2026-07-13T05-19-38-0Vsm-faber2026_dirty_partition_publish_workflow.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/Faber2026, rollout_path=/Users/jakobfaber/.codex/sessions/2026/07/12/rollout-2026-07-12T22-19-38-019f59ea-a836-75f3-b66c-b89688871072.jsonl, updated_at=2026-07-13T08:33:27+00:00, thread_id=019f59ea-a836-75f3-b66c-b89688871072, success; split one mixed tree into four validated PR lanes, restored the converged `pipeline` pin, and verified the final merged tip)
+2457:- rollout_summaries/2026-07-13T04-22-43-j8AI-h23_candidate_tree_inventory_correction.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/Faber2026, rollout_path=/Users/jakobfaber/.codex/sessions/2026/07/12/rollout-2026-07-12T21-22-43-019f59b6-8ce8-7bb1-af7b-48818c4f2b5c.jsonl, updated_at=2026-07-13T05:10:23+00:00, thread_id=019f59b6-8ce8-7bb1-af7b-48818c4f2b5c, success; routed the answer through the documented storage map and the later live-verification layer)
+2467:- rollout_summaries/2026-07-13T04-22-43-j8AI-h23_candidate_tree_inventory_correction.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/Faber2026, rollout_path=/Users/jakobfaber/.codex/sessions/2026/07/12/rollout-2026-07-12T21-22-43-019f59b6-8ce8-7bb1-af7b-48818c4f2b5c.jsonl, updated_at=2026-07-13T05:10:23+00:00, thread_id=019f59b6-8ce8-7bb1-af7b-48818c4f2b5c, success; replaced the false `h23:/dataz/dsa110/T3/` data-store claim with the verified candidate-tree path and merged the focused correction as PR `#161`)
+2503:- rollout_summaries/2026-07-13T04-23-20-8Ntm-codex_skill_budget_control_plane.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/my-skillset, rollout_path=/Users/jakobfaber/.codex/sessions/2026/07/12/rollout-2026-07-12T21-23-20-019f59b7-1ac9-70b3-9156-6eaa8b481880.jsonl, updated_at=2026-07-13T05:06:26+00:00, thread_id=019f59b7-1ac9-70b3-9156-6eaa8b481880, success; traced the warning to the combined always-loaded skill/plugin surface rather than hook transcript noise)
+2513:- rollout_summaries/2026-07-13T04-23-20-8Ntm-codex_skill_budget_control_plane.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/my-skillset, rollout_path=/Users/jakobfaber/.codex/sessions/2026/07/12/rollout-2026-07-12T21-23-20-019f59b7-1ac9-70b3-9156-6eaa8b481880.jsonl, updated_at=2026-07-13T05:06:26+00:00, thread_id=019f59b7-1ac9-70b3-9156-6eaa8b481880, success; added a projector for managed `[[skills.config]]` disables and codified plugin-state reconciliation without deleting shared skills)
+2523:- rollout_summaries/2026-07-13T04-23-20-8Ntm-codex_skill_budget_control_plane.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/my-skillset, rollout_path=/Users/jakobfaber/.codex/sessions/2026/07/12/rollout-2026-07-12T21-23-20-019f59b7-1ac9-70b3-9156-6eaa8b481880.jsonl, updated_at=2026-07-13T05:06:26+00:00, thread_id=019f59b7-1ac9-70b3-9156-6eaa8b481880, success; wired the policy into install/auto-pull, passed the repo test gates, and confirmed the live prompt dropped to 16 entries / ~7.4k chars)
+2533:- rollout_summaries/2026-07-13T04-23-20-8Ntm-codex_skill_budget_control_plane.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/my-skillset, rollout_path=/Users/jakobfaber/.codex/sessions/2026/07/12/rollout-2026-07-12T21-23-20-019f59b7-1ac9-70b3-9156-6eaa8b481880.jsonl, updated_at=2026-07-13T05:06:26+00:00, thread_id=019f59b7-1ac9-70b3-9156-6eaa8b481880, success; used closeout packets, handled auth/review friction pragmatically, and merged PR `#124`)
+2618:- rollout_summaries/2026-07-10T00-54-15-VLPe-gpu_ffa_pr4_review_and_guarded_merge.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/gpu-ffa, rollout_path=/Users/jakobfaber/.codex/sessions/2026/07/09/rollout-2026-07-09T17-54-15-019f4984-9db1-7302-b98a-9cf01fa5818c.jsonl, updated_at=2026-07-14T20:32:36+00:00, thread_id=019f4984-9db1-7302-b98a-9cf01fa5818c, success; verified live PR state, posted a frozen-head review packet, and merged with `--match-head-commit`)
+2716:- rollout_summaries/2026-07-14T03-06-43-RZh6-gpu_ffa_cpu_ci_gate_and_hpcc_provenance_lookup.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/gpu-ffa, rollout_path=/Users/jakobfaber/.codex/sessions/2026/07/13/rollout-2026-07-13T20-06-43-019f5e97-53d4-7ae1-8641-509244957240.jsonl, updated_at=2026-07-14T09:49:30+00:00, thread_id=019f5e97-53d4-7ae1-8641-509244957240, success; added the CPU-only GitHub Actions gate, validated it in real temp envs, and published only the scoped files)
+2726:- rollout_summaries/2026-07-14T03-06-43-RZh6-gpu_ffa_cpu_ci_gate_and_hpcc_provenance_lookup.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/gpu-ffa, rollout_path=/Users/jakobfaber/.codex/sessions/2026/07/13/rollout-2026-07-13T20-06-43-019f5e97-53d4-7ae1-8641-509244957240.jsonl, updated_at=2026-07-14T09:49:30+00:00, thread_id=019f5e97-53d4-7ae1-8641-509244957240, success; matched deployed source bytes to a local Git commit and recovered the exact B37 submission env and result hash)
+2736:- rollout_summaries/2026-07-14T03-06-43-RZh6-gpu_ffa_cpu_ci_gate_and_hpcc_provenance_lookup.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/gpu-ffa, rollout_path=/Users/jakobfaber/.codex/sessions/2026/07/13/rollout-2026-07-13T20-06-43-019f5e97-53d4-7ae1-8641-509244957240.jsonl, updated_at=2026-07-14T09:49:30+00:00, thread_id=019f5e97-53d4-7ae1-8641-509244957240, success; answered the active-scope question as read-only/no-edit and closed the queued ask cleanly)
+2771:- rollout_summaries/2026-07-10T19-57-44-fieC-pr78_caption_review_and_dm_timing_handoff.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/Faber2026, rollout_path=/Users/jakobfaber/.codex/sessions/2026/07/10/rollout-2026-07-10T12-57-44-019f4d9b-8070-7431-aba4-1cb98e04206a.jsonl, updated_at=2026-07-10T22:48:37+00:00, thread_id=019f4d9b-8070-7431-aba4-1cb98e04206a, partial; proved the caption was accurate, attempted approval, and hit the GitHub self-approval restriction)
+2781:- rollout_summaries/2026-07-10T19-57-44-fieC-pr78_caption_review_and_dm_timing_handoff.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/Faber2026, rollout_path=/Users/jakobfaber/.codex/sessions/2026/07/10/rollout-2026-07-10T12-57-44-019f4d9b-8070-7431-aba4-1cb98e04206a.jsonl, updated_at=2026-07-10T22:48:37+00:00, thread_id=019f4d9b-8070-7431-aba4-1cb98e04206a, success; identified the active overlap, strongest timing provenance path, seven arrival-regression failures, and the real gating criteria for future shared-DM work)
+2822:- rollout_summaries/2026-07-10T04-36-35-qsSZ-gcloud_kia_ingestion_runtime_publish_review_merge.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/gcloud-kia, rollout_path=/Users/jakobfaber/.codex/sessions/2026/07/09/rollout-2026-07-09T21-36-35-019f4a50-28b0-7563-9498-0ffca3500281.jsonl, updated_at=2026-07-10T05:30:52+00:00, thread_id=019f4a50-28b0-7563-9498-0ffca3500281, success; reconciled the repo mirror with the active runtime clone, fixed import/runtime bugs, published PR `#4`, handled review, and merged to `origin/main`)
+2857:- rollout_summaries/2026-07-10T04-32-43-08Ko-faber2026_scintillation_plan_phase0_validation.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/Faber2026, rollout_path=/Users/jakobfaber/.codex/sessions/2026/07/09/rollout-2026-07-09T21-32-43-019f4a4c-9e6d-7bd0-a6f0-6acc16e6b4fc.jsonl, updated_at=2026-07-10T05:04:50+00:00, thread_id=019f4a4c-9e6d-7bd0-a6f0-6acc16e6b4fc, success; rewrote the scintillation plan so provenance, ACF, and fit-validation work must pass before any bandwidth/modulation campaign)
+2867:- rollout_summaries/2026-07-10T04-32-43-08Ko-faber2026_scintillation_plan_phase0_validation.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/Faber2026, rollout_path=/Users/jakobfaber/.codex/sessions/2026/07/09/rollout-2026-07-09T21-32-43-019f4a4c-9e6d-7bd0-a6f0-6acc16e6b4fc.jsonl, updated_at=2026-07-10T05:04:50+00:00, thread_id=019f4a4c-9e6d-7bd0-a6f0-6acc16e6b4fc, success; passed closeout, committed `ee7ae603`, pushed the branch, and left unrelated generated tracing state out of scope)
+
+hook: PostToolUse
+hook: PostToolUse Completed
+**Opening registry for memory and rollout**
+exec
+/bin/zsh -lc "sed -n '1,75p' /Users/jakobfaber/.codex/memories/MEMORY.md
+sed -n '2770,2790p' /Users/jakobfaber/.codex/memories/MEMORY.md" in /Users/jakobfaber/Data/Faber2026/review
+ succeeded in 157ms:
+# Task Group: /Users/jakobfaber/Developer/repos/github.com/jakobtfaber/Faber2026 / July 27 raw-source provenance, DM ratification, and science-readiness reset
+
+scope: use before treating Faber2026 CHIME/DSA inputs, per-burst DMs, arrival times, or manuscript-facing products as authoritative; also routes the same-day documentation/peer coordination context without confusing it for scientific approval.
+applies_to: cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/Faber2026 with Faber2026-analysis, dsa110-FLITS, h17, h23, and DSA storage; reuse_rule=live host access, source metadata, PR/CI state, pins, and owner decisions are time-specific—recheck them before data movement, scientific promotion, or archive deletion.
+
+## Task 1: Establish raw CHIME/DSA source authority and locate missing DSA sidecars, partial
+
+### rollout_summary_files
+
+- extensions/chronicle/resources/2026-07-27T16-25-00-pJcE-10min-memory-summary.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/Faber2026, rollout_path=/Users/jakobfaber/.codex/memories/extensions/chronicle/resources/2026-07-27T16-25-00-pJcE-10min-memory-summary.md, updated_at=2026-07-27T16:25:00+00:00, thread_id=None, [chronicle memory]; live H17 source-tree/sidecar check)
+- extensions/chronicle/resources/2026-07-27T16-15-00-NKrd-10min-memory-summary.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/Faber2026, rollout_path=/Users/jakobfaber/.codex/memories/extensions/chronicle/resources/2026-07-27T16-15-00-NKrd-10min-memory-summary.md, updated_at=2026-07-27T16:15:00+00:00, thread_id=None, [chronicle memory]; one-of-each source inventory)
+- extensions/chronicle/resources/2026-07-27T19-42-00-zcVP-10min-memory-summary.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/Faber2026, rollout_path=/Users/jakobfaber/.codex/memories/extensions/chronicle/resources/2026-07-27T19-42-00-zcVP-10min-memory-summary.md, updated_at=2026-07-27T19:42:00+00:00, thread_id=None, [chronicle memory]; direct-origin access failures)
+
+### keywords
+
+- `/data/Faber2026/data/`, `chime-frb`, `singlebeam_<id>.h5`, `dsa-110`, `_dev_polcal_I.fil`, Stokes I, polcal, JSON sidecar, h17, h23, dsastorage, MJD, TOA, nominal DM, `fd`, `Command 'fd' not found`
+
+## Task 2: Make DM and time-axis inputs science-ready before downstream scintillation products, partial
+
+### rollout_summary_files
+
+- extensions/chronicle/resources/2026-07-27T19-42-00-zcVP-10min-memory-summary.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/Faber2026, rollout_path=/Users/jakobfaber/.codex/memories/extensions/chronicle/resources/2026-07-27T19-42-00-zcVP-10min-memory-summary.md, updated_at=2026-07-27T19:42:00+00:00, thread_id=None, [chronicle memory]; fail-loud DM provenance and host-access check)
+- extensions/chronicle/resources/2026-07-27T19-32-00-YEnS-10min-memory-summary.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/Faber2026, rollout_path=/Users/jakobfaber/.codex/memories/extensions/chronicle/resources/2026-07-27T19-32-00-YEnS-10min-memory-summary.md, updated_at=2026-07-27T19:32:00+00:00, thread_id=None, [chronicle memory]; split-brain audit and Chromatica comparison)
+- extensions/chronicle/resources/2026-07-27T19-22-00-UawK-10min-memory-summary.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/Faber2026, rollout_path=/Users/jakobfaber/.codex/memories/extensions/chronicle/resources/2026-07-27T19-22-00-UawK-10min-memory-summary.md, updated_at=2026-07-27T19:22:00+00:00, thread_id=None, [chronicle memory]; DM audit, release docs, and remediation routing)
+- extensions/chronicle/resources/2026-07-27T19-12-00-lBLq-10min-memory-summary.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/Faber2026, rollout_path=/Users/jakobfaber/.codex/memories/extensions/chronicle/resources/2026-07-27T19-12-00-lBLq-10min-memory-summary.md, updated_at=2026-07-27T19:12:00+00:00, thread_id=None, [chronicle memory]; science-readiness priority and sparse-worktree request)
+
+### keywords
+
+- `pipeline/configs/bursts.yaml`, split-brain DM catalog, `dm-state-audit-20260727.md`, chromatica, `272.664`, `272.368`, re-dedispersion, native resolution, absolute UTC, MJD precision, geographic prior, DRAO, OVRO, `scint-redo-step1-raw-input-freeze-2026-07-26.md`, PR #241, PR #267
+
+## Task 3: Align Faber2026 peers and repair stale pointers without parallel writer conflicts, partial
+
+### rollout_summary_files
+
+- extensions/chronicle/resources/2026-07-27T17-35-00-aDYg-10min-memory-summary.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/Faber2026, rollout_path=/Users/jakobfaber/.codex/memories/extensions/chronicle/resources/2026-07-27T17-35-00-aDYg-10min-memory-summary.md, updated_at=2026-07-27T17:35:00+00:00, thread_id=None, [chronicle memory]; watcher/CI and stale-authority review)
+- extensions/chronicle/resources/2026-07-27T17-25-00-gKDY-10min-memory-summary.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/Faber2026, rollout_path=/Users/jakobfaber/.codex/memories/extensions/chronicle/resources/2026-07-27T17-25-00-gKDY-10min-memory-summary.md, updated_at=2026-07-27T17:25:00+00:00, thread_id=None, [chronicle memory]; PR #265, pointer-fix dispatch, and owner-aware context refresh)
+- extensions/chronicle/resources/2026-07-27T17-15-00-kAfz-10min-memory-summary.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/Faber2026, rollout_path=/Users/jakobfaber/.codex/memories/extensions/chronicle/resources/2026-07-27T17-15-00-kAfz-10min-memory-summary.md, updated_at=2026-07-27T17:15:00+00:00, thread_id=None, [chronicle memory]; registration/watch context)
+- extensions/chronicle/resources/2026-07-27T17-05-00-RAhf-10min-memory-summary.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/Faber2026, rollout_path=/Users/jakobfaber/.codex/memories/extensions/chronicle/resources/2026-07-27T17-05-00-RAhf-10min-memory-summary.md, updated_at=2026-07-27T17:05:00+00:00, thread_id=None, [chronicle memory]; peer watcher and duplicate cleanup)
+- extensions/chronicle/resources/2026-07-27T16-55-00-xjNk-10min-memory-summary.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/Faber2026, rollout_path=/Users/jakobfaber/.codex/memories/extensions/chronicle/resources/2026-07-27T16-55-00-xjNk-10min-memory-summary.md, updated_at=2026-07-27T16:55:00+00:00, thread_id=None, [chronicle memory]; Faber2026 peer registration)
+- extensions/chronicle/resources/2026-07-27T16-45-00-hZZz-10min-memory-summary.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/Faber2026, rollout_path=/Users/jakobfaber/.codex/memories/extensions/chronicle/resources/2026-07-27T16-45-00-hZZz-10min-memory-summary.md, updated_at=2026-07-27T16:45:00+00:00, thread_id=None, [chronicle memory]; ghost peer and watcher setup)
+- extensions/chronicle/resources/2026-07-27T16-35-00-KqYR-10min-memory-summary.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/Faber2026, rollout_path=/Users/jakobfaber/.codex/memories/extensions/chronicle/resources/2026-07-27T16-35-00-KqYR-10min-memory-summary.md, updated_at=2026-07-27T16:35:00+00:00, thread_id=None, [chronicle memory]; spawn/register identity mismatch)
+
+### keywords
+
+- Repowire, `faber2026`, `Faber2026-claude-code`, `Faber2026-codex`, tmux, `spawn_peer`, provisional peer ID, registration hook, ghost peer, `ask-46468c76`, `ask-68205ba0`, PR #265, `analysis/CONTEXT.md`, `pipeline/CONTEXT.md`, `repowire-watch-web`
+
+## User preferences
+
+- when establishing the manuscript/data chain, the user asked to proceed “step by step from early data processing” and wanted “one trusted version at each step” -> start with raw-source authority and remove/mark redundancy before interpreting derived arrays, figures, or manuscript claims. [Task 1]
+- when data hygiene competed with science readiness, the user redirected to “data quality, high priority, and science-ready native-resolution outputs” -> prioritize DM fitting and fully understood time axes (native resolution, absolute UTC, arrival-time MJD precision) before upchannelization/autocorrelation or downstream scintillation. [Task 2]
+- when background maintenance was proposed, the user asked to use worktrees “sparingly for now” because prior worktrees created clutter -> keep audits read-only and avoid creating a worktree unless its isolation value is concrete. [Task 2]
+
+## Reusable knowledge
+
+- The observed raw authority on h17 was `/data/Faber2026/data/`: one CHIME `singlebeam_<id>.h5` and one DSA `<event>_dev_polcal_I.fil` for each of Casey, Chromatica, Freya, Hamilton, Isha, JohnDoell, Mahi, Oran, Phineas, Whitney, Wilhelm, and Zach. The local intensity cubes/NumPy arrays are derived products, not source files. [Task 1] [chronicle memory]
+- `_dev_polcal_I.fil` denotes a polarization-calibrated Stokes-I filterbank. Its H17 event folder was observed without source JSON sidecars; use original h23/DSA-storage metadata (not generic analysis JSON) to establish high-precision TOA/MJD and nominal calibration-stage DM. [Task 1] [chronicle memory]
+- The DM audit reported a split-brain catalog and Chromatica DSA dedispersed at `272.368` rather than `272.664`. The visible remediation wrote new `272.664` products alongside untouched old products and recorded a receipt/diagnostic under `~/Data/Faber2026/review/`; revalidate this claim and PR state before adoption. [Task 2] [chronicle memory]
+- Treat `pipeline/configs/bursts.yaml` source-of-truth language as unsafe until its adopted-DM values and provenance labels have passed the fail-loud checks. `.fil` headers do not establish DM and have limited `tstart` precision; origin candidate JSONs remain needed for authoritative trigger MJD/DM. [Task 2] [chronicle memory]
+- Peer registration is not usable delivery: a daemon can watch a provisional ID while a session-start hook self-registers under a fresh ID, creating a ghost/offline peer. Verify canonical peer identity and shared `faber2026` circle before messaging; keep mechanical pointer fixes separate from owner-aware scientific/trust-state rewrites. [Task 3] [chronicle memory]
+
+## Failures and how to do differently
+
+- Symptom: `fd *.json` fails on h17 -> cause: `fd` is absent (`Command 'fd' not found`) -> fix: use an available finder or a scoped `find`/`rg --files` search; do not claim the metadata scan completed through `fd`. [Task 1]
+- Symptom: `ssh h23` from h17 reports `Could not resolve hostname` or `ssh dsastorage` closes during forwarding -> cause: that hop/path is unavailable, not proof that upstream metadata does not exist -> fix: retry through the intended direct local aliases or an authorized path; preserve missing sidecars as unresolved provenance meanwhile. [Task 1][Task 2]
+- Symptom: a green catalog/CI/PR is treated as science-ready -> cause: DM, time-axis, native-resolution, provenance, and owner-gate questions were collapsed -> fix: keep a fail-loud provenance check and recheck the release gate before manuscript-facing promotion. [Task 2]
+- Symptom: spawned Codex appears but the daemon times out and leaves a ghost peer -> cause: provisional daemon ID differs from hook-generated registration ID -> fix: repair/validate the launcher-hook identity contract, prune only with authority, and do not call a listed peer a working collaboration channel until round-trip delivery succeeds. [Task 3]
+
+# Task Group: /Users/jakobfaber/Developer/repos/github.com/jakobtfaber/Faber2026 / July 27 Repowire health, acknowledgement semantics, and peer round-trip delivery
+
+scope: use for a lightweight, live Repowire health or delivery check in the Faber2026 circle; distinguish structured `answer` asks, plain `ack` asks, bare acknowledgements, and receipt-backed peer delivery.
+applies_to: cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/Faber2026; reuse_rule=only for an explicitly requested live Repowire transport check; peer identity, circle, correlation IDs, and daemon/reconnect state are session-specific and must be rechecked.
+
+## Task 1: Answer post-restart health checks and retry a transient queued-delivery acknowledgement, success
+
+### rollout_summary_files
+
+- rollout_summaries/2026-07-10T19-57-44-fieC-pr78_caption_review_and_dm_timing_handoff.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/Faber2026, rollout_path=/Users/jakobfaber/.codex/sessions/2026/07/10/rollout-2026-07-10T12-57-44-019f4d9b-8070-7431-aba4-1cb98e04206a.jsonl, updated_at=2026-07-10T22:48:37+00:00, thread_id=019f4d9b-8070-7431-aba4-1cb98e04206a, partial; proved the caption was accurate, attempted approval, and hit the GitHub self-approval restriction)
+
+### keywords
+
+- PR #78, gh pr review, Review Can not approve your own pull request, ms/figure1-caption, sections/observations.tex, Figure 1 caption, REVIEW_REQUIRED, same GitHub identity
+
+## Task 2: Produce a read-only overlap map and authoritative shared-DM timing handoff, success
+
+### rollout_summary_files
+
+- rollout_summaries/2026-07-10T19-57-44-fieC-pr78_caption_review_and_dm_timing_handoff.md (cwd=/Users/jakobfaber/Developer/repos/github.com/jakobtfaber/Faber2026, rollout_path=/Users/jakobfaber/.codex/sessions/2026/07/10/rollout-2026-07-10T12-57-44-019f4d9b-8070-7431-aba4-1cb98e04206a.jsonl, updated_at=2026-07-10T22:48:37+00:00, thread_id=019f4d9b-8070-7431-aba4-1cb98e04206a, success; identified the active overlap, strongest timing provenance path, seven arrival-regression failures, and the real gating criteria for future shared-DM work)
+
+### keywords
+
+- shared-DM fit, chime_singlebeam, toa_crossmatch, battery_results.json, arrival_regression, chime_side_inputs.json, bursts.yaml, _cntr_bpc.npy, chi2_red, EMG chi2, dm-campaign-2026-07, pipeline/dispersion/chime_dm.py
+
+## User preferences
+
+- when the user asks to “submit an approving GitHub review” only if the caption matches -> attempt the real approval path and do not substitute a speculative summary for the requested review action [Task 1]
+- when the user follows up asking whether approval was blocked “e.g. same GitHub identity” -> state the concrete blocker immediately and plainly if the session cannot perform the action [Task 1]
+
+hook: PostToolUse
+hook: PostToolUse Completed
+**Listing current directory files**
+exec
+/bin/zsh -lc "pwd
+rg --files -g 'AGENTS.md' -g '"'!**/.git/**'"' .. | head -30
+rg --files dsa-origin-metadata-20260727 | sort
+find .. -maxdepth 3 -type d -name 'dsa110-*' -print" in /Users/jakobfaber/Data/Faber2026/review
+ succeeded in 259ms:
+/Users/jakobfaber/Data/Faber2026/review
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log
+dsa-origin-metadata-20260727/casey.json
+dsa-origin-metadata-20260727/chromatica.json
+dsa-origin-metadata-20260727/dsastorage_capture_raw.json
+dsa-origin-metadata-20260727/dsastorage_capture.json
+dsa-origin-metadata-20260727/freya.json
+dsa-origin-metadata-20260727/h17_fil_headers.json
+dsa-origin-metadata-20260727/h17_level3_zach_and_ledger.json
+dsa-origin-metadata-20260727/h17_migration_ledger_fil_records.json
+dsa-origin-metadata-20260727/hamilton.json
+dsa-origin-metadata-20260727/isha.json
+dsa-origin-metadata-20260727/johndoeii.json
+dsa-origin-metadata-20260727/mahi.json
+dsa-origin-metadata-20260727/oran.json
+dsa-origin-metadata-20260727/phineas.json
+dsa-origin-metadata-20260727/SUMMARY.md
+dsa-origin-metadata-20260727/trigger_mjd_microsecond_recovery.json
+dsa-origin-metadata-20260727/whitney.json
+dsa-origin-metadata-20260727/wilhelm.json
+dsa-origin-metadata-20260727/zach.json
+../preservation/dsa110-FLITS-unreferenced-20260725
+
+hook: PostToolUse
+hook: PostToolUse Completed
+**Inspecting local JSON captures**
+exec
+/bin/zsh -lc "sed -n '1,240p' dsa-origin-metadata-20260727/SUMMARY.md
+sed -n '1,260p' dsa-origin-metadata-20260727/trigger_mjd_microsecond_recovery.json
+sed -n '1,260p' dsa-origin-metadata-20260727/dsastorage_capture.json" in /Users/jakobfaber/Data/Faber2026/review
+ succeeded in 131ms:
+# DSA-110 origin metadata capture — 2026-07-27
+
+Reachability (updated 2026-07-27, later capture): h17 OK (all data below). h23: still UNREACHABLE — `host lxd110h23.pro.pvt` → NXDOMAIN network-wide; jump-forwarding to it refused ("Stdio forwarding request failed: Session open refused by peer"). dsa-storage: NOW REACHABLE via `ssh -o HostName=dsa-storage.ant.pvt dsastorage` (the stored `dsa-storage.ovro.pvt` hostname was stale; fixed in dotfiles ssh config). See "dsa-storage capture" section below — origin T2/T3 records recovered for 12/12 bursts (11 T2 JSONs + 1 T3 JSON; casey by .fil header only).
+
+| burst | obs id | tstart MJD (h17 .fil, full stored precision) | tsamp s | fch1 / foff / nchans | nbeams | origin cand. DM | origin cand. MJD | sha256 (full, ledger 2026-07-21) |
+|---|---|---|---|---|---|---|---|---|
+| casey | 240229aaad | 60369.37095 | 3.2768e-05 | 1498.75 / -0.03051757812 / 6144 | 198 | UNAVAILABLE | UNAVAILABLE | 8eb6070654387536… |
+| chromatica | 240203aacl | 60343.83182 | 3.2768e-05 | 1498.75 / -0.03051757812 / 6144 | 162 | UNAVAILABLE | UNAVAILABLE | 0e8959debce82776… |
+| freya | 230325aaag | 60028.071691 | 3.2768e-05 | 1498.75 / -0.03051757812 / 6144 | 141 | UNAVAILABLE | UNAVAILABLE | c813f6aa741eb37c… |
+| hamilton | 230913aaao | 60200.20716 | 3.2768e-05 | 1498.75 / -0.03051757812 / 6144 | 190 | UNAVAILABLE | UNAVAILABLE | 88a7b71f595f93f3… |
+| isha | 221113aaao | 59896.3865109765 | 3.2768e-05 | 1498.75 / -0.03051757812 / 6144 | 153 | UNAVAILABLE | UNAVAILABLE | 6b70d1cf3341c100… |
+| johndoeii | 230814aaas | 60170.360927 | 3.2768e-05 | 1498.75 / -0.03051757812 / 6144 | 93 | UNAVAILABLE | UNAVAILABLE | 8246bbc96d5348b6… |
+| mahi | 240122aaag | 60331.10428 | 3.2768e-05 | 1498.75 / -0.03051757812 / 6144 | 125 | UNAVAILABLE | UNAVAILABLE | 316718f6de89d557… |
+| oran | 220506aabd | 59705.597013 | 3.2768e-05 | 1498.75 / -0.03051757812 / 6144 | 180 | UNAVAILABLE | UNAVAILABLE | c22a72dd96b639d0… |
+| phineas | 230307aaao | 60010.378858 | 3.2768e-05 | 1498.75 / -0.03051757812 / 6144 | 218 | UNAVAILABLE | UNAVAILABLE | 8724d346f89722e2… |
+| whitney | 220310aaam | 59648.241721 | 3.2768e-05 | 1498.75 / -0.03051757812 / 6144 | 150 | UNAVAILABLE | UNAVAILABLE | e72aef49b31aa463… |
+| wilhelm | 221203aaaa | 59916.0017508958 | 3.2768e-05 | 1498.75 / -0.03051757812 / 6144 | 109 | UNAVAILABLE | UNAVAILABLE | 7120d95d4acc8ebc… |
+| zach | 220207aabh | 59617.808504 | 3.2768e-05 | 1498.75 / -0.03051757812 / 6144 | 136 | UNAVAILABLE | UNAVAILABLE | 074cf21a9b8c7120… |
+
+Notes:
+- All 12 files: 503316768 bytes, 32-bit, 6144 chans, fch1 1498.75 MHz, foff -0.03051757812 MHz, tsamp 3.2768e-05 s, telescope_id 66, source_name 'source' (no per-burst coordinates), NO refdm field — the SIGPROC headers carry no DM.
+- tstart precision varies: isha (59896.3865109765) and wilhelm (59916.0017508958) carry ~10 significant decimals; the other ten are rounded to 5-6 decimals as stored in the header itself (these are the exact doubles in the files, not display rounding).
+- Per-burst 'nbeams' differs (93-218) — likely repurposed as beam number of detection.
+- The numeric suffix on the old staging dirs (e.g. zach_..._210456524) is the CHIME event id, recorded per burst above.
+- zach anomaly: staging dir name carried chromatica's obs id (240203aacl); file content is genuinely zach (220207aabh, MJD 59617.8085 = 2022-02-07). zach authority fil is bit-identical to the independent Level3 staging copy at dsa_filterbanks/220207aabh/Level3/ (md5-1MB and full sha256 agree) — one genuine origin cross-check achieved.
+- Origin candidate DM/MJD (T3 JSONs on h23:/dataz/dsa110/T3/ and dsa-storage) NOT recovered — hosts unreachable non-interactively; re-run from an interactive session with the h17 key passphrase loaded into an agent. [SUPERSEDED same day — dsa-storage reached; see section below.]
+
+## dsa-storage capture — 2026-07-27 (second pass)
+
+Source: dsa-storage.ant.pvt, read-only. Canonical per-candidate tree:
+`/mnt/data/dsa110/candidates/candidates/<candname>/{Level2,Level3,other}` (125 candidate dirs; all 12 paper bursts present). T2 trigger JSON at `Level2/voltages/T2_<cand>.json`; Level3 holds `<cand>_dev_polcal_{I,Q,U,V}.fil`. Verbatim records + parsed .fil headers + first-1MB md5: `dsastorage_capture.json` (raw remote dump: `dsastorage_capture_raw.json`).
+
+Origin trigger records (T2 JSON `mjds` = trigger MJD, distinct from .fil `tstart` = file start; for these products the header tstart was set equal to the trigger mjds, rounded to the header's stored double — so tstart is NOT an independent file-start time):
+
+| burst | cand | trigger MJD (T2 `mjds`) | detection DM | snr | ibeam | source of record |
+|---|---|---|---|---|---|---|
+| zach | 220207aabh | 59617.80850364017 | 263.0 | 59.9635 | 135 | T2 JSON |
+| whitney | 220310aaam | 59648.24172074433 | 462.657 | 68.41 | 149 | T2 JSON |
+| oran | 220506aabd | 59705.59701292354 | 396.651 | 48.9187 | 179 | T2 JSON |
+| isha | 221113aaao | 59896.386510976576 | 411.027 | 9.92514 | 152 | T2 JSON |
+| wilhelm | 221203aaaa | 59916.00175089585 | 602.715 | 223.712 | 108 | T2 JSON |
+| phineas | 230307aaao | 60010.37885771851 | 608.854 | 89.536 | 217 | T2 JSON |
+| freya | 230325aaag | 60028.071690572535 | 914.359 | 55.9231 | 140 | T2 JSON |
+| johndoeii | 230814aaas | 60170.36092675556 | 696.411 | 45.0684 | 92 | T2 JSON |
+| hamilton | 230913aaao | 60200.20715808301 | 518.59 | 16.0543 | 189 | T2 JSON |
+| mahi | 240122aaag | 60331.10428001275 | 957.973 | 8.90358 | 124 | T2 JSON |
+| chromatica | 240203aacl | 60343.83182194854 | 272.407 | 38.8813 | 161 | T3 JSON (`Level3/240203aacl.json`; T2 JSON also present) |
+| casey | 240229aaad | 60369.37095 (from .fil tstart only, 5-dp precision) | NOT FOUND | — | 197 (nbeams−1) | no T2/T3 JSON on dsa-storage |
+
+h17 cross-check (Level3 `_dev_polcal_I.fil` vs h17 authority copies; tstart + size + first-1MB md5):
+- 9/12 bit-identical in first 1 MiB and same size/tstart: zach, whitney, oran, isha, wilhelm, phineas, freya, johndoeii, hamilton.
+- mahi and casey: identical headers/tstart/size but DIFFERENT first-1MB md5 (h17 bf3edf64…/46f1ad3e… vs dsa-storage 464f850b…/5d1e940b…) — plausibly different polarization-calibration runs; treat h17 files as a distinct product generation, but trigger MJD/DM above are unaffected (they come from T2 JSON / header).
+- chromatica: NO `_dev_polcal_*.fil` on dsa-storage (Level3 holds only the T3 JSON); h17's chromatica fil has no dsa-storage counterpart to compare. Raw per-beam `Level2/filterbank/240203aacl_*.fil` (256 beams) do exist.
+- ibeam vs nbeams: header `nbeams` = T2 `ibeam`+1 for every burst with a T2 record (confirms nbeams is repurposed as detection beam).
+
+casey exhaustive negative (so this search is not repeated): `240229aaad/` contains ONLY `Level3/` with the 4 polcal .fil (copied to dsa-storage 2025-02-12); no Level2, no T2/T3 JSON, no `other/`. Searched: `/mnt/data/dsa110/T2/` (date dirs end 2022-06), `/mnt/data/dsa110/T3/` (corr dirs, 2020–2021 era), `/mnt/data/dsa110/T4/candidates/` (223 timestamped dirs, none in 2024-02/03, no `*240229*`), `/mnt/data/bckuph23data/` (h23 backup: dsa110/{T1,T3,voltage,candplots} span 2021–2022 only; no `*240229*` at depth ≤4). The casey T2 record presumably lived on h23 (unreachable) or the live cluster.
+
+h23 BLOCKED: `host lxd110h23.pro.pvt` → NXDOMAIN (2026-07-27); ssh jump-forward attempt → "Stdio forwarding request failed: Session open refused by peer". Partial mitigation: `/mnt/data/bckuph23data` on dsa-storage is an h23 backup, but it predates the 2022-11→2024 bursts' records except what is already in `candidates/candidates/`.
+
+## Correction (2026-07-27, later session)
+
+Earlier claim "tstart == trigger MJD (µs precision)" is corrected: full-precision
+re-read of the .fil header doubles (struct repr, h17) shows tstart stores a
+ROUNDED copy of the trigger MJD — casey 5 dp (~1 s), most bursts 6 dp (~86 ms),
+isha/wilhelm 10 dp (~10 µs). The only full-precision trigger time is T2 `mjds`
+(double, ~11 decimal digits ≈ 1 µs floor at MJD~6e4; float64 cannot resolve a
+12th decimal digit). Anchor TOAs to T2 `mjds`, never the .fil header. For sub-µs
+absolute time use integer `specnum` × tsamp from a known spectrum-counter epoch,
+or a split (int MJD + seconds-in-day) representation downstream.
+Full-precision tstart values per burst:
+casey 60369.37095 | chromatica 60343.83182 | freya 60028.071691
+hamilton 60200.20716 | isha 59896.3865109765 | johndoeii 60170.360927
+mahi 60331.10428 | oran 59705.597013 | phineas 60010.378858
+whitney 59648.241721 | wilhelm 59916.0017508958 | zach 59617.808504
+
+## casey gap CLOSED (2026-07-27, later session)
+
+h23 (lxd110h23) found alive at 10.42.0.232 via MAAS (DNS registration lost;
+pool `dataz` re-imported readonly after reboot). Recovered
+T2_240229aaad.json: mjds=60369.37095224303 (full double, ~µs), specnum=34373444,
+dm=491.554, snr=93.8694, ibeam=197, ibox=2. Trigger-MJD coverage now 12/12.
+h17 casey .fil matches the h23 original (md5 first-1MB 46f1ad3eeff8b1629340d47f5e4b1f07,
+size 503316768); the divergent casey copy is on dsa-storage, not h17.
+Bonus: casey raw voltage dumps (16 subbands) survive on h23.
+
+## Second correction (2026-07-27): trigger-MJD precision is ~5 ms, not µs
+
+T2 `mjds` = etcd anchor + Heimdall's TEXT-serialized elapsed seconds (6 sig
+figs, pipeline.cu:814-815; cluster_heimdall.py:73). At hour-scale elapsed
+times the serialization quantum is 0.01 s => real precision ~5 ms for ALL 12
+trigger MJDs. Integer specnum is exact; sub-ms recovery needs armed_mjd +
+utc_start (never archived in candidate products). See
+../specnum-epoch-recon/result.md.
+
+## Microsecond trigger MJDs recovered arithmetically (2026-07-27)
+
+Owner required µs precision (issue #271). The Heimdall 6-sig-fig serialization
+error is exactly invertible: elapsed_exact = (specnum/4 + 1907) x 131.072 us is
+integer arithmetic; T_exact = mjds_T2 + (elapsed_exact - round6(elapsed_exact))/86400.
+All 12 computed in trigger_mjd_microsecond_recovery.json (corrections -4.7..+4.6 ms,
+all within the predicted +/-5 ms bound; zach +237.440 us matches an independent
+derivation). Residual uncertainty ~1-3 us from float64 storage of mjds and T2's
+internal float64 sums. Assumptions verified in pinned code: heimdall search
+dt = 4 x 32.768 us; C++ default 6-sig-fig ostream serialization
+(pipeline.cu:814-815); armed_mjd = integer UTC second (dsaX_snap.py sync_time).
+{
+ "zach": {
+  "mjds_T2": 59617.80850364017,
+  "specnum": 106741952,
+  "itime": 26687395,
+  "elapsed_exact_s": 3497.9702374400003,
+  "serialized_s": 3497.97,
+  "correction_us": 237.44000054648495,
+  "mjd_trigger_exact": 59617.80850364292
+ },
+ "whitney": {
+  "mjds_T2": 59648.24172074433,
+  "specnum": 71488200,
+  "itime": 17873957,
+  "elapsed_exact_s": 2342.7752919040004,
+  "serialized_s": 2342.78,
+  "correction_us": -4708.09599983113,
+  "mjd_trigger_exact": 59648.24172068984
+ },
+ "oran": {
+  "mjds_T2": 59705.59701292354,
+  "specnum": 66099764,
+  "itime": 16526848,
+  "elapsed_exact_s": 2166.207021056,
+  "serialized_s": 2166.21,
+  "correction_us": -2978.9440000058676,
+  "mjd_trigger_exact": 59705.59701288906
+ },
+ "isha": {
+  "mjds_T2": 59896.386510976576,
+  "specnum": 59504232,
+  "itime": 14877965,
+  "elapsed_exact_s": 1950.0846284800002,
+  "serialized_s": 1950.08,
+  "correction_us": 4628.480000292257,
+  "mjd_trigger_exact": 59896.38651103015
+ },
+ "wilhelm": {
+  "mjds_T2": 59916.00175089585,
+  "specnum": 19223248,
+  "itime": 4807719,
+  "elapsed_exact_s": 630.157344768,
+  "serialized_s": 630.157,
+  "correction_us": 344.76799999083596,
+  "mjd_trigger_exact": 59916.001750899835
+ },
+ "phineas": {
+  "mjds_T2": 60010.37885771851,
+  "specnum": 109721092,
+  "itime": 27432180,
+  "elapsed_exact_s": 3595.59069696,
+  "serialized_s": 3595.59,
+  "correction_us": 696.9599999138154,
+  "mjd_trigger_exact": 60010.37885772658
+ },
+ "freya": {
+  "mjds_T2": 60028.071690572535,
+  "specnum": 4776884,
+  "itime": 1196128,
+  "elapsed_exact_s": 156.778889216,
+  "serialized_s": 156.779,
+  "correction_us": -110.78399998609711,
+  "mjd_trigger_exact": 60028.071690571254
+ },
+ "johndoeii": {
+  "mjds_T2": 60170.36092675556,
+  "specnum": 26599316,
+  "itime": 6651736,
+  "elapsed_exact_s": 871.856340992,
+  "serialized_s": 871.856,
+  "correction_us": 340.99200001946883,
+  "mjd_trigger_exact": 60170.3609267595
+ },
+ "hamilton": {
+  "mjds_T2": 60200.20715808301,
+  "specnum": 14497616,
+  "itime": 3626311,
+  "elapsed_exact_s": 475.307835392,
+  "serialized_s": 475.308,
+  "correction_us": -164.60799997730646,
+  "mjd_trigger_exact": 60200.2071580811
+ },
+ "mahi": {
+  "mjds_T2": 60331.10428001275,
+  "specnum": 46574972,
+  "itime": 11645650,
+  "elapsed_exact_s": 1526.4186368,
+  "serialized_s": 1526.42,
+  "correction_us": -1363.2000000143307,
+  "mjd_trigger_exact": 60331.10427999697
+ },
+ "chromatica": {
+  "mjds_T2": 60343.83182194854,
+  "specnum": 36279092,
+  "itime": 9071680,
+  "elapsed_exact_s": 1189.04324096,
+  "serialized_s": 1189.04,
+  "correction_us": 3240.9600000846694,
+  "mjd_trigger_exact": 60343.831821986045
+ },
+ "casey": {
+  "mjds_T2": 60369.37095224303,
+  "specnum": 34373444,
+  "itime": 8595268,
+  "elapsed_exact_s": 1126.5989672960002,
+  "serialized_s": 1126.6,
+  "correction_us": -1032.7039997264365,
+  "mjd_trigger_exact": 60369.370952231075
+ }
+}{
+ "captured": "2026-07-27T12:57:29.181799",
+ "source_host": "dsa-storage.ant.pvt (ssh alias dsastorage)",
+ "source_root": "/mnt/data/dsa110/candidates/candidates/<cand>/",
+ "method": "read-only ssh; T2/T3 JSON cat verbatim; sigproc header struct-parse; md5 of first 1 MiB only",
+ "bursts": {
+  "zach": {
+   "candidate": "220207aabh",
+   "candidate_dir": "/mnt/data/dsa110/candidates/candidates/220207aabh",
+   "T2_json_path": "/mnt/data/dsa110/candidates/candidates/220207aabh/Level2/voltages/T2_220207aabh.json",
+   "T2_json": {
+    "220207aabh": {
+     "mjds": 59617.80850364017,
+     "snr": 59.9635,
+     "ibox": 2,
+     "dm": 263.0,
+     "ibeam": 135,
+     "cntb": 6,
+     "cntc": 492,
+     "specnum": 106741952,
+     "ra": 310.8033379231398,
+     "dec": 71.55298862293469
+    }
+   },
+   "T2_json_mtime": 1736106388.4793582,
+   "level3_polcal_I_fil": {
+    "path": "/mnt/data/dsa110/candidates/candidates/220207aabh/Level3/220207aabh_dev_polcal_I.fil",
+    "telescope_id": 66,
+    "az_start": "0.0",
+    "nbits": 32,
+    "source_name": "source",
+    "data_type": 1,
+    "nchans": 6144,
+    "machine_id": 99,
+    "tsamp": "3.2768e-05",
+    "foff": "-0.03051757812",
+    "nbeams": 136,
+    "fch1": "1498.75",
+    "tstart": "59617.808504",
+    "nifs": 1,
+    "src_raj": "0.0",
+    "src_dej": "0.0",
+    "header_size": 288,
+    "file_size": 503316768,
+    "md5_first_1MB": "7619b03b45f33f1349157e5b19fb2b7e",
+    "mtime": 1691091598.1710782
+   },
+   "h17_comparison": {
+    "tstart_match": true,
+    "size_match": true,
+    "md5_first_1MB_match": true,
+    "h17_md5": "7619b03b45f33f1349157e5b19fb2b7e",
+    "storage_md5": "7619b03b45f33f1349157e5b19fb2b7e"
+   }
+  },
+  "whitney": {
+   "candidate": "220310aaam",
+   "candidate_dir": "/mnt/data/dsa110/candidates/candidates/220310aaam",
+   "T2_json_path": "/mnt/data/dsa110/candidates/candidates/220310aaam/Level2/voltages/T2_220310aaam.json",
+   "T2_json": {
+    "220310aaam": {
+     "mjds": 59648.24172074433,
+     "snr": 68.41,
+     "ibox": 4,
+     "dm": 462.657,
+     "ibeam": 149,
+     "cntb": 6,
+     "cntc": 284,
+     "specnum": 71488200,
+     "ra": 136.20953297063838,
+     "dec": 71.72297688691368
+    }
+   },
+   "T2_json_mtime": 1751682826.801846,
+   "level3_polcal_I_fil": {
+    "path": "/mnt/data/dsa110/candidates/candidates/220310aaam/Level3/220310aaam_dev_polcal_I.fil",
+    "telescope_id": 66,
+    "az_start": "0.0",
+    "nbits": 32,
+    "source_name": "source",
+    "data_type": 1,
+    "nchans": 6144,
+    "machine_id": 99,
+    "tsamp": "3.2768e-05",
+    "foff": "-0.03051757812",
+    "nbeams": 150,
+    "fch1": "1498.75",
+    "tstart": "59648.241721",
+    "nifs": 1,
+    "src_raj": "0.0",
+    "src_dej": "0.0",
+    "header_size": 288,
+    "file_size": 503316768,
+    "md5_first_1MB": "5fb8f88ce5d29911f1cac9338e6bbce5",
+    "mtime": 1724466746.313829
+   },
+   "h17_comparison": {
+    "tstart_match": true,
+    "size_match": true,
+    "md5_first_1MB_match": true,
+    "h17_md5": "5fb8f88ce5d29911f1cac9338e6bbce5",
+    "storage_md5": "5fb8f88ce5d29911f1cac9338e6bbce5"
+   }
+  },
+  "oran": {
+   "candidate": "220506aabd",
+   "candidate_dir": "/mnt/data/dsa110/candidates/candidates/220506aabd",
+   "T2_json_path": "/mnt/data/dsa110/candidates/candidates/220506aabd/Level2/voltages/T2_220506aabd.json",
+   "T2_json": {
+    "220506aabd": {
+     "mjds": 59705.59701292354,
+     "snr": 48.9187,
+     "ibox": 2,
+     "dm": 396.651,
+     "ibeam": 179,
+     "cntb": 6,
+     "cntc": 285,
+     "specnum": 66099764,
+     "ra": 321.1304186592916,
+     "dec": 71.53652002753087
+    }
+   },
+   "T2_json_mtime": 1751684537.6836998,
+   "level3_polcal_I_fil": {
+    "path": "/mnt/data/dsa110/candidates/candidates/220506aabd/Level3/220506aabd_dev_polcal_I.fil",
+    "telescope_id": 66,
+    "az_start": "0.0",
+    "nbits": 32,
+    "source_name": "source",
+    "data_type": 1,
+    "nchans": 6144,
+    "machine_id": 99,
+    "tsamp": "3.2768e-05",
+    "foff": "-0.03051757812",
+    "nbeams": 180,
+    "fch1": "1498.75",
+    "tstart": "59705.597013",
+    "nifs": 1,
+    "src_raj": "0.0",
+    "src_dej": "0.0",
+    "header_size": 288,
+    "file_size": 503316768,
+    "md5_first_1MB": "030d3932ab89e6ce19f14e42be76b114",
+    "mtime": 1724466860.7190123
+   },
+   "h17_comparison": {
+    "tstart_match": true,
+    "size_match": true,
+    "md5_first_1MB_match": true,
+    "h17_md5": "030d3932ab89e6ce19f14e42be76b114",
+    "storage_md5": "030d3932ab89e6ce19f14e42be76b114"
+   }
+  },
+  "isha": {
+   "candidate": "221113aaao",
+   "candidate_dir": "/mnt/data/dsa110/candidates/candidates/221113aaao",
+   "T2_json_path": "/mnt/data/dsa110/candidates/candidates/221113aaao/Level2/voltages/T2_221113aaao.json",
+   "T2_json": {
+    "221113aaao": {
+     "mjds": 59896.386510976576,
+     "snr": 9.92514,
+     "ibox": 1,
+     "dm": 411.027,
+     "ibeam": 152,
+     "cntb": 2,
+     "cntc": 8,
+     "specnum": 59504232,
+     "ra": 72.84063916629988,
+     "dec": 71.61310442338737,
+     "gulp": 908
+    }
+   },
+   "T2_json_mtime": 1668354773.703298,
+   "level3_polcal_I_fil": {
+    "path": "/mnt/data/dsa110/candidates/candidates/221113aaao/Level3/221113aaao_dev_polcal_I.fil",
+    "telescope_id": 66,
+    "az_start": "0.0",
+    "nbits": 32,
+    "source_name": "source",
+    "data_type": 1,
+    "nchans": 6144,
+    "machine_id": 99,
+    "tsamp": "3.2768e-05",
+    "foff": "-0.03051757812",
+    "nbeams": 153,
+    "fch1": "1498.75",
+    "tstart": "59896.3865109765",
+    "nifs": 1,
+    "src_raj": "0.0",
+    "src_dej": "0.0",
+    "header_size": 288,
+    "file_size": 503316768,
+    "md5_first_1MB": "2a9914c8f0f68ed14bd1d48d6b247ec9",
+    "mtime": 1724505674.3680685
+   },
+   "h17_comparison": {
+    "tstart_match": true,
+    "size_match": true,
+    "md5_first_1MB_match": true,
+    "h17_md5": "2a9914c8f0f68ed14bd1d48d6b247ec9",
+    "storage_md5": "2a9914c8f0f68ed14bd1d48d6b247ec9"
+   }
+  },
+  "wilhelm": {
+   "candidate": "221203aaaa",
+   "candidate_dir": "/mnt/data/dsa110/candidates/candidates/221203aaaa",
+   "T2_json_path": "/mnt/data/dsa110/candidates/candidates/221203aaaa/Level2/voltages/T2_221203aaaa.json",
+   "T2_json": {
+    "221203aaaa": {
+     "mjds": 59916.00175089585,
+     "snr": 223.712,
+     "ibox": 2,
+     "dm": 602.715,
+     "ibeam": 108,
+     "cntb": 12,
+     "cntc": 133,
+     "specnum": 19223248,
+     "ra": 314.2951436532319,
+     "dec": 71.56102219775967,
+     "gulp": 293
+    }
+   },
+   "T2_json_mtime": 1670026253.6896527,
+   "T3_json_path": "/mnt/data/dsa110/candidates/candidates/221203aaaa/Level3/221203aaaa.json",
+   "T3_json": {
+    "mjds": 59916.00175089585,
+    "snr": 223.712,
+    "ibox": 2,
+    "dm": 602.715,
+    "ibeam": 108,
+    "cntb": 12,
+    "cntc": 133,
+    "specnum": 19223248,
+    "ra": 314.2951436532319,
+    "dec": 71.56102219775967,
+    "trigname": "221203aaaa",
+    "gulp": 293,
+    "filterbank": "/dataz/dsa110/candidates/221203aaaa/Level2/filterbank",
+    "filfile": "/dataz/dsa110/operations/T1//221203aaaa/221203aaaa_109.fil",
+    "filfile_cand": "/dataz/dsa110/candidates/221203aaaa/Level2/filterbank/221203aaaa_109.fil",
+    "filplot_cand": "/dataz/dsa110/candidates/221203aaaa/other/221203aaaa.png",
+    "candplot": "/dataz/dsa110/operations/T3/221203aaaa.png",
+    "save": false,
+    "label": null,
+    "injected": false,
+    "probability": 1.0,
+    "real": true,
+    "T2_json": "/dataz/dsa110/candidates/221203aaaa/Level2/voltages/T2_221203aaaa.json",
+    "T2_csv": "/dataz/dsa110/candidates/221203aaaa/Level2/T2_221203aaaa.csv",
+    "corr03_data": null,
+    "corr03_header": null,
+    "corr04_data": null,
+    "corr04_header": null,
+    "corr05_data": null,
+    "corr05_header": null,
+    "corr06_data": null,
+    "corr06_header": null,
+    "corr07_data": null,
+    "corr07_header": null,
+    "corr08_data": null,
+
+hook: PostToolUse
+hook: PostToolUse Completed
+**Planning system-wide clone search**
+codex
+The artifact itself already contains a warning sign: the formula assumes an exact inverse of one lossy text conversion, but that is only valid if no other index origin, float conversion, or pipeline-version change enters the path. I’m now testing those hidden invariants rather than accepting the correction-range “looks right” argument.
+exec
+/bin/zsh -lc "find /Users/jakobfaber/Developer /Users/jakobfaber/Data -type d \\( -name 'dsa110-T2' -o -name 'dsa110-mbheimdall' -o -name '*mbheimdall*' \\) 2>/dev/null | head -80
+rg -n 'cluster_heimdall|pipeline\\.cu|131\\.072|1907|samp_idx' /Users/jakobfaber/Data/Faber2026/review -g '*.{py,cu,h,hpp,json,md,log,txt}' | head -200" in /Users/jakobfaber/Data/Faber2026/review
+2026-07-27T20:46:31.014311Z ERROR codex_core::tools::router: error=Exit code: 124
+Wall time: 20 seconds
+Output:
+command timed out after 20007 milliseconds
+
+ exited 124 in 20007ms:
+**Planning repository file search**
+exec
+/bin/zsh -lc "find /Users/jakobfaber/Developer/repos /Users/jakobfaber/Developer/reference /Users/jakobfaber/Developer/research -maxdepth 6 -type d \\( -name 'dsa110-T2' -o -name 'dsa110-mbheimdall' -o -name '*mbheimdall*' \\) 2>/dev/null
+rg -n 'cluster_heimdall|pipeline\\.cu|131\\.072|1907|samp_idx' . -g '*.{py,cu,h,hpp,json,md,log,txt}'" in /Users/jakobfaber/Data/Faber2026/review
+ succeeded in 1312ms:
+./specnum-epoch-recon/result.md:4:against the pinned sources (cluster_heimdall.py, pipeline.cu fetched and read).
+./specnum-epoch-recon/result.md:11:- Heimdall search sample `itime`; T2: specnum = (itime - 1907) * 4.
+./specnum-epoch-recon/result.md:16:- mbheimdall streams candidates over socket as text: integer samp_idx AND
+./specnum-epoch-recon/result.md:17:  samp_idx*dt via C++ default 6-sig-fig formatting (Pipeline/pipeline.cu:814-815).
+./specnum-epoch-recon/result.md:19:  (T2/cluster_heimdall.py:73, ret_time from etcd armed_mjd/utc_start).
+./specnum-epoch-recon/codex.stdout.log:11:specnum = 4 * (itime - 1907)
+./specnum-epoch-recon/codex.stdout.log:16:    armed_mjd + (utc_start + 1907*4)*q/86400
+./specnum-epoch-recon/codex.stdout.log:27:- The T2 revision current on 2022-02-07 defines `offset=1907`, `downsample=4`, obtains the absolute MJD from the same live anchors, and writes `specnum=(itime-offset)*downsample`: [`cluster_heimdall.py`](https://github.com/dsa110/dsa110-T2/blob/4ac0fa05223d0c821e0ad8080e8b33d9e6b432d7/T2/cluster_heimdall.py).
+./specnum-epoch-recon/codex.stdout.log:28:- MBHeimdall emits both integer `samp_idx` and `samp_idx*dt`: [`pipeline.cu`](https://github.com/dsa110/dsa110-mbheimdall/blob/ec8a258b86f519800bc8331c1ee96ed2aaedcf87/Pipeline/pipeline.cu#L633-L653).
+./specnum-epoch-recon/codex.stdout.log:49:There is also a decisive precision caveat: MBHeimdall serialized `samp_idx*dt` using default C++ stream precision—six significant digits. For this example, the exact elapsed value `3497.970237440 s` would be serialized as `3497.97 s`, losing `237.440 µs`; the general rounding quantum near this elapsed time is `0.01 s`. Consequently, `mjds - specnum*q/86400` reproduces the archived T2 time axis, but it is **not a defensible sub-microsecond physical epoch**. The integer `armed_mjd`/`utc_start` anchor, or an equivalent high-precision run header, is needed.
+./specnum-epoch-recon/codex.stderr.log:459:web search: https://github.com/dsa110/dsa110-T2/blob/4ac0fa05223d0c821e0ad8080e8b33d9e6b432d7/T2/cluster_heimdall.py
+./specnum-epoch-recon/codex.stderr.log:536:The reset convention is now clear: the hardware sequence number is a 35-bit spectrum counter carried in every SNAP packet and reset by the SNAP synchronization/arm. The search pipeline then chooses an integer `UTC_START` within that running counter; T2’s exported `specnum` is relative to that search-capture start (with a fixed 1907-search-sample alignment correction), not relative to the later voltage dump. I’m checking whether serialization precision weakens the nominal 32.768 µs timing.
+./specnum-epoch-recon/codex.stderr.log:543:/bin/zsh -lc "python3 -c 'from decimal import Decimal, getcontext; getcontext().prec=30; s=Decimal(106741952); tick=Decimal(\"0.000032768\"); off=Decimal(1907)*4; rel=(s+off)*tick; mjd=Decimal(\"59617.80850364017\"); epoch=mjd-s*tick/Decimal(86400); ret=mjd-rel/Decimal(86400); print(\"itime\", int(s/4)+1907); print(\"rel\",rel); print(\"epoch\",epoch); print(\"ret\",ret); print(\"tick_epoch_sod\",(epoch-int(epoch))*Decimal(86400)); print(\"ret_sod\",(ret-int(ret))*Decimal(86400))'" in /Users/jakobfaber/Data/Faber2026/review/specnum-epoch-recon
+./specnum-epoch-recon/codex.stderr.log:851:specnum = 4 * (itime - 1907)
+./specnum-epoch-recon/codex.stderr.log:856:    armed_mjd + (utc_start + 1907*4)*q/86400
+./specnum-epoch-recon/codex.stderr.log:867:- The T2 revision current on 2022-02-07 defines `offset=1907`, `downsample=4`, obtains the absolute MJD from the same live anchors, and writes `specnum=(itime-offset)*downsample`: [`cluster_heimdall.py`](https://github.com/dsa110/dsa110-T2/blob/4ac0fa05223d0c821e0ad8080e8b33d9e6b432d7/T2/cluster_heimdall.py).
+./specnum-epoch-recon/codex.stderr.log:868:- MBHeimdall emits both integer `samp_idx` and `samp_idx*dt`: [`pipeline.cu`](https://github.com/dsa110/dsa110-mbheimdall/blob/ec8a258b86f519800bc8331c1ee96ed2aaedcf87/Pipeline/pipeline.cu#L633-L653).
+./specnum-epoch-recon/codex.stderr.log:889:There is also a decisive precision caveat: MBHeimdall serialized `samp_idx*dt` using default C++ stream precision—six significant digits. For this example, the exact elapsed value `3497.970237440 s` would be serialized as `3497.97 s`, losing `237.440 µs`; the general rounding quantum near this elapsed time is `0.01 s`. Consequently, `mjds - specnum*q/86400` reproduces the archived T2 time axis, but it is **not a defensible sub-microsecond physical epoch**. The integer `armed_mjd`/`utc_start` anchor, or an equivalent high-precision run header, is needed.
+./dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:14:Adversarial review of a timing-recovery claim; try to REFUTE it. Claim: DSA-110 T2 trigger MJDs can be corrected to ~µs by T_exact = mjds_T2 + (elapsed_exact - round6(elapsed_exact))/86400, where elapsed_exact = (specnum/4 + 1907) * 131.072e-6 s and round6 = C++ default 6-significant-digit ostream serialization. Basis: dsa110-T2 cluster_heimdall.py@4ac0fa0 line 73 builds mjds = ret_time + heimdall_serialized_elapsed/86400, offset=1907 downsample=4; dsa110-mbheimdall pipeline.cu@ec8a258 lines 814-815 stream samp_idx and samp_idx*dt with default precision. Files: ~/Data/Faber2026/review/dsa-origin-metadata-20260727/trigger_mjd_microsecond_recovery.json (12 bursts, corrections -4.7..+4.6 ms) and dsastorage_capture.json (raw T2 records). Attack angles: (1) is heimdall dt really 131.072 us for these observations (check dsa110-mbheimdall/T2 configs), (2) does T2 read the serialized text column or the integer itime, (3) C++ %g vs setprecision rounding mode mismatches vs Python Decimal prec=6, (4) is samp_idx in the socket stream the same quantity T2 calls itime and uses in specnum=(itime-1907)*4, (5) gulp/first_idx offsets that would break elapsed=itime*dt, (6) float64 error accumulation in T2's mjds construction, (7) any era-dependence 2022-2024 across the 12 bursts (pinned commit was Feb 2022; casey is Feb 2024 - check whether offset/downsample/dt or serialization changed in dsa110-T2 and mbheimdall history between 2022-02 and 2024-03). Verdict per angle: REFUTED / SURVIVES / UNRESOLVED, with code citations. Print the full verdict to stdout.
+./dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:359:figs, pipeline.cu:814-815; cluster_heimdall.py:73). At hour-scale elapsed
+./dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:368:error is exactly invertible: elapsed_exact = (specnum/4 + 1907) x 131.072 us is
+./dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:375:(pipeline.cu:814-815); armed_mjd = integer UTC second (dsaX_snap.py sync_time).
+./dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:753:rg -n 'cluster_heimdall|pipeline\\.cu|131\\.072|1907|samp_idx' /Users/jakobfaber/Data/Faber2026/review -g '*.{py,cu,h,hpp,json,md,log,txt}' | head -200" in /Users/jakobfaber/Data/Faber2026/review
+./dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:763:rg -n 'cluster_heimdall|pipeline\\.cu|131\\.072|1907|samp_idx' . -g '*.{py,cu,h,hpp,json,md,log,txt}'" in /Users/jakobfaber/Data/Faber2026/review
+./dsa-origin-metadata-20260727/SUMMARY.md:89:figs, pipeline.cu:814-815; cluster_heimdall.py:73). At hour-scale elapsed
+./dsa-origin-metadata-20260727/SUMMARY.md:98:error is exactly invertible: elapsed_exact = (specnum/4 + 1907) x 131.072 us is
+./dsa-origin-metadata-20260727/SUMMARY.md:105:(pipeline.cu:814-815); armed_mjd = integer UTC second (dsaX_snap.py sync_time).
+
+hook: PostToolUse
+hook: PostToolUse Completed
+**Planning source retrieval via GitHub web**
+**Deferring search to Sourcegraph tool**
+**Planning parallel repo listing approach**
+mcp: sourcegraph/list_repos started
+mcp: sourcegraph/list_repos (completed)
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: 
+web search: https://github.com/dsa110/dsa110-T2/blob/4ac0fa05223d0c821e0ad8080e8b33d9e6b432d7/T2/cluster_heimdall.py
+hook: PostToolUse
+hook: PostToolUse Completed
+**Planning access to raw GitHub URLs**
+web search: 
+web search: 
+hook: PostToolUse
+hook: PostToolUse Completed
+**Exploring repo file tree via Git commands**
+exec
+/bin/zsh -lc 'git ls-remote https://github.com/dsa110/dsa110-T2.git HEAD refs/heads/master refs/heads/main
+git ls-remote https://github.com/dsa110/dsa110-mbheimdall.git HEAD refs/heads/master refs/heads/main' in /Users/jakobfaber/Data/Faber2026/review
+2026-07-27T20:47:07.177835Z ERROR codex_core::tools::router: error=Exit code: 128
+Wall time: 0.3 seconds
+Output:
+fatal: unable to access 'https://github.com/dsa110/dsa110-T2.git/': Could not resolve host: github.com
+fatal: unable to access 'https://github.com/dsa110/dsa110-mbheimdall.git/': Could not resolve host: github.com
+
+ exited 128 in 275ms:
+fatal: unable to access 'https://github.com/dsa110/dsa110-T2.git/': Could not resolve host: github.com
+fatal: unable to access 'https://github.com/dsa110/dsa110-mbheimdall.git/': Could not resolve host: github.com
+
+**Searching GitHub repo configurations**
+web search: 
+web search: site:github.com/dsa110/dsa110-mbheimdall "dt" "131.072" ...
+hook: PostToolUse
+hook: PostToolUse Completed
+**Exploring GitHub repo tree via web**
+web search: 
+web search: https://github.com/dsa110/dsa110-mbheimdall/tree/ec8a258b86f519800bc8331c1ee96ed2aaedcf87
+hook: PostToolUse
+hook: PostToolUse Completed
+**Inspecting Scripts and Config folders**
+web search: 
+web search: 
+hook: PostToolUse
+hook: PostToolUse Completed
+**Inspecting heimdall.cpp for mbheimdall configs**
+web search: 
+web search: 
+hook: PostToolUse
+hook: PostToolUse Completed
+**Inspecting heimdall.C and Sigproc headers**
+web search: 
+web search: 
+hook: PostToolUse
+hook: PostToolUse Completed
+**Investigating data source patterns**
+web search: 
+web search: 'TSAMP'
+hook: PostToolUse
+hook: PostToolUse Completed
+**Searching configs in repos**
+mcp: sourcegraph/keyword_search started
+mcp: sourcegraph/keyword_search (completed)
+hook: PostToolUse
+hook: PostToolUse Completed
+**Evaluating GitHub API recursive tree query**
+web search: 
+web search: https://api.github.com/repos/dsa110/dsa110-mbheimdall/git/trees/ec8a258b86f519800bc8331c1ee96ed2aaedcf87?recursive=1
+hook: PostToolUse
+hook: PostToolUse Completed
+**Planning historical commit retrieval**
+web search: 
+web search: https://github.com/dsa110/dsa110-T2/commits/4ac0fa05223d0c821e0ad8080e8b33d9e6b432d7/T2/cluster_heimdall.py
+hook: PostToolUse
+hook: PostToolUse Completed
+**Verifying commit history timing**
+web search: 
+web search: 
+hook: PostToolUse
+hook: PostToolUse Completed
+**Comparing master T2 2020 to development 2022**
+web search: 
+web search: https://github.com/dsa110/dsa110-T2/commits/development/T2/cluster_heimdall.py
+hook: PostToolUse
+hook: PostToolUse Completed
+**Accessing current development source**
+web search: 
+web search: https://github.com/dsa110/dsa110-T2/blob/development/T2/cluster_heimdall.py
+hook: PostToolUse
+hook: PostToolUse Completed
+**Identifying development patterns**
+web search: 
+web search: 'offset = 1907'
+hook: PostToolUse
+hook: PostToolUse Completed
+**Planning to extract parser context**
+web search: 
+web search: 
+hook: PostToolUse
+hook: PostToolUse Completed
+**Inspecting hd_execute and first_idx handling**
+web search: 
+web search: 'first_idx'
+hook: PostToolUse
+hook: PostToolUse Completed
+**Identifying rollover indexing risk**
+**Analyzing Decimal precision handling**
+exec
+/bin/zsh -lc "rg -n \"Decimal|round6|format\\(|trigger_mjd_microsecond|elapsed_exact|serialized_s\" dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log specnum-epoch-recon -g '*.log' -g '*.py' -g '*.md' | head -160
+python3 - <<'PY'
+import json, math
+from decimal import Decimal, getcontext, ROUND_HALF_EVEN
+p='dsa-origin-metadata-20260727/trigger_mjd_microsecond_recovery.json'
+d=json.load(open(p))
+for k,v in d.items():
+    exact=(Decimal(v['specnum'])/Decimal(4)+Decimal(1907))*Decimal('0.000131072')
+    cpp=float(format(float(exact),'.6g'))
+    print(k, exact, format(float(exact),'.6g'), v['serialized_s'], (cpp-v['serialized_s'])*1e6)
+PY" in /Users/jakobfaber/Data/Faber2026/review
+2026-07-27T20:48:47.256217Z ERROR codex_core::tools::router: error=Exit code: 1
+Wall time: 0.2 seconds
+Output:
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:14:Adversarial review of a timing-recovery claim; try to REFUTE it. Claim: DSA-110 T2 trigger MJDs can be corrected to ~µs by T_exact = mjds_T2 + (elapsed_exact - round6(elapsed_exact))/86400, where elapsed_exact = (specnum/4 + 1907) * 131.072e-6 s and round6 = C++ default 6-significant-digit ostream serialization. Basis: dsa110-T2 cluster_heimdall.py@4ac0fa0 line 73 builds mjds = ret_time + heimdall_serialized_elapsed/86400, offset=1907 downsample=4; dsa110-mbheimdall pipeline.cu@ec8a258 lines 814-815 stream samp_idx and samp_idx*dt with default precision. Files: ~/Data/Faber2026/review/dsa-origin-metadata-20260727/trigger_mjd_microsecond_recovery.json (12 bursts, corrections -4.7..+4.6 ms) and dsastorage_capture.json (raw T2 records). Attack angles: (1) is heimdall dt really 131.072 us for these observations (check dsa110-mbheimdall/T2 configs), (2) does T2 read the serialized text column or the integer itime, (3) C++ %g vs setprecision rounding mode mismatches vs Python Decimal prec=6, (4) is samp_idx in the socket stream the same quantity T2 calls itime and uses in specnum=(itime-1907)*4, (5) gulp/first_idx offsets that would break elapsed=itime*dt, (6) float64 error accumulation in T2's mjds construction, (7) any era-dependence 2022-2024 across the 12 bursts (pinned commit was Feb 2022; casey is Feb 2024 - check whether offset/downsample/dt or serialization changed in dsa110-T2 and mbheimdall history between 2022-02 and 2024-03). Verdict per angle: REFUTED / SURVIVES / UNRESOLVED, with code citations. Print the full verdict to stdout.
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:257:dsa-origin-metadata-20260727/trigger_mjd_microsecond_recovery.json
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:268:sed -n '1,260p' dsa-origin-metadata-20260727/trigger_mjd_microsecond_recovery.json
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:368:error is exactly invertible: elapsed_exact = (specnum/4 + 1907) x 131.072 us is
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:369:integer arithmetic; T_exact = mjds_T2 + (elapsed_exact - round6(elapsed_exact))/86400.
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:370:All 12 computed in trigger_mjd_microsecond_recovery.json (corrections -4.7..+4.6 ms,
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:381:  "elapsed_exact_s": 3497.9702374400003,
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:382:  "serialized_s": 3497.97,
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:390:  "elapsed_exact_s": 2342.7752919040004,
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:391:  "serialized_s": 2342.78,
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:399:  "elapsed_exact_s": 2166.207021056,
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:400:  "serialized_s": 2166.21,
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:408:  "elapsed_exact_s": 1950.0846284800002,
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:409:  "serialized_s": 1950.08,
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:417:  "elapsed_exact_s": 630.157344768,
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:418:  "serialized_s": 630.157,
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:426:  "elapsed_exact_s": 3595.59069696,
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:427:  "serialized_s": 3595.59,
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:435:  "elapsed_exact_s": 156.778889216,
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:436:  "serialized_s": 156.779,
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:444:  "elapsed_exact_s": 871.856340992,
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:445:  "serialized_s": 871.856,
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:453:  "elapsed_exact_s": 475.307835392,
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:454:  "serialized_s": 475.308,
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:462:  "elapsed_exact_s": 1526.4186368,
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:463:  "serialized_s": 1526.42,
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:471:  "elapsed_exact_s": 1189.04324096,
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:472:  "serialized_s": 1189.04,
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:480:  "elapsed_exact_s": 1126.5989672960002,
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:481:  "serialized_s": 1126.6,
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:777:./specnum-epoch-recon/codex.stderr.log:543:/bin/zsh -lc "python3 -c 'from decimal import Decimal, getcontext; getcontext().prec=30; s=Decimal(106741952); tick=Decimal(\"0.000032768\"); off=Decimal(1907)*4; rel=(s+off)*tick; mjd=Decimal(\"59617.80850364017\"); epoch=mjd-s*tick/Decimal(86400); ret=mjd-rel/Decimal(86400); print(\"itime\", int(s/4)+1907); print(\"rel\",rel); print(\"epoch\",epoch); print(\"ret\",ret); print(\"tick_epoch_sod\",(epoch-int(epoch))*Decimal(86400)); print(\"ret_sod\",(ret-int(ret))*Decimal(86400))'" in /Users/jakobfaber/Data/Faber2026/review/specnum-epoch-recon
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:783:./dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:14:Adversarial review of a timing-recovery claim; try to REFUTE it. Claim: DSA-110 T2 trigger MJDs can be corrected to ~µs by T_exact = mjds_T2 + (elapsed_exact - round6(elapsed_exact))/86400, where elapsed_exact = (specnum/4 + 1907) * 131.072e-6 s and round6 = C++ default 6-significant-digit ostream serialization. Basis: dsa110-T2 cluster_heimdall.py@4ac0fa0 line 73 builds mjds = ret_time + heimdall_serialized_elapsed/86400, offset=1907 downsample=4; dsa110-mbheimdall pipeline.cu@ec8a258 lines 814-815 stream samp_idx and samp_idx*dt with default precision. Files: ~/Data/Faber2026/review/dsa-origin-metadata-20260727/trigger_mjd_microsecond_recovery.json (12 bursts, corrections -4.7..+4.6 ms) and dsastorage_capture.json (raw T2 records). Attack angles: (1) is heimdall dt really 131.072 us for these observations (check dsa110-mbheimdall/T2 configs), (2) does T2 read the serialized text column or the integer itime, (3) C++ %g vs setprecision rounding mode mismatches vs Python Decimal prec=6, (4) is samp_idx in the socket stream the same quantity T2 calls itime and uses in specnum=(itime-1907)*4, (5) gulp/first_idx offsets that would break elapsed=itime*dt, (6) float64 error accumulation in T2's mjds construction, (7) any era-dependence 2022-2024 across the 12 bursts (pinned commit was Feb 2022; casey is Feb 2024 - check whether offset/downsample/dt or serialization changed in dsa110-T2 and mbheimdall history between 2022-02 and 2024-03). Verdict per angle: REFUTED / SURVIVES / UNRESOLVED, with code citations. Print the full verdict to stdout.
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:785:./dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:368:error is exactly invertible: elapsed_exact = (specnum/4 + 1907) x 131.072 us is
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:790:./dsa-origin-metadata-20260727/SUMMARY.md:98:error is exactly invertible: elapsed_exact = (specnum/4 + 1907) x 131.072 us is
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:901:**Analyzing Decimal precision handling**
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:903:/bin/zsh -lc "rg -n \"Decimal|round6|format\\(|trigger_mjd_microsecond|elapsed_exact|serialized_s\" dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log specnum-epoch-recon -g '*.log' -g '*.py' -g '*.md' | head -160
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:906:from decimal import Decimal, getcontext, ROUND_HALF_EVEN
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:907:p='dsa-origin-metadata-20260727/trigger_mjd_microsecond_recovery.json'
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:910:    exact=(Decimal(v['specnum'])/Decimal(4)+Decimal(1907))*Decimal('0.000131072')
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:911:    cpp=float(format(float(exact),'.6g'))
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:912:    print(k, exact, format(float(exact),'.6g'), v['serialized_s'], (cpp-v['serialized_s'])*1e6)
+specnum-epoch-recon/codex.stderr.log:345:from decimal import Decimal, getcontext
+specnum-epoch-recon/codex.stderr.log:347:m=Decimal('59617.80850364017')
+specnum-epoch-recon/codex.stderr.log:348:s=Decimal(106741952)
+specnum-epoch-recon/codex.stderr.log:349:dt=s*Decimal('0.000032768')
+specnum-epoch-recon/codex.stderr.log:350:e=m-dt/Decimal(86400)
+specnum-epoch-recon/codex.stderr.log:352:print('dt_days',dt/Decimal(86400))
+specnum-epoch-recon/codex.stderr.log:355:print('epoch seconds after midnight', (e//1 and (e-int(e))*Decimal(86400)))
+specnum-epoch-recon/codex.stderr.log:356:print('mjd seconds after midnight',(m-int(m))*Decimal(86400))
+specnum-epoch-recon/codex.stderr.log:368:/bin/zsh -lc "python3 -c \"from decimal import Decimal,getcontext; getcontext().prec=30; m=Decimal('59617.80850364017'); s=Decimal(106741952); dt=s*Decimal('0.000032768'); e=m-dt/Decimal(86400); print('dt_s',dt); print('dt_days',dt/Decimal(86400)); print('epoch_mjd',e); print('epoch seconds after midnight',(e-int(e))*Decimal(86400)); print('mjd seconds after midnight',(m-int(m))*Decimal(86400))\"" in /Users/jakobfaber/Data/Faber2026/review/specnum-epoch-recon
+specnum-epoch-recon/codex.stderr.log:543:/bin/zsh -lc "python3 -c 'from decimal import Decimal, getcontext; getcontext().prec=30; s=Decimal(106741952); tick=Decimal(\"0.000032768\"); off=Decimal(1907)*4; rel=(s+off)*tick; mjd=Decimal(\"59617.80850364017\"); epoch=mjd-s*tick/Decimal(86400); ret=mjd-rel/Decimal(86400); print(\"itime\", int(s/4)+1907); print(\"rel\",rel); print(\"epoch\",epoch); print(\"ret\",ret); print(\"tick_epoch_sod\",(epoch-int(epoch))*Decimal(86400)); print(\"ret_sod\",(ret-int(ret))*Decimal(86400))'" in /Users/jakobfaber/Data/Faber2026/review/specnum-epoch-recon
+specnum-epoch-recon/codex.stderr.log:556:/bin/zsh -lc "python3 -c 'from decimal import Decimal, getcontext; getcontext().prec=40; mjd=Decimal(\"59617.80850364017\"); rounded=Decimal(\"3497.97\"); ret=mjd-rounded/Decimal(86400); sod=(ret-int(ret))*Decimal(86400); frac=sod-int(sod); print(ret,sod,frac/Decimal(\"0.000032768\")); exact=Decimal(\"66356.744273248\"); print((sod-exact)/Decimal(\"0.000032768\"))'" in /Users/jakobfaber/Data/Faber2026/review/specnum-epoch-recon
+zsh:2: can't create temp file for here document: operation not permitted
+
+ exited 1 in 208ms:
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:14:Adversarial review of a timing-recovery claim; try to REFUTE it. Claim: DSA-110 T2 trigger MJDs can be corrected to ~µs by T_exact = mjds_T2 + (elapsed_exact - round6(elapsed_exact))/86400, where elapsed_exact = (specnum/4 + 1907) * 131.072e-6 s and round6 = C++ default 6-significant-digit ostream serialization. Basis: dsa110-T2 cluster_heimdall.py@4ac0fa0 line 73 builds mjds = ret_time + heimdall_serialized_elapsed/86400, offset=1907 downsample=4; dsa110-mbheimdall pipeline.cu@ec8a258 lines 814-815 stream samp_idx and samp_idx*dt with default precision. Files: ~/Data/Faber2026/review/dsa-origin-metadata-20260727/trigger_mjd_microsecond_recovery.json (12 bursts, corrections -4.7..+4.6 ms) and dsastorage_capture.json (raw T2 records). Attack angles: (1) is heimdall dt really 131.072 us for these observations (check dsa110-mbheimdall/T2 configs), (2) does T2 read the serialized text column or the integer itime, (3) C++ %g vs setprecision rounding mode mismatches vs Python Decimal prec=6, (4) is samp_idx in the socket stream the same quantity T2 calls itime and uses in specnum=(itime-1907)*4, (5) gulp/first_idx offsets that would break elapsed=itime*dt, (6) float64 error accumulation in T2's mjds construction, (7) any era-dependence 2022-2024 across the 12 bursts (pinned commit was Feb 2022; casey is Feb 2024 - check whether offset/downsample/dt or serialization changed in dsa110-T2 and mbheimdall history between 2022-02 and 2024-03). Verdict per angle: REFUTED / SURVIVES / UNRESOLVED, with code citations. Print the full verdict to stdout.
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:257:dsa-origin-metadata-20260727/trigger_mjd_microsecond_recovery.json
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:268:sed -n '1,260p' dsa-origin-metadata-20260727/trigger_mjd_microsecond_recovery.json
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:368:error is exactly invertible: elapsed_exact = (specnum/4 + 1907) x 131.072 us is
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:369:integer arithmetic; T_exact = mjds_T2 + (elapsed_exact - round6(elapsed_exact))/86400.
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:370:All 12 computed in trigger_mjd_microsecond_recovery.json (corrections -4.7..+4.6 ms,
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:381:  "elapsed_exact_s": 3497.9702374400003,
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:382:  "serialized_s": 3497.97,
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:390:  "elapsed_exact_s": 2342.7752919040004,
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:391:  "serialized_s": 2342.78,
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:399:  "elapsed_exact_s": 2166.207021056,
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:400:  "serialized_s": 2166.21,
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:408:  "elapsed_exact_s": 1950.0846284800002,
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:409:  "serialized_s": 1950.08,
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:417:  "elapsed_exact_s": 630.157344768,
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:418:  "serialized_s": 630.157,
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:426:  "elapsed_exact_s": 3595.59069696,
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:427:  "serialized_s": 3595.59,
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:435:  "elapsed_exact_s": 156.778889216,
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:436:  "serialized_s": 156.779,
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:444:  "elapsed_exact_s": 871.856340992,
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:445:  "serialized_s": 871.856,
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:453:  "elapsed_exact_s": 475.307835392,
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:454:  "serialized_s": 475.308,
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:462:  "elapsed_exact_s": 1526.4186368,
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:463:  "serialized_s": 1526.42,
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:471:  "elapsed_exact_s": 1189.04324096,
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:472:  "serialized_s": 1189.04,
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:480:  "elapsed_exact_s": 1126.5989672960002,
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:481:  "serialized_s": 1126.6,
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:777:./specnum-epoch-recon/codex.stderr.log:543:/bin/zsh -lc "python3 -c 'from decimal import Decimal, getcontext; getcontext().prec=30; s=Decimal(106741952); tick=Decimal(\"0.000032768\"); off=Decimal(1907)*4; rel=(s+off)*tick; mjd=Decimal(\"59617.80850364017\"); epoch=mjd-s*tick/Decimal(86400); ret=mjd-rel/Decimal(86400); print(\"itime\", int(s/4)+1907); print(\"rel\",rel); print(\"epoch\",epoch); print(\"ret\",ret); print(\"tick_epoch_sod\",(epoch-int(epoch))*Decimal(86400)); print(\"ret_sod\",(ret-int(ret))*Decimal(86400))'" in /Users/jakobfaber/Data/Faber2026/review/specnum-epoch-recon
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:783:./dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:14:Adversarial review of a timing-recovery claim; try to REFUTE it. Claim: DSA-110 T2 trigger MJDs can be corrected to ~µs by T_exact = mjds_T2 + (elapsed_exact - round6(elapsed_exact))/86400, where elapsed_exact = (specnum/4 + 1907) * 131.072e-6 s and round6 = C++ default 6-significant-digit ostream serialization. Basis: dsa110-T2 cluster_heimdall.py@4ac0fa0 line 73 builds mjds = ret_time + heimdall_serialized_elapsed/86400, offset=1907 downsample=4; dsa110-mbheimdall pipeline.cu@ec8a258 lines 814-815 stream samp_idx and samp_idx*dt with default precision. Files: ~/Data/Faber2026/review/dsa-origin-metadata-20260727/trigger_mjd_microsecond_recovery.json (12 bursts, corrections -4.7..+4.6 ms) and dsastorage_capture.json (raw T2 records). Attack angles: (1) is heimdall dt really 131.072 us for these observations (check dsa110-mbheimdall/T2 configs), (2) does T2 read the serialized text column or the integer itime, (3) C++ %g vs setprecision rounding mode mismatches vs Python Decimal prec=6, (4) is samp_idx in the socket stream the same quantity T2 calls itime and uses in specnum=(itime-1907)*4, (5) gulp/first_idx offsets that would break elapsed=itime*dt, (6) float64 error accumulation in T2's mjds construction, (7) any era-dependence 2022-2024 across the 12 bursts (pinned commit was Feb 2022; casey is Feb 2024 - check whether offset/downsample/dt or serialization changed in dsa110-T2 and mbheimdall history between 2022-02 and 2024-03). Verdict per angle: REFUTED / SURVIVES / UNRESOLVED, with code citations. Print the full verdict to stdout.
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:785:./dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:368:error is exactly invertible: elapsed_exact = (specnum/4 + 1907) x 131.072 us is
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:790:./dsa-origin-metadata-20260727/SUMMARY.md:98:error is exactly invertible: elapsed_exact = (specnum/4 + 1907) x 131.072 us is
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:901:**Analyzing Decimal precision handling**
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:903:/bin/zsh -lc "rg -n \"Decimal|round6|format\\(|trigger_mjd_microsecond|elapsed_exact|serialized_s\" dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log specnum-epoch-recon -g '*.log' -g '*.py' -g '*.md' | head -160
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:906:from decimal import Decimal, getcontext, ROUND_HALF_EVEN
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:907:p='dsa-origin-metadata-20260727/trigger_mjd_microsecond_recovery.json'
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:910:    exact=(Decimal(v['specnum'])/Decimal(4)+Decimal(1907))*Decimal('0.000131072')
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:911:    cpp=float(format(float(exact),'.6g'))
+dsa-origin-metadata-20260727/adversarial-review-usec-recovery.log:912:    print(k, exact, format(float(exact),'.6g'), v['serialized_s'], (cpp-v['serialized_s'])*1e6)
+specnum-epoch-recon/codex.stderr.log:345:from decimal import Decimal, getcontext
+specnum-epoch-recon/codex.stderr.log:347:m=Decimal('59617.80850364017')
+specnum-epoch-recon/codex.stderr.log:348:s=Decimal(106741952)
+specnum-epoch-recon/codex.stderr.log:349:dt=s*Decimal('0.000032768')
+specnum-epoch-recon/codex.stderr.log:350:e=m-dt/Decimal(86400)
+specnum-epoch-recon/codex.stderr.log:352:print('dt_days',dt/Decimal(86400))
+specnum-epoch-recon/codex.stderr.log:355:print('epoch seconds after midnight', (e//1 and (e-int(e))*Decimal(86400)))
+specnum-epoch-recon/codex.stderr.log:356:print('mjd seconds after midnight',(m-int(m))*Decimal(86400))
+specnum-epoch-recon/codex.stderr.log:368:/bin/zsh -lc "python3 -c \"from decimal import Decimal,getcontext; getcontext().prec=30; m=Decimal('59617.80850364017'); s=Decimal(106741952); dt=s*Decimal('0.000032768'); e=m-dt/Decimal(86400); print('dt_s',dt); print('dt_days',dt/Decimal(86400)); print('epoch_mjd',e); print('epoch seconds after midnight',(e-int(e))*Decimal(86400)); print('mjd seconds after midnight',(m-int(m))*Decimal(86400))\"" in /Users/jakobfaber/Data/Faber2026/review/specnum-epoch-recon
+specnum-epoch-recon/codex.stderr.log:543:/bin/zsh -lc "python3 -c 'from decimal import Decimal, getcontext; getcontext().prec=30; s=Decimal(106741952); tick=Decimal(\"0.000032768\"); off=Decimal(1907)*4; rel=(s+off)*tick; mjd=Decimal(\"59617.80850364017\"); epoch=mjd-s*tick/Decimal(86400); ret=mjd-rel/Decimal(86400); print(\"itime\", int(s/4)+1907); print(\"rel\",rel); print(\"epoch\",epoch); print(\"ret\",ret); print(\"tick_epoch_sod\",(epoch-int(epoch))*Decimal(86400)); print(\"ret_sod\",(ret-int(ret))*Decimal(86400))'" in /Users/jakobfaber/Data/Faber2026/review/specnum-epoch-recon
+specnum-epoch-recon/codex.stderr.log:556:/bin/zsh -lc "python3 -c 'from decimal import Decimal, getcontext; getcontext().prec=40; mjd=Decimal(\"59617.80850364017\"); rounded=Decimal(\"3497.97\"); ret=mjd-rounded/Decimal(86400); sod=(ret-int(ret))*Decimal(86400); frac=sod-int(sod); print(ret,sod,frac/Decimal(\"0.000032768\")); exact=Decimal(\"66356.744273248\"); print((sod-exact)/Decimal(\"0.000032768\"))'" in /Users/jakobfaber/Data/Faber2026/review/specnum-epoch-recon
+zsh:2: can't create temp file for here document: operation not permitted
+
+**Switching to python -c for heredoc**
+exec
+/bin/zsh -lc "python3 -c 'import json; from decimal import Decimal; d=json.load(open(\"dsa-origin-metadata-20260727/trigger_mjd_microsecond_recovery.json\")); [(print(k, (Decimal(v[\"specnum\"])/Decimal(4)+Decimal(1907))*Decimal(\"0.000131072\"), format(float((Decimal(v[\"specnum\"])/Decimal(4)+Decimal(1907))*Decimal(\"0.000131072\")), \".6g\"), v[\"serialized_s\"])) for k,v in d.items()]'" in /Users/jakobfaber/Data/Faber2026/review
+ succeeded in 287ms:
+zach 3497.970237440 3497.97 3497.97
+whitney 2342.775291904 2342.78 2342.78
+oran 2166.207021056 2166.21 2166.21
+isha 1950.084628480 1950.08 1950.08
+wilhelm 630.157344768 630.157 630.157
+phineas 3595.590696960 3595.59 3595.59
+freya 156.778889216 156.779 156.779
+johndoeii 871.856340992 871.856 871.856
+hamilton 475.307835392 475.308 475.308
+mahi 1526.418636800 1526.42 1526.42
+chromatica 1189.043240960 1189.04 1189.04
+casey 1126.598967296 1126.6 1126.6
+
+hook: PostToolUse
+hook: PostToolUse Completed
+**Inspecting float typedefs for precision**
+web search: 
+web search: https://github.com/dsa110/dsa110-mbheimdall/blob/development/include/hd/types.h
+hook: PostToolUse
+hook: PostToolUse Completed
+**Searching for hd_params definition**
+web search: 
+web search: https://github.com/dsa110/dsa110-mbheimdall/tree/development/include/hd
+hook: PostToolUse
+hook: PostToolUse Completed
+**Locating pipeline params header**
+web search: 
+web search: https://github.com/dsa110/dsa110-mbheimdall/blob/development/Pipeline/hd/pipeline.h
+hook: PostToolUse
+hook: PostToolUse Completed
+**Opening params header file**
+web search: 
+web search: https://github.com/dsa110/dsa110-mbheimdall/blob/development/Applications/hd/params.h
+hook: PostToolUse
+hook: PostToolUse Completed
+**Verifying data type of key dt**
+web search: 
+web search: github "typedef struct hd_params" "spectra_per_second" ...
+hook: PostToolUse
+hook: PostToolUse Completed
+web search: 
+web search: 
+hook: PostToolUse
+hook: PostToolUse Completed
+**Planning to locate params in lib/hd**
+web search: 
+web search: https://github.com/dsa110/dsa110-mbheimdall/blob/development/lib/hd/params.h
+hook: PostToolUse
+hook: PostToolUse Completed
+**Analyzing float precision loss in timestamp calculation**
+**Planning float32 simulation using numpy and struct**
+codex
+I found a stronger refutation route than the stated `%g`/Decimal concern: MBHeimdall stores `TSAMP` as a C++ `float`, and `samp_idx * dt` is therefore evaluated in single precision before six-digit formatting. At these 7–8 digit sample indices, converting `samp_idx` to float already loses low bits. I’m quantifying whether that changes any of the 12 reconstructed corrections.
+exec
+/bin/zsh -lc "python3 -c 'import json,struct; f=lambda x: struct.unpack(\"f\",struct.pack(\"f\",x))[0]; d=json.load(open(\"dsa-origin-metadata-20260727/trigger_mjd_microsecond_recovery.json\")); print(\"burst itime exact_s float_dt float_prod fmt_exact fmt_float delta_corr_us\"); [(lambda k,v: (lambda it,e,dt,p: print(k,it,f\"{e:.12f}\",f\"{dt:.12g}\",f\"{p:.12f}\",format(e,\".6g\"),format(p,\".6g\"),(float(format(e,\".6g\"))-float(format(p,\".6g\")))*1e6))(v[\"specnum\"]//4+1907,(v[\"specnum\"]//4+1907)*0.000131072,f(0.000131072),f(f(v[\"specnum\"]//4+1907)*f(0.000131072))))(k,v) for k,v in d.items()]'" in /Users/jakobfaber/Data/Faber2026/review
+ succeeded in 159ms:
+burst itime exact_s float_dt float_prod fmt_exact fmt_float delta_corr_us
+zach 26687395 3497.970237440000 0.000131071996293 3497.970214843750 3497.97 3497.97 0.0
+whitney 17873957 2342.775291904000 0.000131071996293 2342.775146484375 2342.78 2342.78 0.0
+oran 16526848 2166.207021056000 0.000131071996293 2166.207031250000 2166.21 2166.21 0.0
+isha 14877965 1950.084628480000 0.000131071996293 1950.084594726562 1950.08 1950.08 0.0
+wilhelm 4807719 630.157344768000 0.000131071996293 630.157348632812 630.157 630.157 0.0
+phineas 27432180 3595.590696960000 0.000131071996293 3595.590576171875 3595.59 3595.59 0.0
+freya 1196128 156.778889216000 0.000131071996293 156.778884887695 156.779 156.779 0.0
+johndoeii 6651736 871.856340992000 0.000131071996293 871.856323242188 871.856 871.856 0.0
+hamilton 3626311 475.307835392000 0.000131071996293 475.307830810547 475.308 475.308 0.0
+mahi 11645650 1526.418636800000 0.000131071996293 1526.418579101562 1526.42 1526.42 0.0
+chromatica 9071680 1189.043240960000 0.000131071996293 1189.043212890625 1189.04 1189.04 0.0
+casey 8595268 1126.598967296000 0.000131071996293 1126.598876953125 1126.6 1126.6 0.0
+
+hook: PostToolUse
+hook: PostToolUse Completed
+**Verifying elapsed time correction accuracy**
+**Quantifying float64 timing precision limits**
+**Identifying gulp presence by era**
+exec
+/bin/zsh -lc "python3 -c 'import json; d=json.load(open(\"dsa-origin-metadata-20260727/dsastorage_capture.json\"))[\"bursts\"]; [(lambda b,x: print(b,x.get(\"candidate\"),list(next(iter(x.get(\"T2_json\",{}).values())).keys()) if x.get(\"T2_json\") else \"NO_T2\"))(b,x) for b,x in d.items()]'" in /Users/jakobfaber/Data/Faber2026/review
+ succeeded in 353ms:
+zach 220207aabh ['mjds', 'snr', 'ibox', 'dm', 'ibeam', 'cntb', 'cntc', 'specnum', 'ra', 'dec']
+whitney 220310aaam ['mjds', 'snr', 'ibox', 'dm', 'ibeam', 'cntb', 'cntc', 'specnum', 'ra', 'dec']
+oran 220506aabd ['mjds', 'snr', 'ibox', 'dm', 'ibeam', 'cntb', 'cntc', 'specnum', 'ra', 'dec']
+isha 221113aaao ['mjds', 'snr', 'ibox', 'dm', 'ibeam', 'cntb', 'cntc', 'specnum', 'ra', 'dec', 'gulp']
+wilhelm 221203aaaa ['mjds', 'snr', 'ibox', 'dm', 'ibeam', 'cntb', 'cntc', 'specnum', 'ra', 'dec', 'gulp']
+phineas 230307aaao ['mjds', 'snr', 'ibox', 'dm', 'ibeam', 'cntb', 'cntc', 'specnum', 'ra', 'dec', 'gulp']
+freya 230325aaag ['mjds', 'snr', 'ibox', 'dm', 'ibeam', 'cntb', 'cntc', 'specnum', 'ra', 'dec', 'gulp']
+johndoeii 230814aaas ['mjds', 'snr', 'ibox', 'dm', 'ibeam', 'cntb', 'cntc', 'specnum', 'ra', 'dec', 'gulp']
+hamilton 230913aaao ['mjds', 'snr', 'ibox', 'dm', 'ibeam', 'cntb', 'cntc', 'specnum', 'ra', 'dec', 'gulp']
+mahi 240122aaag ['mjds', 'snr', 'ibox', 'dm', 'ibeam', 'cntb', 'cntc', 'specnum', 'ra', 'dec', 'gulp']
+chromatica 240203aacl ['mjds', 'snr', 'ibox', 'dm', 'ibeam', 'cntb', 'cntc', 'specnum', 'ra', 'dec', 'gulp']
+casey 240229aaad NO_T2
+
+hook: PostToolUse
+hook: PostToolUse Completed
+**Planning historical commit inspection for constants**
+web search: 
+web search: https://github.com/dsa110/dsa110-T2/blame/development/T2/cluster_heimdall.py
+hook: PostToolUse
+hook: PostToolUse Completed
+**Reviewing blame state constants**
+web search: 
+web search: 'tab["mjds"] = tab["mjds"] / 86400.0 + ret_time'
+hook: PostToolUse
+hook: PostToolUse Completed
+context compacted
+hook: SessionStart
+hook: SessionStart
+hook: SessionStart Completed
+hook: SessionStart Completed
+codex
+The strongest attack is not the six-digit rounding itself. It is that `dt` is runtime metadata stored as a `float`, so the source code alone cannot establish `131.072 µs` for every observation; I’m separating that deployment-evidence gap from the arithmetic inversion.
+exec
+/bin/zsh -lc "python3 -c 'import math; x=60000.0; print(f\"MJD_ulp_days={math.ulp(x):.18g}\"); print(f\"MJD_ulp_us={math.ulp(x)*86400*1e6:.9f}\"); print(f\"half_ulp_us={math.ulp(x)*86400*1e6/2:.9f}\")'" in /Users/jakobfaber/Data/Faber2026/review
+ succeeded in 266ms:
+MJD_ulp_days=7.2759576141834259e-12
+MJD_ulp_us=0.628642738
+half_ulp_us=0.314321369
+
+hook: PostToolUse
+hook: PostToolUse Completed
+**Searching for repowire tool namespace**
+mcp: repowire/wait_on_ack started
+mcp: repowire/wait_on_ack (completed)
+hook: PostToolUse
+hook: PostToolUse Completed
+**Finalizing verdict with precise citations**
+**Evaluating unresolved timing reset and source citations**
+**Confirming deployment evidence and citing files**
+codex
+## Adversarial verdict
+
+**Overall: UNRESOLVED — reject the unconditional “all 12 timestamps are recoverable to ~µs” claim as currently documented.**
+
+The algebraic recovery method survives most code-level attacks. However, the critical observational premise does not: the Heimdall time sample is taken from each observation’s runtime DADA `TSAMP` header, not fixed to `131.072 µs` by the reviewed source. The supplied provenance does not include those headers or deployed configuration/binary hashes for all 12 events.
+
+Therefore:
+
+- **Conditional arithmetic claim:** survives.
+- **Physical UTC timing claim for all 12 bursts:** not established and should fail closed.
+- I did not find evidence proving that the reconstructed times are wrong by milliseconds, so an outright physical refutation would overstate the evidence.
+
+The local evidence reviewed was [trigger_mjd_microsecond_recovery.json](/Users/jakobfaber/Data/Faber2026/review/dsa-origin-metadata-20260727/trigger_mjd_microsecond_recovery.json) and [dsastorage_capture.json](/Users/jakobfaber/Data/Faber2026/review/dsa-origin-metadata-20260727/dsastorage_capture.json).
+
+| # | Attack | Verdict |
+|---:|---|---|
+| 1 | Is Heimdall `dt` really `131.072 µs`? | **UNRESOLVED** |
+| 2 | Does T2 use the serialized elapsed-time column? | **SURVIVES** |
+| 3 | C++ formatting versus Python six-digit rounding | **SURVIVES for these 12** |
+| 4 | Is socket `samp_idx` the T2 `itime`? | **SURVIVES** |
+| 5 | Gulp and `first_idx` offsets | **SURVIVES for these 12, conditionally** |
+| 6 | Float64 error in absolute MJD construction | **SURVIVES at the approximate-microsecond level** |
+| 7 | 2022–2024 era dependence | **UNRESOLVED for deployed runtime; public source history survives** |
+
+### 1. Runtime `dt`: UNRESOLVED
+
+The decisive problem is that mbheimdall does not hardcode `dt=131.072e-6`.
+
+The DADA reader obtains `TSAMP` from the live header, computes the spectra rate from it, and converts it from microseconds to seconds. The storage type is `float`, and `heimdall.C` assigns `params.dt = data_source->get_tsamp()`. See:
+
+- [`PSRDadaRingBuffer.C`, runtime `TSAMP` parsing](https://github.com/dsa110/dsa110-mbheimdall/blob/development/Formats/PSRDadaRingBuffer.C#L129-L151)
+- [`DataSource.h`, `float tsamp` and `get_tsamp()`](https://github.com/dsa110/dsa110-mbheimdall/blob/development/Formats/hd/DataSource.h#L30-L74)
+- [`heimdall.C`, assignment to `params.dt`](https://github.com/dsa110/dsa110-mbheimdall/blob/development/Applications/heimdall.C#L99-L102)
+
+The T2 constants are consistent with the proposed interpretation:
+
+```text
+native spectrum:       32.768 µs
+downsample:             4
+Heimdall sample:       131.072 µs
+specnum:               (itime - 1907) * 4
+```
+
+But consistency is not observation-specific proof. The JSON records contain neither:
+
+- the DADA `TSAMP` header seen by mbheimdall,
+- a preserved launch configuration,
+- nor a log identifying the deployed binary and its runtime metadata.
+
+This matters strongly: an error of only one part per million in `dt` accumulates to roughly 1–4 ms over the 156–3596 s elapsed intervals represented by these records. Thus `dt` must be established from the actual runtime metadata, not inferred from the desired inversion.
+
+**Required evidence:** archived DADA headers or equivalent acquisition/search logs showing `TSAMP=131.072` for every observation.
+
+### 2. T2 input column: SURVIVES
+
+The producer sends, in order:
+
+```text
+peak filterbank_ind samp_idx samp_idx*dt filter_idx dm_idx dm beam
+```
+
+The relevant producer statement is in [`pipeline.cu`](https://github.com/dsa110/dsa110-mbheimdall/blob/ec8a258b86f519800bc8331c1ee96ed2aaedcf87/Pipeline/pipeline.cu#L834-L844).
+
+T2 assigns these fields as:
+
+```python
+["snr", "if", "itime", "mjds", "ibox", "idm", "dm", "ibeam"]
+```
+
+It then turns the fourth column into an absolute MJD with:
+
+```python
+tab["mjds"] = tab["mjds"] / 86400 + ret_time
+```
+
+See [`cluster_heimdall.py`, column mapping](https://github.com/dsa110/dsa110-T2/blob/4ac0fa05223d0c821e0ad8080e8b33d9e6b432d7/T2/cluster_heimdall.py#L46-L86) and [absolute-MJD construction](https://github.com/dsa110/dsa110-T2/blob/4ac0fa05223d0c821e0ad8080e8b33d9e6b432d7/T2/cluster_heimdall.py#L118-L126).
+
+So T2 really does consume the lossy serialized elapsed-time value. It does not construct `mjds` from integer `itime`.
+
+### 3. C++ versus Python rounding: SURVIVES for these 12
+
+There are two separate numerical operations:
+
+1. C++ evaluates `samp_idx * dt`.
+2. The stream serializes that floating-point result with its default six significant digits.
+
+Because `dt` is a `float`, the multiplication is performed at single precision in the reviewed implementation. A completely faithful reconstruction should therefore emulate:
+
+```text
+float32(samp_idx) * float32(dt)
+```
+
+before applying general-format six-significant-digit serialization.
+
+I checked this distinction for all 12 `itime` values. Float32 evaluation changes the unformatted elapsed value—for example:
+
+```text
+zach:
+decimal model       3497.970237440
+float32 producer    3497.970214844
+serialized token    3497.97 in both cases
+```
+
+The same six-digit token is obtained for every one of the 12 events. None lies near a six-significant-digit halfway boundary where C++ rounding mode, Python `Decimal` rounding, or binary-versus-decimal evaluation changes the serialized token.
+
+Consequently, the corrections in the supplied recovery JSON—approximately `−4.708 ms` through `+4.628 ms`—survive this attack for the current sample.
+
+This is **not** a general proof that a `Decimal(prec=6)` implementation always reproduces the producer. The safe implementation is:
+
+1. reproduce the C++ float32 multiplication;
+2. reproduce default `ostream` general formatting;
+3. verify the resulting text against the preserved T2 `mjds` fraction.
+
+### 4. `samp_idx` versus `itime`: SURVIVES
+
+The producer computes:
+
+```cpp
+samp_idx = first_idx + giant_index;
+```
+
+and places `samp_idx` in the third socket field. T2 maps the third field directly to `itime`. It subsequently derives:
+
+```python
+specnum = (int(itime) - 1907) * 4
+```
+
+See the [mbheimdall socket output](https://github.com/dsa110/dsa110-mbheimdall/blob/ec8a258b86f519800bc8331c1ee96ed2aaedcf87/Pipeline/pipeline.cu#L834-L844) and [T2’s `itime`/`specnum` calculation](https://github.com/dsa110/dsa110-T2/blob/development/T2/cluster_heimdall.py#L367-L370).
+
+There is no intervening remapping visible in this path. The integer used by the proposed reconstruction is the same integer whose product with `dt` was serialized.
+
+### 5. Gulp and `first_idx`: SURVIVES for these 12, conditionally
+
+The important equality is not `elapsed = giant_index * dt`; it is:
+
+```text
+elapsed = (first_idx + giant_index) * dt
+        = samp_idx * dt
+        = itime * dt
+```
+
+Because both socket fields use the same `samp_idx`, ordinary gulp advancement is already included. T2’s later `gulp` JSON field is metadata and does not enter its MJD calculation.
+
+The local chronology is also consistent with T2 history:
+
+- the early 2022 records lack `gulp`;
+- records from late 2022 onward contain it;
+- the public T2 history shows a September 2022 change adding gulp information.
+
+That schema change does not alter the timing calculation. See the [T2 file history](https://github.com/dsa110/dsa110-T2/commits/development/T2/cluster_heimdall.py).
+
+There is nevertheless a rollover/reset hazard in the application-level accumulation of `first_idx`. If a search ran past the mbheimdall sample-counter reset, the socket `samp_idx` would cease to be a globally monotonic observation sample number. The reviewed events have inferred elapsed times only between approximately 157 and 3596 seconds, below the roughly two-hour reset point in the reviewed application, so this particular failure mode does not trigger for them—assuming the deployed code and `dt` match the reviewed version.
+
+### 6. Float64 absolute-MJD arithmetic: SURVIVES at ~µs
+
+At MJD 60000, a binary64 spacing is:
+
+```text
+1 ULP = 7.275957614183426e-12 day
+      = 0.628642738 µs
+```
+
+Half an ULP is about `0.314 µs`. Therefore, constructing
+
+```python
+ret_time + serialized_elapsed / 86400
+```
+
+and later adding a small correction necessarily quantizes the answer at approximately the sub-microsecond to microsecond scale.
+
+This does not explain the observed millisecond corrections. Those corrections are consistent with six-significant-digit elapsed-time serialization. Float64 arithmetic is also compatible with the deliberately approximate claim “~µs.”
+
+But this limits what may be claimed:
+
+- **Defensible:** arithmetic representation error is on the order of a microsecond.
+- **Not defensible:** exact sub-microsecond recovery of the original epoch.
+- **Still unverified:** physical UTC accuracy of `armed_mjd`, `utc_start`, clock synchronization, and upstream timestamp formation.
+
+In other words, numerical reconstruction precision is not the same thing as absolute timing accuracy.
+
+### 7. Era dependence: UNRESOLVED for deployment
+
+The public source history supports stability of the relevant equations:
+
+- T2’s `offset=1907` and `downsample=4` trace back to 2021 and remain present on `development`.
+- Its conversion of the fourth socket field to absolute MJD also predates the 2022 sample.
+- The relevant mbheimdall `pipeline.cu` socket-output code has no public file changes after 2021.
+- The later T2 changes include JSON/schema and operational modifications, but the reviewed timing equations remain visible. See the [T2 history](https://github.com/dsa110/dsa110-T2/commits/development/T2/cluster_heimdall.py), [current T2 constants](https://github.com/dsa110/dsa110-T2/blob/development/T2/cluster_heimdall.py#L28-L30), and [mbheimdall producer history](https://github.com/dsa110/dsa110-mbheimdall/commits/development/Pipeline/pipeline.cu).
+
+That establishes **repository history**, not what was deployed for each burst. The supplied records do not provide per-event:
+
+- T2 commit,
+- mbheimdall commit or binary identity,
+- DADA header,
+- launch configuration,
+- container/environment identity,
+- or timing-service/clock receipt.
+
+This is especially material for Casey in February 2024: Casey appears in the recovery artifact but not in the supplied `dsastorage_capture.json`, and the public T2 file history examined does not independently identify the 2024 deployed runtime.
+
+Therefore the narrow assertion “the public equations did not visibly change” survives, while the stronger assertion “the same timing runtime and configuration produced every 2022–2024 record” remains unresolved.
+
+## Bottom line
+
+The evidence supports the following conditional statement:
+
+\[
+T_{\rm recovered}
+=
+{\rm mjds}_{T2}
++
+\frac{
+{\rm float\text{-}model}(itime,dt)
+-
+{\rm serialized6}({\rm float\text{-}model}(itime,dt))
+}{86400},
+\]
+
+provided that:
+
+1. `itime` is the producer’s `samp_idx`;
+2. `dt` is the actual observation-specific DADA `TSAMP`;
+3. the serialization token is reproduced exactly;
+4. no sample-counter rollover occurred;
+5. the deployed runtime matches the reviewed code;
+6. “~µs” means numerical reconstruction resolution, not demonstrated absolute UTC accuracy.
+
+Conditions 1, 3, and—within the represented elapsed range—4 survive. Conditions 2 and 5 are not established by the supplied provenance. Condition 6 requires a narrower scientific claim.
+
+**Final disposition: do not publish or adopt the unconditional all-12 microsecond-recovery claim yet. Preserve the corrections as provisional/diagnostic. Promote them only after matching each event to its runtime `TSAMP`, deployed-code identity, and upstream clock provenance.**
+
+
+hook: Stop
+hook: Stop
+hook: Stop Completed
+hook: Stop Completed
+tokens used
+298,072
+## Adversarial verdict
+
+**Overall: UNRESOLVED — reject the unconditional “all 12 timestamps are recoverable to ~µs” claim as currently documented.**
+
+The algebraic recovery method survives most code-level attacks. However, the critical observational premise does not: the Heimdall time sample is taken from each observation’s runtime DADA `TSAMP` header, not fixed to `131.072 µs` by the reviewed source. The supplied provenance does not include those headers or deployed configuration/binary hashes for all 12 events.
+
+Therefore:
+
+- **Conditional arithmetic claim:** survives.
+- **Physical UTC timing claim for all 12 bursts:** not established and should fail closed.
+- I did not find evidence proving that the reconstructed times are wrong by milliseconds, so an outright physical refutation would overstate the evidence.
+
+The local evidence reviewed was [trigger_mjd_microsecond_recovery.json](/Users/jakobfaber/Data/Faber2026/review/dsa-origin-metadata-20260727/trigger_mjd_microsecond_recovery.json) and [dsastorage_capture.json](/Users/jakobfaber/Data/Faber2026/review/dsa-origin-metadata-20260727/dsastorage_capture.json).
+
+| # | Attack | Verdict |
+|---:|---|---|
+| 1 | Is Heimdall `dt` really `131.072 µs`? | **UNRESOLVED** |
+| 2 | Does T2 use the serialized elapsed-time column? | **SURVIVES** |
+| 3 | C++ formatting versus Python six-digit rounding | **SURVIVES for these 12** |
+| 4 | Is socket `samp_idx` the T2 `itime`? | **SURVIVES** |
+| 5 | Gulp and `first_idx` offsets | **SURVIVES for these 12, conditionally** |
+| 6 | Float64 error in absolute MJD construction | **SURVIVES at the approximate-microsecond level** |
+| 7 | 2022–2024 era dependence | **UNRESOLVED for deployed runtime; public source history survives** |
+
+### 1. Runtime `dt`: UNRESOLVED
+
+The decisive problem is that mbheimdall does not hardcode `dt=131.072e-6`.
+
+The DADA reader obtains `TSAMP` from the live header, computes the spectra rate from it, and converts it from microseconds to seconds. The storage type is `float`, and `heimdall.C` assigns `params.dt = data_source->get_tsamp()`. See:
+
+- [`PSRDadaRingBuffer.C`, runtime `TSAMP` parsing](https://github.com/dsa110/dsa110-mbheimdall/blob/development/Formats/PSRDadaRingBuffer.C#L129-L151)
+- [`DataSource.h`, `float tsamp` and `get_tsamp()`](https://github.com/dsa110/dsa110-mbheimdall/blob/development/Formats/hd/DataSource.h#L30-L74)
+- [`heimdall.C`, assignment to `params.dt`](https://github.com/dsa110/dsa110-mbheimdall/blob/development/Applications/heimdall.C#L99-L102)
+
+The T2 constants are consistent with the proposed interpretation:
+
+```text
+native spectrum:       32.768 µs
+downsample:             4
+Heimdall sample:       131.072 µs
+specnum:               (itime - 1907) * 4
+```
+
+But consistency is not observation-specific proof. The JSON records contain neither:
+
+- the DADA `TSAMP` header seen by mbheimdall,
+- a preserved launch configuration,
+- nor a log identifying the deployed binary and its runtime metadata.
+
+This matters strongly: an error of only one part per million in `dt` accumulates to roughly 1–4 ms over the 156–3596 s elapsed intervals represented by these records. Thus `dt` must be established from the actual runtime metadata, not inferred from the desired inversion.
+
+**Required evidence:** archived DADA headers or equivalent acquisition/search logs showing `TSAMP=131.072` for every observation.
+
+### 2. T2 input column: SURVIVES
+
+The producer sends, in order:
+
+```text
+peak filterbank_ind samp_idx samp_idx*dt filter_idx dm_idx dm beam
+```
+
+The relevant producer statement is in [`pipeline.cu`](https://github.com/dsa110/dsa110-mbheimdall/blob/ec8a258b86f519800bc8331c1ee96ed2aaedcf87/Pipeline/pipeline.cu#L834-L844).
+
+T2 assigns these fields as:
+
+```python
+["snr", "if", "itime", "mjds", "ibox", "idm", "dm", "ibeam"]
+```
+
+It then turns the fourth column into an absolute MJD with:
+
+```python
+tab["mjds"] = tab["mjds"] / 86400 + ret_time
+```
+
+See [`cluster_heimdall.py`, column mapping](https://github.com/dsa110/dsa110-T2/blob/4ac0fa05223d0c821e0ad8080e8b33d9e6b432d7/T2/cluster_heimdall.py#L46-L86) and [absolute-MJD construction](https://github.com/dsa110/dsa110-T2/blob/4ac0fa05223d0c821e0ad8080e8b33d9e6b432d7/T2/cluster_heimdall.py#L118-L126).
+
+So T2 really does consume the lossy serialized elapsed-time value. It does not construct `mjds` from integer `itime`.
+
+### 3. C++ versus Python rounding: SURVIVES for these 12
+
+There are two separate numerical operations:
+
+1. C++ evaluates `samp_idx * dt`.
+2. The stream serializes that floating-point result with its default six significant digits.
+
+Because `dt` is a `float`, the multiplication is performed at single precision in the reviewed implementation. A completely faithful reconstruction should therefore emulate:
+
+```text
+float32(samp_idx) * float32(dt)
+```
+
+before applying general-format six-significant-digit serialization.
+
+I checked this distinction for all 12 `itime` values. Float32 evaluation changes the unformatted elapsed value—for example:
+
+```text
+zach:
+decimal model       3497.970237440
+float32 producer    3497.970214844
+serialized token    3497.97 in both cases
+```
+
+The same six-digit token is obtained for every one of the 12 events. None lies near a six-significant-digit halfway boundary where C++ rounding mode, Python `Decimal` rounding, or binary-versus-decimal evaluation changes the serialized token.
+
+Consequently, the corrections in the supplied recovery JSON—approximately `−4.708 ms` through `+4.628 ms`—survive this attack for the current sample.
+
+This is **not** a general proof that a `Decimal(prec=6)` implementation always reproduces the producer. The safe implementation is:
+
+1. reproduce the C++ float32 multiplication;
+2. reproduce default `ostream` general formatting;
+3. verify the resulting text against the preserved T2 `mjds` fraction.
+
+### 4. `samp_idx` versus `itime`: SURVIVES
+
+The producer computes:
+
+```cpp
+samp_idx = first_idx + giant_index;
+```
+
+and places `samp_idx` in the third socket field. T2 maps the third field directly to `itime`. It subsequently derives:
+
+```python
+specnum = (int(itime) - 1907) * 4
+```
+
+See the [mbheimdall socket output](https://github.com/dsa110/dsa110-mbheimdall/blob/ec8a258b86f519800bc8331c1ee96ed2aaedcf87/Pipeline/pipeline.cu#L834-L844) and [T2’s `itime`/`specnum` calculation](https://github.com/dsa110/dsa110-T2/blob/development/T2/cluster_heimdall.py#L367-L370).
+
+There is no intervening remapping visible in this path. The integer used by the proposed reconstruction is the same integer whose product with `dt` was serialized.
+
+### 5. Gulp and `first_idx`: SURVIVES for these 12, conditionally
+
+The important equality is not `elapsed = giant_index * dt`; it is:
+
+```text
+elapsed = (first_idx + giant_index) * dt
+        = samp_idx * dt
+        = itime * dt
+```
+
+Because both socket fields use the same `samp_idx`, ordinary gulp advancement is already included. T2’s later `gulp` JSON field is metadata and does not enter its MJD calculation.
+
+The local chronology is also consistent with T2 history:
+
+- the early 2022 records lack `gulp`;
+- records from late 2022 onward contain it;
+- the public T2 history shows a September 2022 change adding gulp information.
+
+That schema change does not alter the timing calculation. See the [T2 file history](https://github.com/dsa110/dsa110-T2/commits/development/T2/cluster_heimdall.py).
+
+There is nevertheless a rollover/reset hazard in the application-level accumulation of `first_idx`. If a search ran past the mbheimdall sample-counter reset, the socket `samp_idx` would cease to be a globally monotonic observation sample number. The reviewed events have inferred elapsed times only between approximately 157 and 3596 seconds, below the roughly two-hour reset point in the reviewed application, so this particular failure mode does not trigger for them—assuming the deployed code and `dt` match the reviewed version.
+
+### 6. Float64 absolute-MJD arithmetic: SURVIVES at ~µs
+
+At MJD 60000, a binary64 spacing is:
+
+```text
+1 ULP = 7.275957614183426e-12 day
+      = 0.628642738 µs
+```
+
+Half an ULP is about `0.314 µs`. Therefore, constructing
+
+```python
+ret_time + serialized_elapsed / 86400
+```
+
+and later adding a small correction necessarily quantizes the answer at approximately the sub-microsecond to microsecond scale.
+
+This does not explain the observed millisecond corrections. Those corrections are consistent with six-significant-digit elapsed-time serialization. Float64 arithmetic is also compatible with the deliberately approximate claim “~µs.”
+
+But this limits what may be claimed:
+
+- **Defensible:** arithmetic representation error is on the order of a microsecond.
+- **Not defensible:** exact sub-microsecond recovery of the original epoch.
+- **Still unverified:** physical UTC accuracy of `armed_mjd`, `utc_start`, clock synchronization, and upstream timestamp formation.
+
+In other words, numerical reconstruction precision is not the same thing as absolute timing accuracy.
+
+### 7. Era dependence: UNRESOLVED for deployment
+
+The public source history supports stability of the relevant equations:
+
+- T2’s `offset=1907` and `downsample=4` trace back to 2021 and remain present on `development`.
+- Its conversion of the fourth socket field to absolute MJD also predates the 2022 sample.
+- The relevant mbheimdall `pipeline.cu` socket-output code has no public file changes after 2021.
+- The later T2 changes include JSON/schema and operational modifications, but the reviewed timing equations remain visible. See the [T2 history](https://github.com/dsa110/dsa110-T2/commits/development/T2/cluster_heimdall.py), [current T2 constants](https://github.com/dsa110/dsa110-T2/blob/development/T2/cluster_heimdall.py#L28-L30), and [mbheimdall producer history](https://github.com/dsa110/dsa110-mbheimdall/commits/development/Pipeline/pipeline.cu).
+
+That establishes **repository history**, not what was deployed for each burst. The supplied records do not provide per-event:
+
+- T2 commit,
+- mbheimdall commit or binary identity,
+- DADA header,
+- launch configuration,
+- container/environment identity,
+- or timing-service/clock receipt.
+
+This is especially material for Casey in February 2024: Casey appears in the recovery artifact but not in the supplied `dsastorage_capture.json`, and the public T2 file history examined does not independently identify the 2024 deployed runtime.
+
+Therefore the narrow assertion “the public equations did not visibly change” survives, while the stronger assertion “the same timing runtime and configuration produced every 2022–2024 record” remains unresolved.
+
+## Bottom line
+
+The evidence supports the following conditional statement:
+
+\[
+T_{\rm recovered}
+=
+{\rm mjds}_{T2}
++
+\frac{
+{\rm float\text{-}model}(itime,dt)
+-
+{\rm serialized6}({\rm float\text{-}model}(itime,dt))
+}{86400},
+\]
+
+provided that:
+
+1. `itime` is the producer’s `samp_idx`;
+2. `dt` is the actual observation-specific DADA `TSAMP`;
+3. the serialization token is reproduced exactly;
+4. no sample-counter rollover occurred;
+5. the deployed runtime matches the reviewed code;
+6. “~µs” means numerical reconstruction resolution, not demonstrated absolute UTC accuracy.
+
+Conditions 1, 3, and—within the represented elapsed range—4 survive. Conditions 2 and 5 are not established by the supplied provenance. Condition 6 requires a narrower scientific claim.
+
+**Final disposition: do not publish or adopt the unconditional all-12 microsecond-recovery claim yet. Preserve the corrections as provisional/diagnostic. Promote them only after matching each event to its runtime `TSAMP`, deployed-code identity, and upstream clock provenance.**
+
+
