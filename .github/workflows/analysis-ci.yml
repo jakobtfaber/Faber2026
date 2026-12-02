@@ -83,7 +83,7 @@ jobs:
           enable-cache: true
           cache-dependency-glob: analysis/uv.lock
       - run: |
-          uv run --group test --frozen python -m pytest -q \
+          uv run --group test --locked python -m pytest -q \
             --standalone-analysis tests/test_results_registry.py
           python scripts/render_results_registry.py --check
 
@@ -106,7 +106,7 @@ jobs:
           cache-dependency-glob: analysis/uv.lock
       - run: |
           PYTHONPATH="$PWD:$PWD/scripts" \
-            uv run --group test --frozen python -m pytest -q \
+            uv run --group test --locked python -m pytest -q \
             --standalone-analysis \
             -m "not slow and not network and not external_data and not historical_replay and not integration and not notebook_surface" \
             --ignore=tests/test_permanent_dualband_workflow.py \
@@ -132,7 +132,7 @@ jobs:
           cache-dependency-glob: analysis/uv.lock
       - run: |
           PYTHONPATH="$PWD:$PWD/scripts" \
-            uv run --group test --frozen python -m pytest -q \
+            uv run --group test --locked python -m pytest -q \
             --standalone-analysis \
             -m "not slow and not network and not external_data and not historical_replay and not integration and not notebook_surface" \
             tests/test_checkout_inventory.py
@@ -174,7 +174,7 @@ jobs:
           CELL_MORPHOLOGY: ${{ matrix.morphology }}
         run: |
           UV_PROJECT_ENVIRONMENT="$RUNNER_TEMP/dualband-env" \
-            uv run --frozen --group dualband \
+            uv run --locked --group dualband \
             python scripts/run_dualband_burst_model.py \
             --event synthetic --stage fit-cell \
             --association "$CELL_ASSOCIATION" \
@@ -215,7 +215,7 @@ jobs:
       - name: Validate and aggregate cells
         run: |
           UV_PROJECT_ENVIRONMENT="$RUNNER_TEMP/dualband-env" \
-            uv run --frozen --group dualband \
+            uv run --locked --group dualband \
             python scripts/run_dualband_burst_model.py \
             --event synthetic --stage aggregate \
             --cells-root "$RUNNER_TEMP/dualband-cells" \
@@ -225,7 +225,7 @@ jobs:
           FABER2026_DUALBAND_PUBLISHED_FIXTURE: ${{ runner.temp }}/dualband-results/dualband-burst-models/synthetic
         run: |
           PYTHONPATH="$PWD:$PWD/scripts" \
-            uv run --group test --frozen python -m pytest -q \
+            uv run --group test --locked python -m pytest -q \
             --standalone-analysis \
             -m "not slow and not network and not external_data and not historical_replay and not integration and not notebook_surface" \
             tests/test_permanent_dualband_workflow.py
@@ -271,7 +271,7 @@ jobs:
           # from BOTH bases to be linted. Anchored to a main-reachable
           # commit so shallow checkouts can always fetch it.
           LINT_BASE_INTERSECT: cb060fc7f13a2892ad5cc4a4b3a5be6ea3754a16
-      - run: uv run --group test --frozen zizmor --pedantic ../.github/workflows
+      - run: uv run --group test --locked zizmor --pedantic ../.github/workflows
       - uses: rhysd/actionlint@914e7df21a07ef503a81201c76d2b11c789d3fca # v1.7.12
 
   required:

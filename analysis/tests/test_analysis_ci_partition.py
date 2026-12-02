@@ -70,7 +70,7 @@ def test_analysis_ci_partitions_the_original_suite_exactly_once() -> None:
     for job in (general, dualband, inventory):
         assert job["timeout-minutes"] == 15
         command = "\n".join(_run_commands(job))
-        assert "uv run --group test --frozen python -m pytest -q" in command
+        assert "uv run --group test --locked python -m pytest -q" in command
         assert "--standalone-analysis" in command
         assert f'-m "{MARKERS}"' in command
     general_command = "\n".join(_run_commands(general))
