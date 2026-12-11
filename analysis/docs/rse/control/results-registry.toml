@@ -926,9 +926,9 @@ cleared_by = "association + DM_obs re-validation 2026-07-07 (legacy V6); shared 
 current = true
 notes = "Producer and V6 association-report artifact resolved from the V6 report; exact trial-denominator wording remains a separate decision."
 provenance_refs = [
-    {role = "producer",path = "associations/studies/chance-coincidence/run.py",repository = "analysis",commit = "4666be1807faccc8ead66ac0807aa2332d3669ee"},
-    {role = "input",path = "associations/studies/crossmatching/toa_crossmatch_results.json",repository = "analysis",commit = "4666be1807faccc8ead66ac0807aa2332d3669ee"},
-    {role = "artifact",path = "associations/studies/crossmatching/association_report.json",repository = "analysis",commit = "4666be1807faccc8ead66ac0807aa2332d3669ee"},
+    {role = "producer",path = "associations/studies/chance-coincidence/run.py",repository = "analysis",commit = "a9d64b7f682c3c3ed531c856f23937e666ecd8a2"},
+    {role = "input",path = "associations/studies/crossmatching/toa_crossmatch_results.json",repository = "analysis",commit = "a9d64b7f682c3c3ed531c856f23937e666ecd8a2"},
+    {role = "artifact",path = "associations/studies/crossmatching/association_report.json",repository = "analysis",commit = "a9d64b7f682c3c3ed531c856f23937e666ecd8a2"},
 ]
 
 [[result]]
@@ -952,8 +952,8 @@ cleared_by = "legacy V6; timing budget added PR #61"
 current = true
 notes = "Generator resolved from the reproducibility manifest."
 provenance_refs = [
-    {role = "producer",path = "scripts/make_sample_table.py",repository = "analysis",commit = "83746e11fb0248980560c161cedfcf6df984a163"},
-    {role = "input",path = "associations/studies/crossmatching/toa_crossmatch_results.json",repository = "analysis",commit = "4666be1807faccc8ead66ac0807aa2332d3669ee"},
+    {role = "producer",path = "scripts/make_sample_table.py",repository = "analysis",commit = "fc0b2487dbdc60682fb49dc09200ef842685dfeb"},
+    {role = "input",path = "associations/studies/crossmatching/toa_crossmatch_results.json",repository = "analysis",commit = "a9d64b7f682c3c3ed531c856f23937e666ecd8a2"},
     {role = "artifact",path = "sample_table.tex md5:5e8b8f04",repository = "manuscript",commit = "6077cb55bb3ecb9c257b407c0b5e8bc664c31786"},
 ]
 
@@ -978,9 +978,9 @@ cleared_by = "legacy V6; rate-definition rewrite (review S2) landed 2026-07-15"
 current = true
 notes = "exact trial denominator still order-of-magnitude in prose — wf-09"
 provenance_refs = [
-    {role = "producer",path = "associations/studies/chance-coincidence/run.py",repository = "analysis",commit = "4666be1807faccc8ead66ac0807aa2332d3669ee"},
-    {role = "input",path = "associations/studies/crossmatching/toa_crossmatch_results.json",repository = "analysis",commit = "4666be1807faccc8ead66ac0807aa2332d3669ee"},
-    {role = "artifact",path = "associations/studies/crossmatching/association_report.json",repository = "analysis",commit = "4666be1807faccc8ead66ac0807aa2332d3669ee"},
+    {role = "producer",path = "associations/studies/chance-coincidence/run.py",repository = "analysis",commit = "a9d64b7f682c3c3ed531c856f23937e666ecd8a2"},
+    {role = "input",path = "associations/studies/crossmatching/toa_crossmatch_results.json",repository = "analysis",commit = "a9d64b7f682c3c3ed531c856f23937e666ecd8a2"},
+    {role = "artifact",path = "associations/studies/crossmatching/association_report.json",repository = "analysis",commit = "a9d64b7f682c3c3ed531c856f23937e666ecd8a2"},
 ]
 
 [[result]]
@@ -1004,8 +1004,8 @@ cleared_by = "legacy V6"
 current = true
 notes = "Generator and twelve-card replay resolved from the reproducibility manifest."
 provenance_refs = [
-    {role = "producer",path = "associations/studies/crossmatching/plot_association_cards.py",repository = "analysis",commit = "4666be1807faccc8ead66ac0807aa2332d3669ee"},
-    {role = "input",path = "associations/studies/crossmatching/association_report.json",repository = "analysis",commit = "4666be1807faccc8ead66ac0807aa2332d3669ee"},
+    {role = "producer",path = "associations/studies/crossmatching/plot_association_cards.py",repository = "analysis",commit = "a9d64b7f682c3c3ed531c856f23937e666ecd8a2"},
+    {role = "input",path = "associations/studies/crossmatching/association_report.json",repository = "analysis",commit = "a9d64b7f682c3c3ed531c856f23937e666ecd8a2"},
     {role = "input",path = "config/bursts.yaml",repository = "pipeline",commit = "6c878906156d6593da762f5e7b1156a0623b8db0"},
     {role = "artifact",path = "figures/association_cards/ dirhash:9ef0fc2d (12 files)",repository = "manuscript",commit = "da0ebfbe62b08e31c6bc348ef72ed91e63d07809"},
 ]
@@ -1117,8 +1117,8 @@ cleared_by = "DM-budget re-validation 2026-07-07 (legacy V5)"
 current = true
 notes = "NE2025 publication status = submission-time watch (referee MW4)"
 provenance_refs = [
-    {role = "producer",path = "scripts/plot_ne2025_mw_properties.py",repository = "analysis",commit = "ba3692c9e0b83f8d518eb01d314034195b7983a8"},
-    {role = "input",path = "scripts/ne2025_allsky_cache_nside32.npz",repository = "analysis",commit = "f78e28b2263d7fdab8da24c5ccfa9ae4a36058ae"},
+    {role = "producer",path = "scripts/plot_ne2025_mw_properties.py",repository = "analysis",commit = "fa04de17171a45b9c41ce330618373396e1ff5dd"},
+    {role = "input",path = "scripts/ne2025_allsky_cache_nside32.npz",repository = "analysis",commit = "d82edb89653f5814329c5f29ceef547523614184"},
     {role = "artifact",path = "figures/ne2025_mw_characterization_nside32.pdf md5:e25b083e",repository = "manuscript",commit = "0c060b2231beac98c1eb3e10ac390aa299f2baee"},
 ]
 
@@ -1258,9 +1258,9 @@ notes = ""
 
 # ── DM budget (re-validated 2026-07-07; bugfix FLITS #183) ────────────────
 provenance_refs = [
-    {role = "producer",path = "foregrounds/visualization/systems_figures.py",repository = "analysis",commit = "f512ea78ca5e2a3c24f8162ea78e3725a34d3624"},
-    {role = "input",path = "scattering/results/legacy-summary/sightline_dm_scattering_budget.csv",repository = "analysis",commit = "f512ea78ca5e2a3c24f8162ea78e3725a34d3624"},
-    {role = "input",path = "foregrounds/census/data/intervening_census_registry.csv",repository = "analysis",commit = "f512ea78ca5e2a3c24f8162ea78e3725a34d3624"},
+    {role = "producer",path = "foregrounds/visualization/systems_figures.py",repository = "analysis",commit = "23c491fa2e77940726b6470ad4c4b353d28d2c37"},
+    {role = "input",path = "scattering/results/legacy-summary/sightline_dm_scattering_budget.csv",repository = "analysis",commit = "23c491fa2e77940726b6470ad4c4b353d28d2c37"},
+    {role = "input",path = "foregrounds/census/data/intervening_census_registry.csv",repository = "analysis",commit = "23c491fa2e77940726b6470ad4c4b353d28d2c37"},
     {role = "artifact",path = "figures/clusters_icm.pdf md5:46f68b11da72b7ac63485d0ede5ced9d",repository = "manuscript",commit = ""},
 ]
 
@@ -1340,11 +1340,11 @@ cleared_by = "Independent reproduction of the probabilistic foreground budget an
 current = true
 notes = "The integrated probabilistic foreground model gives DM_int=281 (+73/-64) and host DM=38 (+89/-104) pc cm^-3 for FRB 20230307A. Producer inputs and the manuscript table were independently cross-checked."
 provenance_refs = [
-    {role = "producer",path = "scripts/phineas_halo_crossing_probability.py",repository = "analysis",commit = "9890aa8cc299fc2696348327a1c2efe14c80fdbe"},
-    {role = "producer",path = "scripts/dm_budget_uncertainty.py",repository = "analysis",commit = "9890aa8cc299fc2696348327a1c2efe14c80fdbe"},
-    {role = "producer",path = "scripts/render_budget_table.py",repository = "analysis",commit = "9890aa8cc299fc2696348327a1c2efe14c80fdbe"},
-    {role = "input",path = "scripts/phineas_halo_crossing_probability.json",repository = "analysis",commit = "9890aa8cc299fc2696348327a1c2efe14c80fdbe"},
-    {role = "input",path = "scripts/dm_budget_uncertainty.csv",repository = "analysis",commit = "9890aa8cc299fc2696348327a1c2efe14c80fdbe"},
+    {role = "producer",path = "scripts/phineas_halo_crossing_probability.py",repository = "analysis",commit = "d74ccad76f0a3012b54ababafcff597172ea5c55"},
+    {role = "producer",path = "scripts/dm_budget_uncertainty.py",repository = "analysis",commit = "d74ccad76f0a3012b54ababafcff597172ea5c55"},
+    {role = "producer",path = "scripts/render_budget_table.py",repository = "analysis",commit = "d74ccad76f0a3012b54ababafcff597172ea5c55"},
+    {role = "input",path = "scripts/phineas_halo_crossing_probability.json",repository = "analysis",commit = "d74ccad76f0a3012b54ababafcff597172ea5c55"},
+    {role = "input",path = "scripts/dm_budget_uncertainty.csv",repository = "analysis",commit = "d74ccad76f0a3012b54ababafcff597172ea5c55"},
     {role = "artifact",path = "budget_table.tex",repository = "manuscript",commit = "b1d4e8c497846f8d19569b36be7df31518546406"},
 ]
 
@@ -1369,11 +1369,11 @@ cleared_by = ""
 current = true
 notes = "Diagnostic-only probability distributions for candidate triage. They are not established host redshifts; the incomplete foreground census biases them high."
 provenance_refs = [
-    {role = "producer",path = "scripts/dm_redshift_inference.py",repository = "analysis",commit = "dc23310cf93c11ee79bef51c6436e20cd30404da"},
-    {role = "input",path = "foregrounds/census/budget_table_data.json",repository = "analysis",commit = "f512ea78ca5e2a3c24f8162ea78e3725a34d3624"},
-    {role = "input",path = "dispersion/results/joint-phase/manuscript_dm_catalog.csv",repository = "analysis",commit = "4666be1807faccc8ead66ac0807aa2332d3669ee"},
-    {role = "artifact",path = "scripts/dm_redshift_inference.json md5:0ce9ec633a56cec21370446b32110b56",repository = "analysis",commit = "dc23310cf93c11ee79bef51c6436e20cd30404da"},
-    {role = "artifact",path = "scripts/dm_redshift_inference.csv md5:7e524ddfd48e7ea6cf61f665a53c8d04",repository = "analysis",commit = "dc23310cf93c11ee79bef51c6436e20cd30404da"},
+    {role = "producer",path = "scripts/dm_redshift_inference.py",repository = "analysis",commit = "05982d4e608659e6ed1660bc264b295e8603c9b7"},
+    {role = "input",path = "foregrounds/census/budget_table_data.json",repository = "analysis",commit = "23c491fa2e77940726b6470ad4c4b353d28d2c37"},
+    {role = "input",path = "dispersion/results/joint-phase/manuscript_dm_catalog.csv",repository = "analysis",commit = "a9d64b7f682c3c3ed531c856f23937e666ecd8a2"},
+    {role = "artifact",path = "scripts/dm_redshift_inference.json md5:0ce9ec633a56cec21370446b32110b56",repository = "analysis",commit = "05982d4e608659e6ed1660bc264b295e8603c9b7"},
+    {role = "artifact",path = "scripts/dm_redshift_inference.csv md5:7e524ddfd48e7ea6cf61f665a53c8d04",repository = "analysis",commit = "05982d4e608659e6ed1660bc264b295e8603c9b7"},
 ]
 
 [[result]]
@@ -1531,11 +1531,11 @@ cleared_by = ""
 current = true
 notes = "Campaign-QA product, not a sky claim; modulation-gate vs sqrt(3) inconsistency open (review S16). The later R5/R6 candidate was blocked and never merged, so this row remains the reproducible PR #192 table without promoting its science status."
 provenance_refs = [
-    {role = "producer",path = "scripts/build_scintillation_campaign_summary.py",repository = "analysis",commit = "84da698cc88394aa07b5dcecf2cf218d6e58089e"},
-    {role = "input",path = "scintillation/studies/window-tuning/results/validation.json",repository = "analysis",commit = "4666be1807faccc8ead66ac0807aa2332d3669ee"},
-    {role = "input",path = "scintillation/studies/window-tuning/results/campaign_results.jsonl",repository = "analysis",commit = "4666be1807faccc8ead66ac0807aa2332d3669ee"},
-    {role = "input",path = "scintillation/studies/window-tuning/results/injection_recovery.json",repository = "analysis",commit = "4666be1807faccc8ead66ac0807aa2332d3669ee"},
-    {role = "input",path = "scintillation/studies/window-tuning/results/figures.review.json",repository = "analysis",commit = "4666be1807faccc8ead66ac0807aa2332d3669ee"},
+    {role = "producer",path = "scripts/build_scintillation_campaign_summary.py",repository = "analysis",commit = "44e3fdc185336866231141617d6d6e2888e7eba4"},
+    {role = "input",path = "scintillation/studies/window-tuning/results/validation.json",repository = "analysis",commit = "a9d64b7f682c3c3ed531c856f23937e666ecd8a2"},
+    {role = "input",path = "scintillation/studies/window-tuning/results/campaign_results.jsonl",repository = "analysis",commit = "a9d64b7f682c3c3ed531c856f23937e666ecd8a2"},
+    {role = "input",path = "scintillation/studies/window-tuning/results/injection_recovery.json",repository = "analysis",commit = "a9d64b7f682c3c3ed531c856f23937e666ecd8a2"},
+    {role = "input",path = "scintillation/studies/window-tuning/results/figures.review.json",repository = "analysis",commit = "a9d64b7f682c3c3ed531c856f23937e666ecd8a2"},
     {role = "artifact",path = "chime_scintillation_campaign_table.tex md5:f1e73860",repository = "manuscript",commit = "6077cb55bb3ecb9c257b407c0b5e8bc664c31786"},
 ]
 

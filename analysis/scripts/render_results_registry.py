@@ -735,6 +735,10 @@ def validate_registry(registry: dict, root: Path) -> list[str]:
                             "pipeline/"
                         ):
                             repository_path = repository_path.removeprefix("pipeline/")
+                        elif repository == "analysis" and not repository_path.startswith(
+                            "analysis/"
+                        ):
+                            repository_path = f"analysis/{repository_path}"
                         path_verified = subprocess.run(
                             [
                                 "git",

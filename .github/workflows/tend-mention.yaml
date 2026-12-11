@@ -201,7 +201,7 @@ jobs:
             exit 0
           fi
 
-          if [ -n "$COMMENT_BODY" ] && printf '%s\n' "$COMMENT_BODY" | grep -qF "@$BOT_NAME"; then
+          if [ -n "$COMMENT_BODY" ] && grep -qF "@$BOT_NAME" <<< "$COMMENT_BODY"; then
             echo "should_run=true" >> "$GITHUB_OUTPUT"
             echo "reason=mention" >> "$GITHUB_OUTPUT"
             exit 0
@@ -229,7 +229,7 @@ jobs:
             INLINE=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PAYLOAD_PR/reviews/$PAYLOAD_ID/comments" \
               --jq '.[] | {body, in_reply_to_id}')
 
-            if printf '%s\n' "$INLINE" | jq -r '.body' | grep -qF "@$BOT_NAME"; then
+            if grep -qF "@$BOT_NAME" < <(printf '%s\n' "$INLINE" | jq -r '.body'); then
               echo "should_run=true" >> "$GITHUB_OUTPUT"
               echo "reason=mention" >> "$GITHUB_OUTPUT"
               exit 0
@@ -260,7 +260,7 @@ jobs:
               if [ "$ISSUE_AUTHOR" = "$BOT_NAME" ]; then
                 echo "should_run=true" >> "$GITHUB_OUTPUT"; exit 0
               fi
-              if printf '%s\n' "$ISSUE_BODY" | grep -qF "@$BOT_NAME"; then
+              if grep -qF "@$BOT_NAME" <<< "$ISSUE_BODY"; then
                 echo "should_run=true" >> "$GITHUB_OUTPUT"; exit 0
               fi
               # Don't reduce inside jq: `gh api --paginate` applies `--jq` once per page,

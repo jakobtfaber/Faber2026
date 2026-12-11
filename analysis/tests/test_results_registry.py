@@ -598,3 +598,23 @@ def test_analysis_provenance_rejects_wrong_path_at_existing_commit() -> None:
     assert any(
         "provenance path does not exist at declared analysis commit" in error for error in errors
     )
+
+
+@pytest.mark.integration
+def test_analysis_provenance_requires_monorepo_analysis_prefix() -> None:
+    registry = deepcopy(_registry())
+    ref = next(
+        ref
+        for row in registry["result"]
+        for ref in row["provenance_refs"]
+        if ref["repository"] == "analysis" and ref["commit"]
+    )
+    # Retired standalone Faber2026-analysis SHA (lacks `analysis/` subtree in
+    # monorepo history) must fail closed even if present as a local shallow object.
+    ref["commit"] = "4666be1807faccc8ead66ac0807aa2332d3669ee"
+    errors = validate_registry(registry, _manuscript_root())
+    assert any(
+        "provenance commit does not exist in analysis" in error
+        or "provenance path does not exist at declared analysis commit" in error
+        for error in errors
+    )
