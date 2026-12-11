@@ -1,0 +1,159 @@
+{
+  "status": "model and stress-test diagnostics; not universal confidence calibration",
+  "source_noise": "fresh real-background recoveries, not Gaussian draws",
+  "catalogue_correlation_fraction": 0.5,
+  "intrinsic_coordinate_correlation": 0.3,
+  "posterior_quadrature": "28 scatter nodes, 5 correlation nodes, sigma maximum 100 arcsec; broad 10 arcsec prior; separate validation seed after scale-3 stress check",
+  "scenarios": [
+    {
+      "scenario": "plane_sigma0",
+      "trials": 600,
+      "true_spatial_sigma_arcsec": 0,
+      "curvature_arcsec_per_deg_squared": 0,
+      "coverage_labels": [
+        "east68",
+        "north68",
+        "east95",
+        "north95",
+        "joint68",
+        "joint95"
+      ],
+      "coverage": [
+        0.9783333333333334,
+        0.9983333333333333,
+        1.0,
+        1.0,
+        0.995,
+        1.0
+      ],
+      "monte_carlo_standard_error": [
+        0.0059437953955114925,
+        0.0016652771985913373,
+        0.0,
+        0.0,
+        0.002879525423861834,
+        0.0
+      ]
+    },
+    {
+      "scenario": "plane_sigma0p3",
+      "trials": 600,
+      "true_spatial_sigma_arcsec": 0.3,
+      "curvature_arcsec_per_deg_squared": 0,
+      "coverage_labels": [
+        "east68",
+        "north68",
+        "east95",
+        "north95",
+        "joint68",
+        "joint95"
+      ],
+      "coverage": [
+        0.9683333333333334,
+        0.9133333333333333,
+        1.0,
+        1.0,
+        0.9916666666666667,
+        1.0
+      ],
+      "monte_carlo_standard_error": [
+        0.007148879736118199,
+        0.011485901180400514,
+        0.0,
+        0.0,
+        0.003711219226635379,
+        0.0
+      ]
+    },
+    {
+      "scenario": "plane_sigma1",
+      "trials": 600,
+      "true_spatial_sigma_arcsec": 1,
+      "curvature_arcsec_per_deg_squared": 0,
+      "coverage_labels": [
+        "east68",
+        "north68",
+        "east95",
+        "north95",
+        "joint68",
+        "joint95"
+      ],
+      "coverage": [
+        0.7916666666666666,
+        0.7416666666666667,
+        1.0,
+        0.995,
+        0.8566666666666667,
+        0.9983333333333333
+      ],
+      "monte_carlo_standard_error": [
+        0.016579633869879613,
+        0.017869770667350595,
+        0.0,
+        0.002879525423861834,
+        0.014305528586813845,
+        0.0016652771985913373
+      ]
+    },
+    {
+      "scenario": "plane_sigma3",
+      "trials": 600,
+      "true_spatial_sigma_arcsec": 3,
+      "curvature_arcsec_per_deg_squared": 0,
+      "coverage_labels": [
+        "east68",
+        "north68",
+        "east95",
+        "north95",
+        "joint68",
+        "joint95"
+      ],
+      "coverage": [
+        0.785,
+        0.745,
+        0.9866666666666667,
+        0.9766666666666667,
+        0.7866666666666666,
+        0.9883333333333333
+      ],
+      "monte_carlo_standard_error": [
+        0.0167717520452297,
+        0.017793959649274244,
+        0.004682512779045658,
+        0.0061629117697303976,
+        0.01672434464197936,
+        0.004383787471193451
+      ]
+    },
+    {
+      "scenario": "curvature_stress",
+      "trials": 600,
+      "true_spatial_sigma_arcsec": 0.3,
+      "curvature_arcsec_per_deg_squared": 0.5,
+      "coverage_labels": [
+        "east68",
+        "north68",
+        "east95",
+        "north95",
+        "joint68",
+        "joint95"
+      ],
+      "coverage": [
+        0.38333333333333336,
+        0.09833333333333333,
+        1.0,
+        0.975,
+        0.19,
+        1.0
+      ],
+      "monte_carlo_standard_error": [
+        0.019848966761055385,
+        0.012156197931431856,
+        0.0,
+        0.006373774391990984,
+        0.016015617378046968,
+        0.0
+      ]
+    }
+  ]
+}

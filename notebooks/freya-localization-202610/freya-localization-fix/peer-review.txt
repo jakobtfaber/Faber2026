@@ -1,0 +1,22 @@
+**Verdict: revise.** The core repairs are correct, but two run-time risks and one prose mismatch should be fixed before the h23 run. Nothing blocks.
+
+**Policy file not loaded.** The read tool is confined to the working directory, so I could not open the scientific-rigor policy. I cannot confirm the notebook's claim that it follows version 2026-10-24-v2. Review below is against the stated objectives only.
+
+**What is correct**
+
+- Pixel indexing and WCS use are consistent. The spline is indexed (row, col), the optimizer state is (y, x), and `pixel_to_world` receives (x, y) at `localization.py:28-29`. Astropy's 0-based convention removes the half-pixel ambiguity, and the synthetic test at fractional pixels with CRPIX offset checks exactly this.
+- East/north offsets use spherical offsets, not RA differences, and the test asserts the two differ at Dec 74. The correction is applied with the correct sign at `build_revised_nb.py:96`, since calibrator offsets are measured minus catalog.
+- The scatter likelihood, weighted least squares, and covariance in `at_variance` are right. Zero variance is admitted explicitly, the upper grid edge raises, and the analytic test for the constant model is correct.
+- The correction-uncertainty term enters the total variance correctly, and the beam rotation matrix maps PA east of north to (east, north) correctly.
+- Prose is generally careful: the bootstrap, leave-one-out, and plane model are labelled as diagnostics, and MLE bias at six sources is acknowledged.
+
+**Issues, prioritized**
+
+1. **Peak optimizer tolerances will likely trigger spurious failure on real data.** L-BFGS-B at `localization.py:25` demands a projected gradient of 1e-12 and ftol near machine precision. On Jy-scale images the line search commonly ends with ABNORMAL_TERMINATION, which sets success false and raises. Replace the success check with an explicit convergence criterion: gradient norm small relative to amplitude per pixel, and the spline Hessian negative definite so the point is a maximum, not a saddle. Keep the raise if that fails.
+2. **Section 1 noise and SNR assume the global image maximum is the burst.** The mask and SNR at `build_revised_nb.py:41-44` use the global argmax of the CASA image, never cross-checked against the spline peak. Add an assertion that the global peak pixel matches the returned burst pixel after the axis transpose.
+3. **Prose overclaims on the covariance off-diagonal.** Section 1 says the off-diagonal term is retained, but only the diagonal is propagated at `build_revised_nb.py:47`. Say it is computed and printed but not propagated.
+4. **No test of the correction sign convention.** The test suite never checks that applying the fitted correction to a synthetic burst recovers a known true position. A sign error in the final step would pass all current tests. Add a synthetic end-to-end check.
+5. **Section 7 identity assertion may fail on shape.** If the closeup FITS is a sub-image of the CASA image, the shape equality at `build_revised_nb.py:178` fails loudly. Acceptable, but confirm the file is a full export before running.
+6. **Minor.** The `include J0606+7116` case and plane fits use three or four free parameters plus scatter on six or seven points; fine for sensitivity, but the prose should note the plane fit has only two residual degrees of freedom for scatter. The `mask` name in Section 5 shadows the Section 1 noise mask, harmless now but fragile if cells are reordered.
+
+**Unverified by me.** The original notebook's failure modes, the catalog structure, the catalog-error formula origin, and the test outcome on the casa38 environment are all outside what I could inspect. Those are the notebook's own assumptions and are flagged as such in its prose.

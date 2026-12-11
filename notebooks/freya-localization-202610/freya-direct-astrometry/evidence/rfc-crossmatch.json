@@ -1,0 +1,197 @@
+[
+  {
+    "sample": "bridge_sample.csv",
+    "index": 0,
+    "nvss_ra": 88.22083333,
+    "nvss_dec": 72.67930556,
+    "closest_rfc": {
+      "name": "RFC J0552+7240",
+      "ra": 88.22083098750001,
+      "dec": 72.67919845833333,
+      "east_error_arcsec": 0.0001250430239216423,
+      "north_error_arcsec": 0.00015,
+      "correlation": -0.093
+    },
+    "separation_arcsec": 0.3855741743030567
+  },
+  {
+    "sample": "bridge_sample.csv",
+    "index": 1,
+    "nvss_ra": 88.637125,
+    "nvss_dec": 71.7635,
+    "closest_rfc": {
+      "name": "RFC J0554+7145",
+      "ra": 88.63601952916667,
+      "dec": 71.76362190833333,
+      "east_error_arcsec": 0.0009826253494340297,
+      "north_error_arcsec": 0.00176,
+      "correlation": 0.786
+    },
+    "separation_arcsec": 1.3204668305952547
+  },
+  {
+    "sample": "bridge_sample.csv",
+    "index": 2,
+    "nvss_ra": 91.86170833,
+    "nvss_dec": 71.26597222,
+    "closest_rfc": {
+      "name": "RFC J0606+7116",
+      "ra": 91.74786141666667,
+      "dec": 71.275481725,
+      "east_error_arcsec": 0.0005361005540220522,
+      "north_error_arcsec": 0.0005600000000000001,
+      "correlation": -0.256
+    },
+    "separation_arcsec": 135.98107241294693
+  },
+  {
+    "sample": "bridge_sample.csv",
+    "index": 3,
+    "nvss_ra": 92.70395833,
+    "nvss_dec": 72.81472222,
+    "closest_rfc": {
+      "name": "RFC J0610+7248",
+      "ra": 92.70363835,
+      "dec": 72.81477326388888,
+      "east_error_arcsec": 8.568390148011897e-05,
+      "north_error_arcsec": 0.00013000000000000002,
+      "correlation": -0.1
+    },
+    "separation_arcsec": 0.38678921082986467
+  },
+  {
+    "sample": "bridge_sample.csv",
+    "index": 4,
+    "nvss_ra": 93.557125,
+    "nvss_dec": 70.73569444,
+    "closest_rfc": {
+      "name": "RFC J0615+7102",
+      "ra": 93.900481525,
+      "dec": 71.03745548333333,
+      "east_error_arcsec": 0.020211888700448523,
+      "north_error_arcsec": 0.023940000000000003,
+      "correlation": 0.222
+    },
+    "separation_arcsec": 1159.2843186450948
+  },
+  {
+    "sample": "bridge_sample.csv",
+    "index": 5,
+    "nvss_ra": 93.90108333,
+    "nvss_dec": 71.03752778,
+    "closest_rfc": {
+      "name": "RFC J0615+7102",
+      "ra": 93.900481525,
+      "dec": 71.03745548333333,
+      "east_error_arcsec": 0.020211888700448523,
+      "north_error_arcsec": 0.023940000000000003,
+      "correlation": 0.222
+    },
+    "separation_arcsec": 0.7505721226879701
+  },
+  {
+    "sample": "frozen_sample.csv",
+    "index": 0,
+    "nvss_ra": 83.41416667,
+    "nvss_dec": 73.94505556,
+    "closest_rfc": {
+      "name": "RFC J0516+7351",
+      "ra": 79.13012610416666,
+      "dec": 73.85240474166666,
+      "east_error_arcsec": 0.0004894783009178032,
+      "north_error_arcsec": 0.00062,
+      "correlation": 0.509
+    },
+    "separation_arcsec": 4289.277624612762
+  },
+  {
+    "sample": "frozen_sample.csv",
+    "index": 1,
+    "nvss_ra": 83.60145833,
+    "nvss_dec": 73.52547222,
+    "closest_rfc": {
+      "name": "RFC J0532+7222",
+      "ra": 83.1668910125,
+      "dec": 72.37992464999999,
+      "east_error_arcsec": 0.0009656252880093207,
+      "north_error_arcsec": 0.00175,
+      "correlation": -0.271
+    },
+    "separation_arcsec": 4149.367686259055
+  },
+  {
+    "sample": "frozen_sample.csv",
+    "index": 2,
+    "nvss_ra": 85.20941667,
+    "nvss_dec": 75.32919444,
+    "closest_rfc": {
+      "name": "RFC J0540+7519",
+      "ra": 85.209406425,
+      "dec": 75.32924983888888,
+      "east_error_arcsec": 0.006166981213731214,
+      "north_error_arcsec": 0.00666,
+      "correlation": 0.188
+    },
+    "separation_arcsec": 0.1996546282521129
+  },
+  {
+    "sample": "frozen_sample.csv",
+    "index": 3,
+    "nvss_ra": 85.38083333,
+    "nvss_dec": 73.16433333,
+    "closest_rfc": {
+      "name": "RFC J0552+7240",
+      "ra": 88.22083098750001,
+      "dec": 72.67919845833333,
+      "east_error_arcsec": 0.0001250430239216423,
+      "north_error_arcsec": 0.00015,
+      "correlation": -0.093
+    },
+    "separation_arcsec": 3473.0514216243387
+  },
+  {
+    "sample": "frozen_sample.csv",
+    "index": 4,
+    "nvss_ra": 90.2655,
+    "nvss_dec": 73.69130556,
+    "closest_rfc": {
+      "name": "RFC J0613+7335",
+      "ra": 93.4757389375,
+      "dec": 73.584997975,
+      "east_error_arcsec": 0.0010201593902492228,
+      "north_error_arcsec": 0.00085,
+      "correlation": -0.643
+    },
+    "separation_arcsec": 3277.6088678334963
+  },
+  {
+    "sample": "frozen_sample.csv",
+    "index": 5,
+    "nvss_ra": 90.3635,
+    "nvss_dec": 74.31838889,
+    "closest_rfc": {
+      "name": "RFC J0613+7335",
+      "ra": 93.4757389375,
+      "dec": 73.584997975,
+      "east_error_arcsec": 0.0010201593902492228,
+      "north_error_arcsec": 0.00085,
+      "correlation": -0.643
+    },
+    "separation_arcsec": 4069.0455978660125
+  },
+  {
+    "sample": "frozen_sample.csv",
+    "index": 6,
+    "nvss_ra": 90.53866667,
+    "nvss_dec": 75.06611111,
+    "closest_rfc": {
+      "name": "RFC J0608+7613",
+      "ra": 92.1052103125,
+      "dec": 76.22341771111111,
+      "east_error_arcsec": 0.0015359805500682073,
+      "north_error_arcsec": 0.00126,
+      "correlation": 0.72
+    },
+    "separation_arcsec": 4394.305004006492
+  }
+]

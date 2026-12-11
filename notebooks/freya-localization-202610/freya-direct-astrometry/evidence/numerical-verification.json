@@ -1,0 +1,10 @@
+{
+  "whitened_qr_marginal_likelihood": "passed",
+  "fourier_shift_recovery_max_abs_arcsec": 2.7044717684887587e-05,
+  "signed_recovered_offset_arcsec": [
+    0.6999999999995481,
+    -0.500000000003003
+  ],
+  "implementation_parity_max_arcsec": 1.831999485446545e-08,
+  "status": "numerical and coordinate checks passed; not a sky-model acceptance claim"
+}

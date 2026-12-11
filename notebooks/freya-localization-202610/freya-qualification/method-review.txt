@@ -1,0 +1,36 @@
+Policy loaded: scientific-rigor-2026-10-24-v2. I have read protocol.md, evidence-notes.md, and the three scripts. Review follows. Nothing was edited.
+
+**Overall:** the frozen design is sound and the code is mostly consistent with it. I found no defect that invalidates the plan outright, but three items would corrupt the reported predictive uncertainty if left as is, and one would silently misplace the noise annulus near image edges.
+
+**Defects that affect inference**
+
+- **Intrinsic scatter is a maximum-likelihood point estimate on n=4.** `fit_scatter` in `localization.py:59` profiles the ML variance. With one fitted parameter and four points the variance is biased low by roughly 25 percent, and the search grid starts at exactly zero, so the fit will frequently clamp the scatter to zero. The validation standardized residuals and any predictive sigma then rest on catalog and S/N errors alone. Minimal correction: use REML by adding half the log-determinant of the weighted normal matrix to the negative log-likelihood, and report a profile-likelihood upper bound on the variance alongside the point estimate. A zero-boundary result should be flagged in the JSON as "scatter unconstrained", not treated as scatter of zero.
+
+- **No pre-stated consistency criterion for the held-out test.** `evaluate_local.py` writes standardized residuals but records no rule for "materially inconsistent". The protocol forbids tuning after seeing residuals, so the rule must be written down before `field-measurements.csv` exists. A reasonable project-owned choice is any validation standardized residual beyond 3, or a chi-square of the validation residuals with a p-value below 0.01. Record who set it and when.
+
+- **Empty validation set still produces an axis fit.** If fewer than two validation sources are eligible, the script still emits axis fits with an empty validation list and no warning. Minimal correction: when validation count is below two, set a field such as `held_out_test: "not performed"` and leave the axis fits labeled diagnostic.
+
+- **Noise annulus center shifts at image edges.** In `measure_catalog.py:28` the 120-arcsec window is clipped with `max(0, ...)`, but the radius grid is still centered on the window middle. Near an edge the annulus is centered on the wrong pixel. Minimal correction: compute the radius relative to the reference pixel's actual position within the clipped window.
+
+**Assumptions to record, not defects**
+
+- The position error `beam/(2*snr)` is the Condon rule of thumb. It assumes Gaussian noise and a pure point source. Evidence notes already show the rms includes confusion and that estimators disagree at the arcsecond level, so this error is a lower bound. State that once.
+- The catalog RA error conversion is correct only if `frozen_sample.csv` holds NVSS RA errors in seconds of time. Verify the column units against the catalog download before the first run and record it.
+- Pixel scale versus beam should be printed. If the beam spans fewer than about three pixels, spline peak positions carry sampling bias of a fraction of a pixel.
+- Report the calibration sample centroid relative to Freya. A constant offset model estimated from a lopsided sample is biased at Freya's position if any gradient exists.
+
+**Can a conditional manuscript uncertainty ever be justified here?**
+
+Yes, but only at the arcsecond level and only under a stated transfer assumption. The achievable floor is set by the data, not by analysis choices. With NVSS catalog errors near 0.5 to 1 arcsec and measurement errors near 1 arcsec at S/N 10, the mean of four calibration offsets cannot be known better than about 0.5 arcsec, and the intrinsic scatter from four points has a relative uncertainty near 40 percent. Any claim below roughly 1 arcsec total is unreachable with this sample regardless of outcome.
+
+A conditional uncertainty would be defensible if all of the following hold:
+
+1. At least two calibration and two validation sources are eligible in the field image.
+2. Validation residuals pass the pre-stated criterion above.
+3. The reported sigma uses the variance upper bound, not the ML point estimate.
+4. At least one frozen-sample source is eligible in the full-voltage image with an offset consistent with the field offset. The gated image already failed this, so the full-voltage image is the only remaining path.
+5. The manuscript states the uncertainty as conditional on the field-to-burst zero point being shared, and names what was and was not tested.
+
+If item 4 is impossible because the 1.9-second image lacks sensitivity, the zero-point transfer stays untested. The honest outcome is then a failed qualification with the missing evidence stated as a burst-epoch astrometric reference, not a widened error bar.
+
+**Next:** when imaging finishes, apply the three code corrections before running, write the consistency criterion into protocol.md with a date, then run `measure_catalog.py` on both the field and full-voltage images.

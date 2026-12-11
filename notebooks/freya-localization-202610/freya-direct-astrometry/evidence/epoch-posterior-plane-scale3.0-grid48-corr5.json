@@ -1,0 +1,278 @@
+{
+  "status": "model-conditioned posterior; requires numerical and predictive checks",
+  "model": "plane",
+  "n": 6,
+  "catalogs": [
+    "NVSS",
+    "NVSS",
+    "NVSS",
+    "NVSS",
+    "NVSS",
+    "NVSS"
+  ],
+  "prior": "half Student t, df=3, scale 3.0 arcsec for each intrinsic scatter; uniform intrinsic correlation; uniform catalogue common-correlation fraction; flat spatial coefficients",
+  "grid_n": 48,
+  "correlation_nodes": 5,
+  "measurement_covariance_inflation": 2.0,
+  "temporal_transfer": {
+    "status": "empirical linear-time interpolation from near-burst reference window",
+    "reference_window": "first seven full-voltage integrations",
+    "burst_minus_reference_mean_seconds": 0.030858993530273438,
+    "interpolation_fraction": 0.030655660515892,
+    "late_minus_early_ra_angle_north_arcsec": [
+      8.453877174166646,
+      0.02990707944766613
+    ],
+    "target_correction_arcsec": [
+      0.07056066369977063,
+      0.0009168212745694637
+    ],
+    "target_cov_arcsec2": [
+      [
+        0.00011037458047770755,
+        4.440013059437308e-06
+      ],
+      [
+        4.440013059437309e-06,
+        1.750955583676035e-05
+      ]
+    ],
+    "constant_sky_shift_alternative_arcsec": [
+      0.08019355518358087,
+      0.0010308658714664387
+    ],
+    "residual_chi2_diagnostic": 0.9690570508815998,
+    "df": 10,
+    "assumptions": [
+      "coherent drift represented by constant RA-angle and Dec rate over 1.9 seconds",
+      "reference window mean only 0.0309 seconds before burst; interpolation is small",
+      "split noise covariance approximated by four times full-integration empirical covariance",
+      "correlation with near-burst reference positions neglected; independent addition is conservative for the shared early-noise component"
+    ],
+    "not_claimed": "physical origin of the drift or absence of arbitrary subintegration-time variations"
+  },
+  "burst_empirical_mean_arcsec": [
+    -0.02034887556084021,
+    0.008763502202274875
+  ],
+  "quadrature_states": 60025,
+  "upper_scatter_edge_mass": 2.2006005195982878e-07,
+  "correction_tangent_arcsec": [
+    -1.4864855069857406,
+    1.5563987168372644
+  ],
+  "position_deg": [
+    88.18945320144194,
+    74.20005515768358
+  ],
+  "position_hmsdms": "05h52m45.468768s +74d12m00.198568s",
+  "correction_quantiles_arcsec": [
+    [
+      -7.517540941825742,
+      -2.5742435845273794
+    ],
+    [
+      -6.044545579587798,
+      -1.513838738325719
+    ],
+    [
+      -3.1642204315417937,
+      0.37344878508591167
+    ],
+    [
+      -1.4864855069857406,
+      1.5563987168372644
+    ],
+    [
+      0.2553143054569297,
+      2.7479629680777795
+    ],
+    [
+      3.4003418575099738,
+      4.687036341771513
+    ],
+    [
+      5.0116302997024285,
+      5.703325945716655
+    ]
+  ],
+  "quantile_levels": [
+    0.0125,
+    0.025,
+    0.16,
+    0.5,
+    0.84,
+    0.975,
+    0.9875
+  ],
+  "marginal_68_halfwidth_arcsec": [
+    1.7097673684993617,
+    1.187257091495934
+  ],
+  "marginal_95_halfwidth_arcsec": [
+    4.7224437185488854,
+    3.100437540048616
+  ],
+  "joint_at_least_95_rectangle_halfwidth_arcsec": [
+    6.264585620764086,
+    4.138784765122017
+  ],
+  "credible_ellipses": {
+    "0.68": {
+      "semi_axes_arcsec": [
+        2.7614982567184105,
+        1.873152201544001
+      ],
+      "pa_east_of_north_deg": 89.5243712484454,
+      "posterior_mass_check": 0.68
+    },
+    "0.95": {
+      "semi_axes_arcsec": [
+        6.477901595915802,
+        4.394026179902237
+      ],
+      "pa_east_of_north_deg": 89.5243712484454,
+      "posterior_mass_check": 0.95
+    }
+  },
+  "intrinsic_sigma_quantiles_16_50_84_95_arcsec": [
+    [
+      0.18380414341719956,
+      0.5956533589333745,
+      1.5868121240271933,
+      2.3482172605012472
+    ],
+    [
+      0.10210244647554925,
+      0.40251385064397366,
+      0.881467615191303,
+      1.5868121240271933
+    ]
+  ],
+  "posterior_catalogue_common_correlation_mean": 0.5788516578986593,
+  "source_tangent_coords_deg": [
+    [
+      0.009927488478953002,
+      -1.5217993865912258
+    ],
+    [
+      0.14083198383841586,
+      -2.438195812075782
+    ],
+    [
+      1.1810182173326584,
+      -2.9014263160138025
+    ],
+    [
+      1.3337863101745808,
+      -1.3360352369789605
+    ],
+    [
+      1.7729287022054938,
+      -3.390659380392762
+    ],
+    [
+      1.8571923143254283,
+      -3.078658465157591
+    ]
+  ],
+  "source_tangent_offsets_arcsec": [
+    [
+      -1.8986576019225723,
+      0.8631037682464537
+    ],
+    [
+      -3.1652157969650485,
+      0.9119251353858715
+    ],
+    [
+      -1.9547453253862201,
+      0.529800159567273
+    ],
+    [
+      -1.9683195066100723,
+      1.2725224039636274
+    ],
+    [
+      -3.507816247928641,
+      0.30124393361568025
+    ],
+    [
+      -2.454607876384518,
+      0.7640317592210621
+    ]
+  ],
+  "known_source_covariances_arcsec2": [
+    [
+      [
+        0.7076591785954722,
+        0.017394722497279826
+      ],
+      [
+        0.017394722497279826,
+        0.4409047004376805
+      ]
+    ],
+    [
+      [
+        1.4526537453459083,
+        0.18788970287978665
+      ],
+      [
+        0.18788970287978662,
+        0.7013240068871316
+      ]
+    ],
+    [
+      [
+        0.5659690130029276,
+        0.0351572300762555
+      ],
+      [
+        0.0351572300762555,
+        0.4351655427486288
+      ]
+    ],
+    [
+      [
+        0.4513788365215907,
+        0.005599095432181882
+      ],
+      [
+        0.005599095432181879,
+        0.4110578632236859
+      ]
+    ],
+    [
+      [
+        3.078307585835499,
+        0.07131956020909816
+      ],
+      [
+        0.0713195602090982,
+        0.9718668873894283
+      ]
+    ],
+    [
+      [
+        0.49545770806929673,
+        0.015722747417293473
+      ],
+      [
+        0.015722747417293473,
+        0.4083826685359357
+      ]
+    ]
+  ],
+  "raw_burst_position_deg": [
+    88.18793670922743,
+    74.20048749894669
+  ],
+  "assumptions": [
+    "spatially planar calibration field for plane model",
+    "Gaussian intrinsic spatial residuals",
+    "catalogue covariance and correlation model stated in prior",
+    "point-source template and stationary local noise for recovery errors",
+    "near-burst reference epoch with measured linear-time interpolation when supplied"
+  ]
+}

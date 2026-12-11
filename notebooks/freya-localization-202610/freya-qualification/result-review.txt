@@ -1,0 +1,27 @@
+Policy scientific-rigor-2026-10-24-v2 loaded. I read all nine artifacts. Nothing was edited or executed.
+
+**Bottom line:** The conservative conclusion ("not manuscript-quotable, no new uncertainty accepted") is supported by the evidence, and the "still needed" list is not arbitrary. But the draft overlooks one diagnostic the dirty field data already contain, overstates several things it cannot verify, and the script as written would infer restored-image counts that do not yet exist.
+
+## Concrete overclaims and errors
+
+- **The script cannot run yet and would infer pending results.** It reads restored-image CSVs for field, voltage and burstwide. The field deconvolution is unfinished, and the amendment's corrected-beam restore depends on its final CLEAN model. The script does not distinguish automatic-beam from corrected-beam products, so the table's "field" row has no defined input identity. It should mark field-restored as pending, or refuse to run until the dependency closes.
+- **Numbers not supported by the supplied evidence.** The conditional errors of 0.365/0.373 arcsec, the RA-only versus two-coordinate shift of 1.29/0.38 arcsec, the epoch bracketing, antenna and frequency agreement, and the fully flagged extra antenna all cite files not in this package. Treat them as unverified in this review, not wrong.
+- **"Several field sources are visibly present" is stronger than the data.** The dirty field image has three catalog positions with local peak-to-rms near 5 and sub-2 arcsec offsets, two near 2, and one optimizer failure. "Peaks near the catalog positions at local SNR 4.8 to 5.2" is the defensible wording.
+- **The failure status conflates two different conditions.** "Peak optimization failed or reached window edge: CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL" is the normal L-BFGS-B success message. Either the row hit the window edge or the code mislabels converged fits. The two field and voltage rows with this status cannot be interpreted until that is separated.
+- **The voltage image flux scale is unverified and the report does not say so.** A 150 mJy NVSS source is absent at a nominal noise of 45 µJy, which is impossible if the units were Jy. The voltage "SNR" values are local-noise ratios in an unknown scale. This is additional evidence that the two processing chains are not matched, and it belongs next to the transfer claim.
+- **Brightest reference missing from the dirty field image.** The 236.6 mJy source gives the lowest amplitude in the sample, at SNR 2.2, while fainter sources at similar primary-beam separation reach SNR 5. Flagging, imaging, or a catalog issue, but the imaging-sensitivity statement should cite it.
+- **Voltage clean diverged, not just stopped.** The log shows the peak rising from 2.32 to 7.8 mJy over 1000 iterations. The draft's "ended with a larger reported peak" is correct but the direct word is divergence.
+- **Minor.** The nominal east/north error formula is not recoverable from the CSVs and does not scale as beam over SNR consistently between images. The RFC audit shows one source with identical dirty and restored positions to all digits, suggesting no CLEAN components there, and one with a PSF fit at the shift boundary and residual near half the peak. Both are already labeled diagnostic, which is correct.
+
+## What is being overlooked
+
+The three field sources near SNR 5 give offsets of roughly minus 0.5 east and plus 1.4 north arcsec, mutually consistent to about 1 arcsec and consistent with the RFC dirty offsets. Their nominal errors are 7 to 12 arcsec, so this agreement is either a real coherent local offset or an estimator anchored to its starting position. The protocol forbids lowering the threshold, so these cannot become eligible. They can be reported as a labeled posthoc consistency diagnostic, which the draft currently omits. Note also that the field and voltage images share array geometry and hour angle, so a feature appearing in both, like the 22/30 arcsec peak for the first source, is not independent sky evidence.
+
+**Defensible manuscript route.** The draft already concedes it at the end: an explicitly conditional RFC-corrected position is quotable if the unmeasured assumptions are stated, chiefly the continuous-to-voltage zero point. The lead sentence "not manuscript-quotable" should say "no unconditional or newly validated uncertainty is quotable", so the two statements do not contradict.
+
+## Minimal next work that can change interpretation
+
+1. Separate the PGTOL label from the window-edge condition and rerun those rows. Cheap, and it may recover two measurements.
+2. Test the peak estimator for start-point bias by launching from offset or blank positions on the dirty field image. This decides whether the three coherent sub-2 arcsec offsets mean anything.
+3. State the voltage image units or mark them arbitrary, and check why the 236.6 mJy source is absent from the field image.
+4. Wait for the field deconvolution, apply the amendment restore, then run the script with the input identity recorded.

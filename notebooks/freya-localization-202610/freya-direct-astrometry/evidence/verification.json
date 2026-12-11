@@ -1,0 +1,12 @@
+{
+  "status": "delivery checks passed; model-conditioned scientific result",
+  "executed_code_cells": 8,
+  "notebook_errors": 0,
+  "reference_fits_successful_and_interior": 6,
+  "burst_fit_successful_and_interior": true,
+  "fresh_recovery_count": 1400,
+  "fresh_recovery_failures": 0,
+  "rounded_ellipse_mass": 0.9510533333333333,
+  "notebook_sha256": "552ed65ca9c4dad4617e15ee0de5603c2b5f08d88f9f61c5495f4e771a850c40",
+  "not_in_manuscript": true
+}

@@ -1,0 +1,46 @@
+[
+  {
+    "dx": -0.21402661595441735,
+    "dy": -0.47250114818655764,
+    "amplitude": 0.1970594006650919,
+    "success": true,
+    "boundary": false,
+    "residual_fraction": 0.016091915330624134,
+    "ra": 88.1875,
+    "dec": 74.20075,
+    "position_deg": [
+      88.1879769069621,
+      74.20063917510403
+    ],
+    "offset_arcsec": [
+      0.42805339556030503,
+      -0.9450022222568796
+    ],
+    "catalog_error_arcsec": [
+      0,
+      0
+    ],
+    "image": "../230325aaag/images/frb-dirty.fits",
+    "psf": "local-burst-psf.fits",
+    "sampling": "Every second pixel of 1 arcsec images; WCS evaluated at twice fitted coordinates; 2 arcsec working scale",
+    "injection_cov_arcsec2": [
+      [
+        0.06012019332155553,
+        0.007034972807769066
+      ],
+      [
+        0.007034972807769066,
+        0.011064761770223834
+      ]
+    ],
+    "injection_median_error_arcsec": [
+      -0.01645300116392414,
+      0.008838849539524022
+    ],
+    "injection_std_arcsec": [
+      0.24519419512206148,
+      0.1051891713543929
+    ],
+    "injection_failure_count": 0
+  }
+]

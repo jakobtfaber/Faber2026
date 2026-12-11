@@ -1,0 +1,5 @@
+{
+  "status": "interrupted diagnostic, not a completed image",
+  "reason": "small target field omits bright surrounding sources; broader-field WSClean run is the primary qualification route",
+  "pid": 24559
+}

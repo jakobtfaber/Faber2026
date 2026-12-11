@@ -1,0 +1,20 @@
+{
+  "method": "Shift search-window reference by plus/minus 8 arcsec on each axis. Optimizer initializes at image maximum, not reference coordinate. This tests anchoring, not absolute accuracy.",
+  "results": [
+    {
+      "ra": 83.60145833,
+      "dec": 73.52547222,
+      "maximum_position_change_arcsec": 0.0001442811298512856
+    },
+    {
+      "ra": 85.38083333,
+      "dec": 73.16433333,
+      "maximum_position_change_arcsec": 9.274729770846199e-05
+    },
+    {
+      "ra": 90.2655,
+      "dec": 73.69130556,
+      "maximum_position_change_arcsec": 8.173170381245937e-05
+    }
+  ]
+}

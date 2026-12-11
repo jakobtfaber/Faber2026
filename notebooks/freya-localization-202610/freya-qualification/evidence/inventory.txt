@@ -1,0 +1,231 @@
+images/fimg-image.fits {'NAXIS1': 6000, 'NAXIS2': 6000, 'CRVAL1': 89.10662175051, 'CRVAL2': 71.6488395577337, 'CDELT1': -0.000555555555555556, 'BMAJ': 0.00440554393434047, 'BMIN': 0.00440554393434047, 'BPA': 0.0, 'DATE-OBS': '2023-03-25T01:43:04.9'}
+HISTORY wsclean -weight briggs 0.5 -name fimg -size 6000 6000 -scale 2asec -minu
+v-l 200 -niter 1000 -auto-threshold 4.0 -theoretic-beam ../field.ms
+images/frb-image.fits {'NAXIS1': 10000, 'NAXIS2': 10000, 'CRVAL1': 89.1138905206053, 'CRVAL2': 71.6257089045339, 'CDELT1': -0.000555555555555556, 'BMAJ': 0.00440554398732904, 'BMIN': 0.00440554398732904, 'BPA': 0.0, 'DATE-OBS': '2023-03-25T01:43:14.0'}
+HISTORY wsclean -weight briggs 0.5 -name frb -size 10000 10000 -scale 2asec -min
+uv-l 200 -niter 20 -auto-threshold 4.0 -theoretic-beam ../frb_bp.ms
+icrs_image/J0606+7116-dirty.fits {'NAXIS1': 2000, 'NAXIS2': 2000, 'CRVAL1': 91.7478613833333, 'CRVAL2': 71.2754817583333, 'CDELT1': -8.33333333333333e-05, 'BMAJ': 0.00440554388108473, 'BMIN': 0.00440554388108473, 'BPA': 0.0, 'DATE-OBS': '2023-03-25T01:48:07.7'}
+HISTORY wsclean -weight briggs 0.5 -name J0606+7116 -size 2000 2000 -scale 0.3as
+ec -minuv-l 200 -niter 20 -auto-threshold 4.0 -theoretic-beam /media/ubu
+ntu/ssd/localization_processing/230325aaag/2023-03-25_J0606+7116.ms
+MS field.ms
+FIELD 1 ['DELAY_DIR', 'PHASE_DIR', 'REFERENCE_DIR', 'CODE', 'FLAG_ROW', 'NAME', 'NUM_POLY', 'SOURCE_ID', 'TIME']
+NAME ['search']
+PHASE_DIR [[[1.55520393]]
+
+ [[1.25050816]]]
+HISTORY 54 ['APP_PARAMS', 'CLI_COMMAND', 'APPLICATION', 'MESSAGE', 'OBJECT_ID', 'OBSERVATION_ID', 'ORIGIN', 'PRIORITY', 'TIME']
+APPLICATION ['ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms'
+ 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms'
+ 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms'
+ 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms']
+MESSAGE ['written by dsa110-meridian-fringestopping on 2023-03-25T01:43:04  Read/w'
+ 'ritten with pyuvdata version: 2.2.9.dev23+g40809cff. Combined data along'
+ ' frequency axis using pyuvdata. Combined data along frequency axis using'
+ ' pyuvdata. Combined data along frequency axis using pyuvdata. Combined d'
+ 'ata along frequency axis using pyuvdata.' 'taskname=importuvfits'
+ 'version: 6.4.4-31 CASAtools:v1.0.0'
+ 'fitsfile    = "/media/ubuntu/ssd/localization_processing/230325aaag/2023-03-25_230325aaag.fits"'
+ 'vis         = "/media/ubuntu/ssd/localization_processing/230325aaag/2023-03-25_230325aaag.ms"'
+ 'antnamescheme = "old"' 'taskname=applycal'
+ 'version: 6.4.4-31 CASAtools:v1.0.0'
+ 'vis         = "/media/ubuntu/ssd/localization_processing/230325aaag/2023-03-25_230325aaag.ms"'
+ 'field       = ""' 'spw         = ""' 'intent      = ""'
+ 'selectdata  = True' 'timerange   = ""' 'uvrange     = ""'
+ 'antenna     = ""' 'scan        = ""' 'observation = ""'
+ 'msselect    = ""' 'docallib    = False' 'callib      = ""'
+ "gaintable   = ['/media/ubuntu/ssd/localization_processing/230325aaag//230325aaag.B0']"
+ 'gainfield   = []' 'interp      = []' 'spwmap      = []'
+ 'calwt       = [True]' 'parang      = False' 'applymode   = "calflag"'
+ 'flagbackup  = True' 'taskname=split'
+ 'version: 6.4.4-31 CASAtools:v1.0.0'
+ 'vis         = "/media/ubuntu/ssd/localization_processing/230325aaag/2023-03-25_230325aaag.ms"'
+ 'outputvis   = "/media/ubuntu/ssd/localization_processing/230325aaag//field.ms"'
+ 'keepmms     = True' 'field       = ""' 'spw         = ""'
+ 'scan        = ""' 'antenna     = ""' 'correlation = ""'
+ 'timerange   = ""' 'intent      = ""' 'array       = ""'
+ 'uvrange     = ""' 'observation = ""' 'feed        = ""'
+ 'datacolumn  = "corrected"' 'keepflags   = True' 'width       = 1'
+ 'timebin     = "0s"' 'combine     = ""']
+APP_PARAMS [['' '' '' '' '' '' '' '' '' '' '' '' '' '' '' '' '' '' '' '' '' '' '' ''
+  '' '' '' '' '' '' '' '' '' '' '' '' '' '' '' '' '' '' '' '' '' '' '' ''
+  '' '' '' '' '' '']]
+OBSERVATION 1 ['TIME_RANGE', 'LOG', 'SCHEDULE', 'FLAG_ROW', 'OBSERVER', 'PROJECT', 'RELEASE_DATE', 'SCHEDULE_TYPE', 'TELESCOPE_NAME']
+TIME_RANGE [[5.18642538e+09]
+ [5.18642538e+09]]
+MS 230325aaag_full.ms
+FIELD 1 ['DELAY_DIR', 'PHASE_DIR', 'REFERENCE_DIR', 'CODE', 'FLAG_ROW', 'NAME', 'NUM_POLY', 'SOURCE_ID', 'TIME']
+NAME ['search']
+PHASE_DIR [[[1.5553308 ]]
+
+ [[1.25010445]]]
+HISTORY 17 ['APP_PARAMS', 'CLI_COMMAND', 'APPLICATION', 'MESSAGE', 'OBJECT_ID', 'OBSERVATION_ID', 'ORIGIN', 'PRIORITY', 'TIME']
+APPLICATION ['ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms'
+ 'ms' 'ms' 'ms']
+MESSAGE ['written by dsa110-meridian-fringestopping on 2023-04-21T15:30:17  Read/w'
+ 'ritten with pyuvdata version: 2.2.9.dev23+g40809cff. Combined data along'
+ ' frequency axis using pyuvdata. Unique part of next object history follo'
+ 'ws.  2023-04-21T15:30:32 Combined data along frequency axis using pyuvda'
+ 'ta. Unique part of next object history follows.  2023-04-21T15:30:46 202'
+ '3-04-21T15:31:00 Combined data along frequency axis using pyuvdata. Uniq'
+ 'ue part of next object history follows.  2023-04-21T15:31:13 2023-04-21T'
+ '15:31:26 2023-04-21T15:31:40 2023-04-21T15:31:52 Combined data along fre'
+ 'quency axis using pyuvdata. Unique part of next object history follows.'
+ ' 2023-04-21T15:32:05 2023-04-21T15:32:18 2023-04-21T15:32:33 2023-04-21T'
+ '15:32:48 2023-04-21T15:33:04 2023-04-21T15:33:21 2023-04-21T15:33:34 202'
+ '3-04-21T15:33:50' 'taskname=importuvfits'
+ 'version: 6.4.4-31 CASAtools:v1.0.0'
+ 'fitsfile    = "/media/ubuntu/ssd/localization_processing//230325aaag/230325aaag.fits"'
+ 'vis         = "/media/ubuntu/ssd/localization_processing//230325aaag/230325aaag.ms"'
+ 'antnamescheme = "old"']
+APP_PARAMS [['' '' '' '' '' '' '' '' '' '' '' '' '' '' '' '' '']]
+OBSERVATION 1 ['TIME_RANGE', 'LOG', 'SCHEDULE', 'FLAG_ROW', 'OBSERVER', 'PROJECT', 'RELEASE_DATE', 'SCHEDULE_TYPE', 'TELESCOPE_NAME']
+TIME_RANGE [[5.18642539e+09]
+ [5.18642539e+09]]
+MS frb_bp.ms
+FIELD 1 ['DELAY_DIR', 'PHASE_DIR', 'REFERENCE_DIR', 'CODE', 'FLAG_ROW', 'NAME', 'NUM_POLY', 'SOURCE_ID', 'TIME']
+NAME ['search']
+PHASE_DIR [[[1.5553308 ]]
+
+ [[1.25010445]]]
+HISTORY 61 ['APP_PARAMS', 'CLI_COMMAND', 'APPLICATION', 'MESSAGE', 'OBJECT_ID', 'OBSERVATION_ID', 'ORIGIN', 'PRIORITY', 'TIME']
+APPLICATION ['ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms'
+ 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms'
+ 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms'
+ 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms'
+ 'ms' 'ms' 'ms' 'ms' 'ms']
+MESSAGE ['written by dsa110-meridian-fringestopping on 2023-04-21T15:36:40  Read/w'
+ 'ritten with pyuvdata version: 2.2.9.dev23+g40809cff. Combined data along'
+ ' frequency axis using pyuvdata. Unique part of next object history follo'
+ 'ws.  2023-04-21T15:37:22 Combined data along frequency axis using pyuvda'
+ 'ta. Unique part of next object history follows.  2023-04-21T15:38:02 202'
+ '3-04-21T15:38:43 Combined data along frequency axis using pyuvdata. Uniq'
+ 'ue part of next object history follows.  2023-04-21T15:39:24 2023-04-21T'
+ '15:40:06 2023-04-21T15:40:47 2023-04-21T15:41:30 Combined data along fre'
+ 'quency axis using pyuvdata. Unique part of next object history follows.'
+ ' 2023-04-21T15:42:14 2023-04-21T15:42:57 2023-04-21T15:43:40 2023-04-21T'
+ '15:44:23 2023-04-21T15:45:05 2023-04-21T15:45:46 2023-04-21T15:46:30 202'
+ '3-04-21T15:47:14' 'taskname=importuvfits'
+ 'version: 6.4.4-31 CASAtools:v1.0.0'
+ 'fitsfile    = "/media/ubuntu/ssd/localization_processing//230325aaag/230325aaag.fits"'
+ 'vis         = "/media/ubuntu/ssd/localization_processing//230325aaag/230325aaag.ms"'
+ 'antnamescheme = "old"' 'taskname=split'
+ 'version: 6.4.4-31 CASAtools:v1.0.0'
+ 'vis         = "/media/ubuntu/ssd/localization_processing/230325aaag//230325aaag.ms"'
+ 'outputvis   = "/media/ubuntu/ssd/localization_processing/230325aaag//frb_bp.ms"'
+ 'keepmms     = True' 'field       = ""' 'spw         = ""'
+ 'scan        = ""' 'antenna     = ""' 'correlation = ""'
+ 'timerange   = ""' 'intent      = ""' 'array       = ""'
+ 'uvrange     = ""' 'observation = ""' 'feed        = ""'
+ 'datacolumn  = "DATA"' 'keepflags   = True' 'width       = 1'
+ 'timebin     = "0s"' 'combine     = ""' 'taskname=applycal'
+ 'version: 6.4.4-31 CASAtools:v1.0.0'
+ 'vis         = "/media/ubuntu/ssd/localization_processing/230325aaag//frb_bp.ms"'
+ 'field       = ""' 'spw         = ""' 'intent      = ""'
+ 'selectdata  = True' 'timerange   = ""' 'uvrange     = ""'
+ 'antenna     = ""' 'scan        = ""' 'observation = ""'
+ 'msselect    = ""' 'docallib    = False' 'callib      = ""'
+ "gaintable   = ['/media/ubuntu/ssd/localization_processing/230325aaag//230325aaag.B0']"
+ 'gainfield   = []' "interp      = ['nearest']" 'spwmap      = []'
+ 'calwt       = [True]' 'parang      = False' 'applymode   = "calflag"'
+ 'flagbackup  = True']
+APP_PARAMS [['' '' '' '' '' '' '' '' '' '' '' '' '' '' '' '' '' '' '' '' '' '' '' ''
+  '' '' '' '' '' '' '' '' '' '' '' '' '' '' '' '' '' '' '' '' '' '' '' ''
+  '' '' '' '' '' '' '' '' '' '' '' '' '']]
+OBSERVATION 1 ['TIME_RANGE', 'LOG', 'SCHEDULE', 'FLAG_ROW', 'OBSERVER', 'PROJECT', 'RELEASE_DATE', 'SCHEDULE_TYPE', 'TELESCOPE_NAME']
+TIME_RANGE [[5.18642539e+09]
+ [5.18642539e+09]]
+MS 2023-03-25_J0501+7128.ms
+FIELD 1 ['DELAY_DIR', 'PHASE_DIR', 'REFERENCE_DIR', 'CODE', 'FLAG_ROW', 'NAME', 'NUM_POLY', 'SOURCE_ID', 'TIME']
+NAME ['search']
+PHASE_DIR [[[1.31668947]]
+
+ [[1.2474933 ]]]
+HISTORY 33 ['APP_PARAMS', 'CLI_COMMAND', 'APPLICATION', 'MESSAGE', 'OBJECT_ID', 'OBSERVATION_ID', 'ORIGIN', 'PRIORITY', 'TIME']
+APPLICATION ['ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms'
+ 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms' 'ms'
+ 'ms' 'ms' 'ms' 'ms' 'ms']
+MESSAGE ['written by dsa110-meridian-fringestopping on 2023-03-25T00:46:48  Read/w'
+ 'ritten with pyuvdata version: 2.2.9.dev23+g40809cff. Combined data along'
+ ' frequency axis using pyuvdata. Combined data along frequency axis using'
+ ' pyuvdata. Combined data along frequency axis using pyuvdata. Combined d'
+ 'ata along frequency axis using pyuvdata.' 'taskname=importuvfits'
+ 'version: 6.4.4-31 CASAtools:v1.0.0'
+ 'fitsfile    = "/media/ubuntu/ssd/localization_processing/230325aaag//2023-03-25_J0501+7128.fits"'
+ 'vis         = "/media/ubuntu/ssd/localization_processing/230325aaag//2023-03-25_J0501+7128.ms"'
+ 'antnamescheme = "old"' 'taskname=applycal'
+ 'version: 6.4.4-31 CASAtools:v1.0.0'
+ 'vis         = "/media/ubuntu/ssd/localization_processing/230325aaag/2023-03-25_J0501+7128.ms"'
+ 'field       = ""' 'spw         = ""' 'intent      = ""'
+ 'selectdata  = True' 'timerange   = ""' 'uvrange     = ""'
+ 'antenna     = ""' 'scan        = ""' 'observation = ""'
+ 'msselect    = ""' 'docallib    = False' 'callib      = ""'
+ "gaintable   = ['/media/ubuntu/ssd/localization_processing/230325aaag//230325aaag.B0']"
+ 'gainfield   = []' 'interp      = []' 'spwmap      = []'
+ 'calwt       = [True]' 'parang      = False' 'applymode   = "calflag"'
+ 'flagbackup  = True']
+APP_PARAMS [['' '' '' '' '' '' '' '' '' '' '' '' '' '' '' '' '' '' '' '' '' '' '' ''
+  '' '' '' '' '' '' '' '' '']]
+OBSERVATION 1 ['TIME_RANGE', 'LOG', 'SCHEDULE', 'FLAG_ROW', 'OBSERVER', 'PROJECT', 'RELEASE_DATE', 'SCHEDULE_TYPE', 'TELESCOPE_NAME']
+TIME_RANGE [[5.18642201e+09]
+ [5.18642201e+09]]
+NVSS FUNCTION def read_nvss_catalog():
+    """
+    Reads the NVSS catalog into a pandas dataframe.
+    Returns flux in mJy.
+    """
+    if not resource_exists("dsacalib", "data/heasarc_nvss.tdat"):
+        urlretrieve(
+            (
+                "https://heasarc.gsfc.nasa.gov/FTP/heasarc/dbase/tdat_files/"
+                "heasarc_nvss.tdat.gz"),
+            resource_filename("dsacalib", "data/heasarc_nvss.tdat.gz"),
+        )
+        os.system((
+            f"gunzip "
+            f"{resource_filename('dsacalib', 'data/heasarc_nvss.tdat.gz')}"))
+
+    df = pandas.read_csv(
+        resource_filename("dsacalib", "data/heasarc_nvss.tdat"),
+        sep="|",
+        skiprows=67,
+        names=[
+            "ra",
+            "dec",
+            "lii",
+            "bii",
+            "ra_error",
+            "dec_error",
+            "flux_20_cm",
+            "flux_20_cm_error",
+            "limit_major_axis",
+            "major_axis",
+            "major_axis_error",
+            "limit_minor_axis",
+            "minor_axis",
+            "minor_axis_error",
+            "position_angle",
+            "position_angle_error",
+            "residual_code",
+            "residual_flux",
+            "pol_flux",
+            "pol_flux_error",
+            "pol_angle",
+            "pol_angle_error",
+            "field_name",
+            "x_pixel",
+            "y_pixel",
+            "extra",
+        ],
+    )
+    df.drop(df.tail(1).index, inplace=True)
+    df.drop(["extra"], axis="columns", inplace=True)
+    return df
+
+(1773484, 25) Index(['ra', 'dec', 'lii', 'bii', 'ra_error', 'dec_error', 'flux_20_cm',
+       'flux_20_cm_error', 'limit_major_axis', 'major_axis',
+       'major_axis_error', 'limit_minor_axis', 'minor_axis',
+       'minor_axis_error', 'position_angle', 'position_angle_error',
+       'residual_code', 'residual_flux', 'pol_flux', 'pol_flux_error',
+       'pol_angle', 'pol_angle_error', 'field_name', 'x_pixel', 'y_pixel'],
+      dtype='object')

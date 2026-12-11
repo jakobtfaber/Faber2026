@@ -1,0 +1,53 @@
+{
+  "status": "manuscript-usable, model-conditioned; independent audit passed",
+  "position_frame": "ICRS",
+  "position_deg": [
+    88.18930535232731,
+    74.20010217873981
+  ],
+  "position_hmsdms": "05h52m45.433285s +74d12m00.367843s",
+  "marginal_68_position_bounds_arcsec": {
+    "east": [
+      -1.7120391071445211,
+      1.6001781802265436
+    ],
+    "north": [
+      -1.121046833863259,
+      0.9702178227410717
+    ]
+  },
+  "ra_time_68_bounds_seconds": [
+    -0.41918817480950354,
+    0.39179932744523127
+  ],
+  "recommended_95_credible_ellipse": {
+    "semimajor_arcsec": 8.1,
+    "semiminor_arcsec": 5.8,
+    "position_angle_east_of_north_deg": 87.0,
+    "posterior_mass_after_rounding": 0.9510533333333333
+  },
+  "posterior_source": "epochmix-posterior-plane-scale10.0-grid96-corr7-max100.0.json",
+  "fresh_recovery_validation": {
+    "count": 1400,
+    "inside_nominal_95_working_noise_region": 1378,
+    "fraction": 0.9842857142857143,
+    "wilson_95_interval": [
+      0.9763211784526623,
+      0.9895998601944772
+    ],
+    "failed_recoveries": 0
+  },
+  "assumptions": [
+    "locally planar astrometric offset field with Gaussian residual scatter",
+    "broad half-Student-t scatter priors, 3 degrees of freedom and 10 arcsec scale",
+    "six selected compact references: four RFC2026c, two NVSS",
+    "near-burst epoch matching plus measured linear-time interpolation",
+    "empirical point-source recovery noise model, conservatively widened"
+  ],
+  "not_claimed": [
+    "Gaussian one-sigma total error",
+    "unconditional confidence coverage for arbitrary spatial curvature",
+    "raw-layer certification",
+    "incorporation into the manuscript draft"
+  ]
+}

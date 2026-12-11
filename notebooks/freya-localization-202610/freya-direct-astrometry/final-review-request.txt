@@ -1,0 +1,13 @@
+Independently audit this final scientific localization for manuscript quotation. Read /Users/jakobfaber/Developer/scratch/2026-10/freya-direct-astrometry/scientific-rigor.md first and confirm loading. Read the following local files with Read tool. All are current; ignore older full-capture results. Assess signs, bias and catalog covariance accounting, epoch correction, model/credible-region meaning, evidence and overstated claims. We need a usable CONDITIONAL result, not universal coverage. Identify any blocking error, otherwise PASS conditional quotation with explicit limitations. Do not edit. Be concise. Files:
+/Users/jakobfaber/Developer/scratch/2026-10/freya-direct-astrometry/evidence/REPORT.md
+/Users/jakobfaber/Developer/scratch/2026-10/freya-direct-astrometry/evidence/publication-result.json
+/Users/jakobfaber/Developer/scratch/2026-10/freya-direct-astrometry/evidence/manuscript-localization.tex
+/Users/jakobfaber/Developer/scratch/2026-10/freya-direct-astrometry/evidence/infer_position.py
+/Users/jakobfaber/Developer/scratch/2026-10/freya-direct-astrometry/evidence/time-transfer.json
+/Users/jakobfaber/Developer/scratch/2026-10/freya-direct-astrometry/evidence/epoch-metadata.json
+/Users/jakobfaber/Developer/scratch/2026-10/freya-direct-astrometry/evidence/epoch-weights.json
+/Users/jakobfaber/Developer/scratch/2026-10/freya-direct-astrometry/evidence/numerical-verification.json
+/Users/jakobfaber/Developer/scratch/2026-10/freya-direct-astrometry/evidence/fresh-validation-summary.json
+/Users/jakobfaber/Developer/scratch/2026-10/freya-direct-astrometry/evidence/simulation-broad-prior-validation.json
+/Users/jakobfaber/Developer/scratch/2026-10/freya-direct-astrometry/evidence/sensitivity-summary.json
+/Users/jakobfaber/Developer/scratch/2026-10/freya-direct-astrometry/evidence/epochmix-source-fits.json

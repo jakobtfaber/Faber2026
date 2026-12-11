@@ -1,0 +1,4 @@
+Use revision-20261030/freya_localization_revised.ipynb for the corrected analysis.
+The original notebook and build_nb.py are preserved historical artifacts; their quoted position and combined uncertainties are superseded.
+The revision is executed and numerically checked, but remains exploratory: spatial-calibration and calibrator-selection sensitivity prevent a robust final uncertainty claim.
+See revision-20261030/README.md, results.json, inputs.json, and verification.json.

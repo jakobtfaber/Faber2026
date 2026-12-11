@@ -1,0 +1,15 @@
+{
+  "image": "../qualification-20261030/voltage-wide-dirty.fits",
+  "psf": "../qualification-20261030/voltage-wide-psf.fits",
+  "seed": 230325701,
+  "fit_radius_arcsec": 59.99999999999994,
+  "position_bound_arcsec": 15.999999999999984,
+  "injections_per_source": 200,
+  "background_radius_arcsec": [
+    200,
+    1000
+  ],
+  "catalog_exclusion_arcsec": 100,
+  "injection_spacing_arcsec": 30,
+  "notes": "Ordinary least squares PSF fit; correlated-noise errors measured by injection, not optimizer curvature. All injected failures retained. Template correctness remains a physical assumption."
+}

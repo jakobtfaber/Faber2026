@@ -1,0 +1,2 @@
+       ra       dec  flux_20_cm limit_major_axis  major_axis limit_minor_axis  minor_axis residual_code
+88.324958 74.339306        95.0              NaN        14.4                <        17.6           NaN

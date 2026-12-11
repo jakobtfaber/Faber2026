@@ -1,0 +1,9 @@
+{
+  "eligible_count": 1,
+  "calibration_count": 1,
+  "validation_count": 0,
+  "frozen_selection_preserved": true,
+  "scientific_status": "exploratory, qualification not established",
+  "held_out_test": "insufficient validation sources",
+  "variance_estimate": "maximum likelihood point estimate; small sample uncertainty not propagated"
+}

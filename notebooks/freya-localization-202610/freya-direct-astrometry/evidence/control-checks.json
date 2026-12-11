@@ -1,0 +1,428 @@
+{
+  "time_split": {
+    "late_minus_early_per_source_arcsec": [
+      [
+        2.568058873673901,
+        0.0424739931750624
+      ],
+      [
+        3.2010540968390346,
+        0.45168102212777084
+      ],
+      [
+        2.636170523573003,
+        0.2317621902294953
+      ],
+      [
+        2.2900913155601974,
+        -0.058294172547708634
+      ],
+      [
+        3.5859503495732348,
+        -0.15247111406396135
+      ],
+      [
+        2.756427530865823,
+        0.03883200799151909
+      ]
+    ],
+    "weighted_common_change_arcsec": [
+      2.6393299749394012,
+      0.04613117347703446
+    ],
+    "estimated_cov_arcsec2": [
+      [
+        0.15254680184860267,
+        0.0015857772463654773
+      ],
+      [
+        0.0015857772463654773,
+        0.018667184179430637
+      ]
+    ],
+    "residual_chi2_diagnostic": 1.301467616684907,
+    "residual_df": 10,
+    "caveat": "Noise covariance approximated as four times full-integration injection covariance. Sidelobes/confusion shared between halves can make this conservative; not an independent temporal calibration."
+  },
+  "fitter_parity_max_arcsec": 1.831999485446545e-08,
+  "independent_recovery_checks": [
+    {
+      "pipeline": "wide",
+      "source_index": 0,
+      "calibration_count": 100,
+      "validation_count": 100,
+      "calibration_mean_arcsec": [
+        -0.06363012056980155,
+        -0.014782434342447446
+      ],
+      "validation_mean_arcsec": [
+        0.1168403956560709,
+        0.010423881168977009
+      ],
+      "validation_cov_arcsec2": [
+        [
+          0.2283072002883642,
+          -0.0015288583162343678
+        ],
+        [
+          -0.0015288583162343678,
+          0.027917750656231224
+        ]
+      ],
+      "validation_fraction_inside_gaussian_68_ellipse": 0.57,
+      "validation_fraction_inside_gaussian_95_ellipse": 0.89,
+      "failures_validation": 0
+    },
+    {
+      "pipeline": "wide",
+      "source_index": 1,
+      "calibration_count": 100,
+      "validation_count": 100,
+      "calibration_mean_arcsec": [
+        -0.023413910531551327,
+        -0.03093090786601681
+      ],
+      "validation_mean_arcsec": [
+        0.09737884052913795,
+        -0.015108284876207124
+      ],
+      "validation_cov_arcsec2": [
+        [
+          0.6472893402080879,
+          0.019776278127528416
+        ],
+        [
+          0.019776278127528416,
+          0.0901058424539566
+        ]
+      ],
+      "validation_fraction_inside_gaussian_68_ellipse": 0.68,
+      "validation_fraction_inside_gaussian_95_ellipse": 0.96,
+      "failures_validation": 0
+    },
+    {
+      "pipeline": "wide",
+      "source_index": 2,
+      "calibration_count": 100,
+      "validation_count": 100,
+      "calibration_mean_arcsec": [
+        -0.02501702805304451,
+        -0.00974565554534206
+      ],
+      "validation_mean_arcsec": [
+        -0.058596854683631065,
+        0.0021430231717204148
+      ],
+      "validation_cov_arcsec2": [
+        [
+          0.32004424102724993,
+          -0.023200823073007793
+        ],
+        [
+          -0.023200823073007793,
+          0.02168306185244386
+        ]
+      ],
+      "validation_fraction_inside_gaussian_68_ellipse": 0.83,
+      "validation_fraction_inside_gaussian_95_ellipse": 0.97,
+      "failures_validation": 0
+    },
+    {
+      "pipeline": "wide",
+      "source_index": 3,
+      "calibration_count": 100,
+      "validation_count": 100,
+      "calibration_mean_arcsec": [
+        0.005172937071106917,
+        -0.013878860797968936
+      ],
+      "validation_mean_arcsec": [
+        0.030009252153352456,
+        -0.004305521640903051
+      ],
+      "validation_cov_arcsec2": [
+        [
+          0.15160543952250688,
+          0.0014672041756646128
+        ],
+        [
+          0.0014672041756646128,
+          0.013738011983521831
+        ]
+      ],
+      "validation_fraction_inside_gaussian_68_ellipse": 0.73,
+      "validation_fraction_inside_gaussian_95_ellipse": 0.91,
+      "failures_validation": 0
+    },
+    {
+      "pipeline": "wide",
+      "source_index": 4,
+      "calibration_count": 100,
+      "validation_count": 100,
+      "calibration_mean_arcsec": [
+        0.09088004990945603,
+        0.02142440118784878
+      ],
+      "validation_mean_arcsec": [
+        -0.08246097531254541,
+        -0.002641236494005979
+      ],
+      "validation_cov_arcsec2": [
+        [
+          1.1952472399597502,
+          -0.056392280695778126
+        ],
+        [
+          -0.056392280695778126,
+          0.15814735013486322
+        ]
+      ],
+      "validation_fraction_inside_gaussian_68_ellipse": 0.77,
+      "validation_fraction_inside_gaussian_95_ellipse": 0.96,
+      "failures_validation": 0
+    },
+    {
+      "pipeline": "wide",
+      "source_index": 5,
+      "calibration_count": 100,
+      "validation_count": 100,
+      "calibration_mean_arcsec": [
+        0.010996545723806497,
+        -0.0031922264294020307
+      ],
+      "validation_mean_arcsec": [
+        -0.02706670386955705,
+        -0.021469214598226673
+      ],
+      "validation_cov_arcsec2": [
+        [
+          0.08460245692958485,
+          -0.0016492903922346307
+        ],
+        [
+          -0.0016492903922346307,
+          0.019685428513947372
+        ]
+      ],
+      "validation_fraction_inside_gaussian_68_ellipse": 0.8,
+      "validation_fraction_inside_gaussian_95_ellipse": 0.98,
+      "failures_validation": 0
+    },
+    {
+      "pipeline": "wide",
+      "source_index": 6,
+      "calibration_count": 200,
+      "validation_count": 200,
+      "calibration_mean_arcsec": [
+        -0.013471931628568839,
+        -0.005259681374589725
+      ],
+      "validation_mean_arcsec": [
+        1.6279219154867462e-05,
+        -0.008690727076988725
+      ],
+      "validation_cov_arcsec2": [
+        [
+          0.10292658395277107,
+          0.01685387736635957
+        ],
+        [
+          0.01685387736635957,
+          0.015268184153616825
+        ]
+      ],
+      "validation_fraction_inside_gaussian_68_ellipse": 0.825,
+      "validation_fraction_inside_gaussian_95_ellipse": 0.925,
+      "failures_validation": 0
+    },
+    {
+      "pipeline": "local-",
+      "source_index": 0,
+      "calibration_count": 100,
+      "validation_count": 100,
+      "calibration_mean_arcsec": [
+        -0.018313586791204844,
+        0.006054161602931651
+      ],
+      "validation_mean_arcsec": [
+        0.023254937918965313,
+        0.010010149465960953
+      ],
+      "validation_cov_arcsec2": [
+        [
+          0.18646968914974482,
+          -0.0013630907853043888
+        ],
+        [
+          -0.0013630907853043888,
+          0.02424493381047932
+        ]
+      ],
+      "validation_fraction_inside_gaussian_68_ellipse": 0.76,
+      "validation_fraction_inside_gaussian_95_ellipse": 0.96,
+      "failures_validation": 0
+    },
+    {
+      "pipeline": "local-",
+      "source_index": 1,
+      "calibration_count": 100,
+      "validation_count": 100,
+      "calibration_mean_arcsec": [
+        -0.04688237945941838,
+        -0.011030623931914965
+      ],
+      "validation_mean_arcsec": [
+        -0.10284331851873414,
+        -0.005822562970960995
+      ],
+      "validation_cov_arcsec2": [
+        [
+          0.47541758389684147,
+          0.05487690781266028
+        ],
+        [
+          0.05487690781266028,
+          0.13947446848982942
+        ]
+      ],
+      "validation_fraction_inside_gaussian_68_ellipse": 0.64,
+      "validation_fraction_inside_gaussian_95_ellipse": 0.91,
+      "failures_validation": 0
+    },
+    {
+      "pipeline": "local-",
+      "source_index": 2,
+      "calibration_count": 100,
+      "validation_count": 100,
+      "calibration_mean_arcsec": [
+        -0.055162536769973874,
+        0.011359689537633942
+      ],
+      "validation_mean_arcsec": [
+        0.036152211334817046,
+        -0.011068369110573245
+      ],
+      "validation_cov_arcsec2": [
+        [
+          0.13148527543482064,
+          -0.00023734914617758177
+        ],
+        [
+          -0.00023734914617758177,
+          0.030920143704021106
+        ]
+      ],
+      "validation_fraction_inside_gaussian_68_ellipse": 0.66,
+      "validation_fraction_inside_gaussian_95_ellipse": 0.97,
+      "failures_validation": 0
+    },
+    {
+      "pipeline": "local-",
+      "source_index": 3,
+      "calibration_count": 100,
+      "validation_count": 100,
+      "calibration_mean_arcsec": [
+        0.002358418166317724,
+        -0.007842138781651013
+      ],
+      "validation_mean_arcsec": [
+        -0.0022751983445597045,
+        0.02256284623824453
+      ],
+      "validation_cov_arcsec2": [
+        [
+          0.08521695447169056,
+          0.004190108622020449
+        ],
+        [
+          0.004190108622020449,
+          0.014043774539240753
+        ]
+      ],
+      "validation_fraction_inside_gaussian_68_ellipse": 0.76,
+      "validation_fraction_inside_gaussian_95_ellipse": 0.95,
+      "failures_validation": 0
+    },
+    {
+      "pipeline": "local-",
+      "source_index": 4,
+      "calibration_count": 100,
+      "validation_count": 100,
+      "calibration_mean_arcsec": [
+        0.055738284448518444,
+        0.04795401468755506
+      ],
+      "validation_mean_arcsec": [
+        -0.18401283402976454,
+        0.023394048453258848
+      ],
+      "validation_cov_arcsec2": [
+        [
+          0.8958150714739089,
+          -0.0043135254972758675
+        ],
+        [
+          -0.0043135254972758675,
+          0.11658952889409532
+        ]
+      ],
+      "validation_fraction_inside_gaussian_68_ellipse": 0.77,
+      "validation_fraction_inside_gaussian_95_ellipse": 0.97,
+      "failures_validation": 0
+    },
+    {
+      "pipeline": "local-",
+      "source_index": 5,
+      "calibration_count": 100,
+      "validation_count": 100,
+      "calibration_mean_arcsec": [
+        0.03918456290971337,
+        0.0012390656052131302
+      ],
+      "validation_mean_arcsec": [
+        -0.007188942155104085,
+        -0.004124500382918409
+      ],
+      "validation_cov_arcsec2": [
+        [
+          0.09786236686289737,
+          0.0008311756893234013
+        ],
+        [
+          0.0008311756893234013,
+          0.02224361260872042
+        ]
+      ],
+      "validation_fraction_inside_gaussian_68_ellipse": 0.69,
+      "validation_fraction_inside_gaussian_95_ellipse": 0.89,
+      "failures_validation": 0
+    },
+    {
+      "pipeline": "local-",
+      "source_index": 6,
+      "calibration_count": 200,
+      "validation_count": 200,
+      "calibration_mean_arcsec": [
+        -0.020348875560840238,
+        0.00876350220227488
+      ],
+      "validation_mean_arcsec": [
+        0.0031250028628733552,
+        0.010839879977334453
+      ],
+      "validation_cov_arcsec2": [
+        [
+          0.0726967031624627,
+          0.010319467108222386
+        ],
+        [
+          0.010319467108222386,
+          0.012510898642610933
+        ]
+      ],
+      "validation_fraction_inside_gaussian_68_ellipse": 0.69,
+      "validation_fraction_inside_gaussian_95_ellipse": 0.895,
+      "failures_validation": 0
+    }
+  ]
+}

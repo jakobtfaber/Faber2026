@@ -1,0 +1,266 @@
+[
+  {
+    "dx": 0.33262739860159424,
+    "dy": 0.4535462454334913,
+    "amplitude": 0.001381680374170162,
+    "success": true,
+    "boundary": false,
+    "residual_fraction": 0.0227930329967414,
+    "ra": 88.22083333,
+    "dec": 72.67930556,
+    "position_deg": [
+      88.22021262655198,
+      72.67955752915155
+    ],
+    "offset_arcsec": [
+      -0.6652549406209269,
+      0.9070923856420716
+    ],
+    "catalog_error_arcsec": [
+      0.4465795515254961,
+      0.6
+    ],
+    "image": "local-ref-0-image.fits",
+    "psf": "local-ref-0-psf.fits",
+    "sampling": "Every second pixel of 1 arcsec images; WCS evaluated at twice fitted coordinates; 2 arcsec working scale",
+    "injection_cov_arcsec2": [
+      [
+        0.18814844041325043,
+        0.004310723591458601
+      ],
+      [
+        0.004310723591458601,
+        0.027372550696625964
+      ]
+    ],
+    "injection_median_error_arcsec": [
+      0.011407614231022545,
+      0.012708019995684001
+    ],
+    "injection_std_arcsec": [
+      0.4337608101399323,
+      0.16544651914327468
+    ],
+    "injection_failure_count": 0
+  },
+  {
+    "dx": 0.8180837371314825,
+    "dy": 0.5485955667983243,
+    "amplitude": 0.0007356641734557106,
+    "success": true,
+    "boundary": false,
+    "residual_fraction": 0.04091533580633961,
+    "ra": 88.637125,
+    "dec": 71.7635,
+    "position_deg": [
+      88.63567265033618,
+      71.76380476977651
+    ],
+    "offset_arcsec": [
+      -1.6361676370078362,
+      1.0971908908915338
+    ],
+    "catalog_error_arcsec": [
+      0.4694100453121309,
+      0.6
+    ],
+    "image": "local-ref-1-image.fits",
+    "psf": "local-ref-1-psf.fits",
+    "sampling": "Every second pixel of 1 arcsec images; WCS evaluated at twice fitted coordinates; 2 arcsec working scale",
+    "injection_cov_arcsec2": [
+      [
+        0.4351653771987809,
+        0.04054504971838189
+      ],
+      [
+        0.04054504971838189,
+        0.1299385740945266
+      ]
+    ],
+    "injection_median_error_arcsec": [
+      -0.08837270894107867,
+      -0.0017917373115379919
+    ],
+    "injection_std_arcsec": [
+      0.659670658130844,
+      0.3604699350771526
+    ],
+    "injection_failure_count": 0
+  },
+  {
+    "dx": 0.3422822219492897,
+    "dy": 0.39573682812643507,
+    "amplitude": 0.0014188590027314296,
+    "success": true,
+    "boundary": false,
+    "residual_fraction": 0.03149960597737396,
+    "ra": 91.86170833,
+    "dec": 71.26597222,
+    "position_deg": [
+      91.86111625812072,
+      71.2661920728387
+    ],
+    "offset_arcsec": [
+      -0.6845645448909887,
+      0.7914735689983398
+    ],
+    "catalog_error_arcsec": [
+      0.4335868968679995,
+      0.6
+    ],
+    "image": "local-ref-2-image.fits",
+    "psf": "local-ref-2-psf.fits",
+    "sampling": "Every second pixel of 1 arcsec images; WCS evaluated at twice fitted coordinates; 2 arcsec working scale",
+    "injection_cov_arcsec2": [
+      [
+        0.15542120210611615,
+        0.0063646173828937735
+      ],
+      [
+        0.0063646173828937735,
+        0.030970346829954077
+      ]
+    ],
+    "injection_median_error_arcsec": [
+      -0.02432696476997175,
+      0.009490337454554654
+    ],
+    "injection_std_arcsec": [
+      0.3942349579960105,
+      0.17598393912500673
+    ],
+    "injection_failure_count": 0
+  },
+  {
+    "dx": 0.37080535130601444,
+    "dy": 0.69284387693569,
+    "amplitude": 0.0023121378933494124,
+    "success": true,
+    "boundary": false,
+    "residual_fraction": 0.015222940586774421,
+    "ra": 92.70395833,
+    "dec": 72.81472222,
+    "position_deg": [
+      92.70326109280975,
+      72.81510713203996
+    ],
+    "offset_arcsec": [
+      -0.7416108879404975,
+      1.3856876547748131
+    ],
+    "catalog_error_arcsec": [
+      0.4431938705275594,
+      0.6
+    ],
+    "image": "local-ref-3-image.fits",
+    "psf": "local-ref-3-psf.fits",
+    "sampling": "Every second pixel of 1 arcsec images; WCS evaluated at twice fitted coordinates; 2 arcsec working scale",
+    "injection_cov_arcsec2": [
+      [
+        0.08819165723779519,
+        0.002676967928246557
+      ],
+      [
+        0.002676967928246557,
+        0.017554822020578897
+      ]
+    ],
+    "injection_median_error_arcsec": [
+      0.010563086233857655,
+      0.00991695518303496
+    ],
+    "injection_std_arcsec": [
+      0.29697080199540693,
+      0.1324946112888328
+    ],
+    "injection_failure_count": 0
+  },
+  {
+    "dx": 0.7133637413416647,
+    "dy": 0.2983206308767574,
+    "amplitude": 0.0005502719479777591,
+    "success": true,
+    "boundary": false,
+    "residual_fraction": 0.06233073814780121,
+    "ra": 93.557125,
+    "dec": 70.73569444,
+    "position_deg": [
+      93.55592377286659,
+      70.7358601697163
+    ],
+    "offset_arcsec": [
+      -1.4267275514965507,
+      0.5966410971643743
+    ],
+    "catalog_error_arcsec": [
+      0.44540057830892055,
+      0.6
+    ],
+    "image": "local-ref-4-image.fits",
+    "psf": "local-ref-4-psf.fits",
+    "sampling": "Every second pixel of 1 arcsec images; WCS evaluated at twice fitted coordinates; 2 arcsec working scale",
+    "injection_cov_arcsec2": [
+      [
+        0.9605225433172094,
+        0.001609311468879756
+      ],
+      [
+        0.001609311468879756,
+        0.14919213462187458
+      ]
+    ],
+    "injection_median_error_arcsec": [
+      -0.13276975929211376,
+      0.034838920470736584
+    ],
+    "injection_std_arcsec": [
+      0.9800625201063499,
+      0.38625397683632273
+    ],
+    "injection_failure_count": 0
+  },
+  {
+    "dx": 0.485099643036561,
+    "dy": 0.5135715047428976,
+    "amplitude": 0.0020210852255090686,
+    "success": true,
+    "boundary": false,
+    "residual_fraction": 0.019160160232750932,
+    "ra": 93.90108333,
+    "dec": 71.03752778,
+    "position_deg": [
+      93.90025395702716,
+      71.03781309562687
+    ],
+    "offset_arcsec": [
+      -0.9701994044517389,
+      1.0271428976110584
+    ],
+    "catalog_error_arcsec": [
+      0.4386808607880585,
+      0.6
+    ],
+    "image": "local-ref-5-image.fits",
+    "psf": "local-ref-5-psf.fits",
+    "sampling": "Every second pixel of 1 arcsec images; WCS evaluated at twice fitted coordinates; 2 arcsec working scale",
+    "injection_cov_arcsec2": [
+      [
+        0.10777975771171247,
+        0.0024800402614178108
+      ],
+      [
+        0.0024800402614178108,
+        0.018468729657075696
+      ]
+    ],
+    "injection_median_error_arcsec": [
+      -0.0012633272149841933,
+      -0.007568512978892708
+    ],
+    "injection_std_arcsec": [
+      0.328298275523513,
+      0.13589970440393054
+    ],
+    "injection_failure_count": 0
+  }
+]

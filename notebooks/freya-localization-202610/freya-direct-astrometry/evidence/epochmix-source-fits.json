@@ -1,0 +1,328 @@
+[
+  {
+    "dx": 0.9583736347619104,
+    "dy": 0.43955306518387643,
+    "amplitude": 0.0014626819719827978,
+    "success": true,
+    "boundary": false,
+    "residual_fraction": 0.028630060927772344,
+    "ra": 88.22083098750001,
+    "dec": 72.67919845833333,
+    "position_deg": [
+      88.2190449461267,
+      72.6795497481305
+    ],
+    "offset_arcsec": [
+      -1.9142367726486271,
+      1.264671752441561
+    ],
+    "catalog_error_arcsec": [
+      0.0001250430239216423,
+      0.00015
+    ],
+    "image": "epoch-ref-0-image.fits",
+    "psf": "epoch-ref-0-psf.fits",
+    "sampling": "Every second pixel of 1 arcsec images; WCS evaluated at twice fitted coordinates; 2 arcsec working scale",
+    "injection_cov_arcsec2": [
+      [
+        0.2333248604742655,
+        0.007782473451919806
+      ],
+      [
+        0.007782473451919806,
+        0.04081941151588129
+      ]
+    ],
+    "injection_median_error_arcsec": [
+      -0.0017793689905871,
+      0.02565955991561799
+    ],
+    "injection_std_arcsec": [
+      0.4830371212176819,
+      0.20203814371519377
+    ],
+    "injection_failure_count": 0,
+    "catalog": "RFC",
+    "catalog_original": {
+      "ra": 88.22083333,
+      "dec": 72.67930556,
+      "error_arcsec": [
+        0.4465795515254961,
+        0.6
+      ]
+    },
+    "catalog_name": "RFC J0552+7240",
+    "catalog_correlation": -0.093
+  },
+  {
+    "dx": 1.6221207466458039,
+    "dy": 0.43587703421887014,
+    "amplitude": 0.0007570510401077012,
+    "success": true,
+    "boundary": false,
+    "residual_fraction": 0.056035811775261055,
+    "ra": 88.63601952916667,
+    "dec": 71.76362190833333,
+    "position_deg": [
+      88.63424524764976,
+      71.76374213226464
+    ],
+    "offset_arcsec": [
+      -1.9988517236104268,
+      0.4328355474927693
+    ],
+    "catalog_error_arcsec": [
+      0.0009826253494340297,
+      0.00176
+    ],
+    "image": "epoch-ref-1-image.fits",
+    "psf": "epoch-ref-1-psf.fits",
+    "sampling": "Every second pixel of 1 arcsec images; WCS evaluated at twice fitted coordinates; 2 arcsec working scale",
+    "injection_cov_arcsec2": [
+      [
+        0.6697087367661344,
+        0.10378488309841614
+      ],
+      [
+        0.10378488309841614,
+        0.20138570950580933
+      ]
+    ],
+    "injection_median_error_arcsec": [
+      -0.18874546150066007,
+      -0.034132900159492746
+    ],
+    "injection_std_arcsec": [
+      0.8183573405097155,
+      0.44876019153419716
+    ],
+    "injection_failure_count": 0,
+    "catalog": "RFC",
+    "catalog_original": {
+      "ra": 88.637125,
+      "dec": 71.7635,
+      "error_arcsec": [
+        0.4694100453121309,
+        0.6
+      ]
+    },
+    "catalog_name": "RFC J0554+7145",
+    "catalog_correlation": 0.786
+  },
+  {
+    "dx": 0.9752730061242131,
+    "dy": 0.33756822047342194,
+    "amplitude": 0.0015764046577194755,
+    "success": true,
+    "boundary": false,
+    "residual_fraction": 0.03227882623987468,
+    "ra": 91.86170833,
+    "dec": 71.26597222,
+    "position_deg": [
+      91.86002132826746,
+      71.26615975027717
+    ],
+    "offset_arcsec": [
+      -1.9505460983947613,
+      0.6751361921501797
+    ],
+    "catalog_error_arcsec": [
+      0.4335868968679995,
+      0.6
+    ],
+    "image": "epoch-ref-2-image.fits",
+    "psf": "epoch-ref-2-psf.fits",
+    "sampling": "Every second pixel of 1 arcsec images; WCS evaluated at twice fitted coordinates; 2 arcsec working scale",
+    "injection_cov_arcsec2": [
+      [
+        0.15818336197055125,
+        0.008566726361416548
+      ],
+      [
+        0.008566726361416548,
+        0.034391298697118225
+      ]
+    ],
+    "injection_median_error_arcsec": [
+      0.016778358127301336,
+      0.0019620462822330376
+    ],
+    "injection_std_arcsec": [
+      0.3977227199577002,
+      0.18544891128588006
+    ],
+    "injection_failure_count": 0,
+    "catalog": "NVSS",
+    "catalog_original": {
+      "ra": 91.86170833,
+      "dec": 71.26597222,
+      "error_arcsec": [
+        0.4335868968679995,
+        0.6
+      ]
+    }
+  },
+  {
+    "dx": 0.9321108485772175,
+    "dy": 0.7013103347048284,
+    "amplitude": 0.002427122470959177,
+    "success": true,
+    "boundary": false,
+    "residual_fraction": 0.014557150928050457,
+    "ra": 92.70363835,
+    "dec": 72.81477326388888,
+    "position_deg": [
+      92.70220565188437,
+      72.81511182921662
+    ],
+    "offset_arcsec": [
+      -1.5238777490661668,
+      1.2188533817371079
+    ],
+    "catalog_error_arcsec": [
+      8.568390148011897e-05,
+      0.00013000000000000002
+    ],
+    "image": "epoch-ref-3-image.fits",
+    "psf": "epoch-ref-3-psf.fits",
+    "sampling": "Every second pixel of 1 arcsec images; WCS evaluated at twice fitted coordinates; 2 arcsec working scale",
+    "injection_cov_arcsec2": [
+      [
+        0.11750760752854641,
+        0.004592393320943327
+      ],
+      [
+        0.004592393320943327,
+        0.02112540700876031
+      ]
+    ],
+    "injection_median_error_arcsec": [
+      0.008809608878198143,
+      0.017928983074414245
+    ],
+    "injection_std_arcsec": [
+      0.34279382656131135,
+      0.14534581868344304
+    ],
+    "injection_failure_count": 0,
+    "catalog": "RFC",
+    "catalog_original": {
+      "ra": 92.70395833,
+      "dec": 72.81472222,
+      "error_arcsec": [
+        0.4431938705275594,
+        0.6
+      ]
+    },
+    "catalog_name": "RFC J0610+7248",
+    "catalog_correlation": -0.1
+  },
+  {
+    "dx": 1.705471012927313,
+    "dy": 0.33939166715963076,
+    "amplitude": 0.0005462535038336986,
+    "success": true,
+    "boundary": false,
+    "residual_fraction": 0.06857094878166399,
+    "ra": 93.557125,
+    "dec": 70.73569444,
+    "position_deg": [
+      93.55425316867661,
+      70.73588296840121
+    ],
+    "offset_arcsec": [
+      -3.41094210439522,
+      0.6787829410245361
+    ],
+    "catalog_error_arcsec": [
+      0.44540057830892055,
+      0.6
+    ],
+    "image": "epoch-ref-4-image.fits",
+    "psf": "epoch-ref-4-psf.fits",
+    "sampling": "Every second pixel of 1 arcsec images; WCS evaluated at twice fitted coordinates; 2 arcsec working scale",
+    "injection_cov_arcsec2": [
+      [
+        1.417095604579623,
+        -0.02614720884732349
+      ],
+      [
+        -0.02614720884732349,
+        0.2492110286379907
+      ]
+    ],
+    "injection_median_error_arcsec": [
+      -0.11155673090315826,
+      0.013612838014793502
+    ],
+    "injection_std_arcsec": [
+      1.190418247751446,
+      0.4992104051780078
+    ],
+    "injection_failure_count": 0,
+    "catalog": "NVSS",
+    "catalog_original": {
+      "ra": 93.557125,
+      "dec": 70.73569444,
+      "error_arcsec": [
+        0.44540057830892055,
+        0.6
+      ]
+    }
+  },
+  {
+    "dx": 1.1713881406439381,
+    "dy": 0.4975724642071057,
+    "amplitude": 0.00212976812935699,
+    "success": true,
+    "boundary": false,
+    "residual_fraction": 0.022537297507508325,
+    "ra": 93.900481525,
+    "dec": 71.03745548333333,
+    "position_deg": [
+      93.8990806133033,
+      71.03780419831547
+    ],
+    "offset_arcsec": [
+      -1.6387853867676163,
+      1.2553928830379415
+    ],
+    "catalog_error_arcsec": [
+      0.020211888700448523,
+      0.023940000000000003
+    ],
+    "image": "epoch-ref-5-image.fits",
+    "psf": "epoch-ref-5-psf.fits",
+    "sampling": "Every second pixel of 1 arcsec images; WCS evaluated at twice fitted coordinates; 2 arcsec working scale",
+    "injection_cov_arcsec2": [
+      [
+        0.1386827597798497,
+        0.0016868928602065659
+      ],
+      [
+        0.0016868928602065659,
+        0.024707689205572182
+      ]
+    ],
+    "injection_median_error_arcsec": [
+      -0.0032644451709256273,
+      0.0003514997836745032
+    ],
+    "injection_std_arcsec": [
+      0.37240134234431765,
+      0.15718679717321102
+    ],
+    "injection_failure_count": 0,
+    "catalog": "RFC",
+    "catalog_original": {
+      "ra": 93.90108333,
+      "dec": 71.03752778,
+      "error_arcsec": [
+        0.4386808607880585,
+        0.6
+      ]
+    },
+    "catalog_name": "RFC J0615+7102",
+    "catalog_correlation": 0.222
+  }
+]

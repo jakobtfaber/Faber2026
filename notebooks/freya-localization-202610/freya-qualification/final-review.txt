@@ -1,0 +1,15 @@
+**Verdict: PASS.** The final conclusion is supported, with one provenance item to disclose (non-blocking).
+
+**Policy version confirmed:** scientific-rigor-2026-10-24-v2, matching the disposition file.
+
+**Arithmetic verified against the JSON evidence:**
+
+- Three paired controls (rows with both images passing the cut) give east differences 0.110, -0.793, -0.633 and north 0.337, 0.108, -0.137. Means are -0.438 east and +0.103 north. Ranges and the 0.17 arcsec maximum dirty/restored shift match. Declinations 71.04 to 72.68 match.
+- Prior revision: conditional sigmas 0.365/0.373 match. RA-only versus plane corrections differ by 1.294 east and 0.383 north, matching the report's 1.29/0.38.
+- Sample counts in the table match the summary. Only the field image exceeds the background ratio of 10 (14.6), giving the single eligible calibration source and zero validation sources.
+- Burst position in degrees converts correctly to 05h52m45.37s +74d12m00.77s.
+- Antenna 100 is active in the field and calibrator sets, absent from the voltage set, and recorded as fully flagged. Maximum baselines agree to under 0.1 mm. Antenna positions and the channel grid are identical where checked.
+
+**Conclusion assessment.** The report does not require universal calibration and does not treat background-ratio failures as nondetections. It states both limits explicitly. The three pointing-centre controls are credited as positive evidence of approximate cross-processing agreement. The remaining gap is correctly identified: no control near Freya at +74.2 and no spatial model with propagated extrapolation error. The negative headline (no newly quotable total uncertainty) follows from the evidence rather than from over-conservatism.
+
+**Non-blocking finding to record.** The two measurement sets carry different recorded phase directions. The field set lists RA 1.5552 rad (about 89.1 deg), while the voltage set lists -2.3600 rad (about 224.8 deg after wrapping), with Dec differing by about 84 arcsec. The report does not claim phase-direction agreement, and the recovered voltage control positions show imaging used a valid centre. But this should be stated as an unverified provenance item, since a reader of the metadata file would otherwise suspect a phase mismatch. Calibration-table agreement, source history, and raw provenance are not demonstrated in the files reviewed and remain outside raw-layer certification, as the report already states.

@@ -1,0 +1,260 @@
+[
+ {
+  "para": 5,
+  "sentence": "The small number of reference sources also limits the estimate of spatial scatte",
+  "rule": "1.1",
+  "msg": "not approved: reference (n) -> REFER (v)"
+ },
+ {
+  "para": 7,
+  "sentence": "This reference geometry gives no constraint on curvature.",
+  "rule": "1.1",
+  "msg": "not approved: reference (n) -> REFER (v)"
+ },
+ {
+  "para": 7,
+  "sentence": "This reference geometry gives no constraint on curvature.",
+  "rule": "1.1",
+  "msg": "not approved: curvature (n) -> BEND (n), CURVE (n), RADIUS (TN)"
+ },
+ {
+  "para": 7,
+  "sentence": "The prior for extra astrometric scatter affects the tails of the position distri",
+  "rule": "1.1",
+  "msg": "not approved: extra (adj) -> MORE (adj)"
+ },
+ {
+  "para": 7,
+  "sentence": "The prior for extra astrometric scatter affects the tails of the position distri",
+  "rule": "1.1",
+  "msg": "not approved: distribution (n) -> SUPPLY (n)"
+ },
+ {
+  "para": 9,
+  "sentence": "The percentages refer to enclosed probability for the fitted spatial and noise m",
+  "rule": "1.1",
+  "msg": "not approved: enclosed (adj) -> CLOSED (adj)"
+ },
+ {
+  "para": 9,
+  "sentence": "The percentages refer to enclosed probability for the fitted spatial and noise m",
+  "rule": "1.1",
+  "msg": "not approved: probability (n) -> RISK (n)"
+ },
+ {
+  "para": 10,
+  "sentence": "The enclosed fraction sets its dimensions.",
+  "rule": "1.1",
+  "msg": "not approved: enclosed (adj) -> CLOSED (adj)"
+ },
+ {
+  "para": 11,
+  "sentence": "Reference sources",
+  "rule": "1.1",
+  "msg": "not approved: reference (n) -> REFER (v)"
+ },
+ {
+  "para": 12,
+  "sentence": "Four sources have unique counterparts in the Radio Fundamental Catalogue (RFC, r",
+  "rule": "1.1",
+  "msg": "not approved: fundamental (adj) -> IMPORTANT (adj)"
+ },
+ {
+  "para": 12,
+  "sentence": "Two sources use positions from the NRAO VLA Sky Survey (NVSS).",
+  "rule": "1.1",
+  "msg": "not approved: survey (v) -> EXAMINE (v), INSPECTION (n)"
+ },
+ {
+  "para": 15,
+  "sentence": "Reference epoch and astrometric drift",
+  "rule": "1.1",
+  "msg": "not approved: reference (n) -> REFER (v)"
+ },
+ {
+  "para": 15,
+  "sentence": "Reference epoch and astrometric drift",
+  "rule": "1.1",
+  "msg": "not approved: drift (v) -> MOVE (v), REMOVE (v)"
+ },
+ {
+  "para": 16,
+  "sentence": "This shift at the reference declinations corresponds to approximately 2.3\u2033 at Fr",
+  "rule": "1.1",
+  "msg": "not approved: reference (n) -> REFER (v)"
+ },
+ {
+  "para": 17,
+  "sentence": "The reference measurements use the first seven integrations.",
+  "rule": "1.1",
+  "msg": "not approved: reference (n) -> REFER (v)"
+ },
+ {
+  "para": 17,
+  "sentence": "The stored visibility weights change the reference mean by less than a microseco",
+  "rule": "1.1",
+  "msg": "not approved: reference (n) -> REFER (v)"
+ },
+ {
+  "para": 18,
+  "sentence": "The calculation assumes a constant rate in RA angle and declination across the c",
+  "rule": "1.1",
+  "msg": "not approved: calculation (n) -> CALCULATE (v)"
+ },
+ {
+  "para": 19,
+  "sentence": "The calculation adds the time term to the predicted offset.",
+  "rule": "1.1",
+  "msg": "not approved: calculation (n) -> CALCULATE (v)"
+ },
+ {
+  "para": 19,
+  "sentence": "It then subtracts the total offset from the measured burst position.",
+  "rule": "1.1",
+  "msg": "not approved: burst (v) -> BREAK (v)"
+ },
+ {
+  "para": 20,
+  "sentence": "Error propagation",
+  "rule": "1.1",
+  "msg": "not approved: propagation (n) -> INCREASE (v)"
+ },
+ {
+  "para": 21,
+  "sentence": "The prediction at Freya also includes extra spatial scatter.",
+  "rule": "1.1",
+  "msg": "not approved: extra (adj) -> MORE (adj)"
+ },
+ {
+  "para": 22,
+  "sentence": "The NVSS errors include calibration terms of 0.45\u2033 in RA and 0.56\u2033 in Dec (Condo",
+  "rule": "GR-6",
+  "msg": "Latin abbreviation"
+ },
+ {
+  "para": 22,
+  "sentence": "This fraction has a uniform prior between zero and one.",
+  "rule": "1.1",
+  "msg": "not approved: uniform (adj) -> CONSTANT (adj), EQUAL (adj)"
+ },
+ {
+  "para": 22,
+  "sentence": "This fraction has a uniform prior between zero and one.",
+  "rule": "1.1",
+  "msg": "not approved: zero (v) -> ZERO (TN)"
+ },
+ {
+  "para": 24,
+  "sentence": "The extra spatial scatter has a half-Student-$t$ prior in each coordinate, with ",
+  "rule": "1.1",
+  "msg": "not approved: extra (adj) -> MORE (adj)"
+ },
+ {
+  "para": 24,
+  "sentence": "The correlation has a uniform prior.",
+  "rule": "1.1",
+  "msg": "not approved: uniform (adj) -> CONSTANT (adj), EQUAL (adj)"
+ },
+ {
+  "para": 25,
+  "sentence": "The calculation subtracts the mean recovery bias from each reference offset and ",
+  "rule": "1.1",
+  "msg": "not approved: calculation (n) -> CALCULATE (v)"
+ },
+ {
+  "para": 25,
+  "sentence": "The calculation subtracts the mean recovery bias from each reference offset and ",
+  "rule": "1.1",
+  "msg": "not approved: reference (n) -> REFER (v)"
+ },
+ {
+  "para": 25,
+  "sentence": "It convolves the burst prediction with the measured burst recovery errors, which",
+  "rule": "1.1",
+  "msg": "not approved: burst (v) -> BREAK (v)"
+ },
+ {
+  "para": 26,
+  "sentence": "The file records the earlier choices and checks that failed.",
+  "rule": "1.1",
+  "msg": "not approved: failed (adj) -> DEFECTIVE (adj), UNSERVICEABLE (adj)"
+ },
+ {
+  "para": 28,
+  "sentence": "The tests inject point-source templates into nearby measured backgrounds and fit",
+  "rule": "1.1",
+  "msg": "not approved: inject (v) -> PUT (v)"
+ },
+ {
+  "para": 29,
+  "sentence": "For the burst, the calculation multiplies the centered recovery errors by \u221a2 and",
+  "rule": "1.1",
+  "msg": "not approved: calculation (n) -> CALCULATE (v)"
+ },
+ {
+  "para": 30,
+  "sentence": "The new test has 200 injections in each reference image and 200 in the burst ima",
+  "rule": "1.1",
+  "msg": "not approved: reference (n) -> REFER (v)"
+ },
+ {
+  "para": 34,
+  "sentence": "The model gives asymmetric intervals.",
+  "rule": "1.1",
+  "msg": "not approved: asymmetric (adj) -> NOT SYMMETRICAL ()"
+ },
+ {
+  "para": 35,
+  "sentence": "The simulations use the actual reference geometry and new recovery errors.",
+  "rule": "1.1",
+  "msg": "not approved: reference (n) -> REFER (v)"
+ },
+ {
+  "para": 35,
+  "sentence": "With a 3\u2033 scatter prior and 3\u2033 injected spatial scatter, the nominal 95% region ",
+  "rule": "1.1",
+  "msg": "not approved: true (adj) -> CORRECT (adj), AGREE (v)"
+ },
+ {
+  "para": 36,
+  "sentence": "The 95% region contains the true position in this test.",
+  "rule": "1.1",
+  "msg": "not approved: true (adj) -> CORRECT (adj), AGREE (v)"
+ },
+ {
+  "para": 36,
+  "sentence": "Containment for other curvature profiles is uncertain.",
+  "rule": "1.1",
+  "msg": "not approved: curvature (n) -> BEND (n), CURVE (n), RADIUS (TN)"
+ },
+ {
+  "para": 39,
+  "sentence": "The reference footprint and linear-drift assumption give the context for these u",
+  "rule": "1.1",
+  "msg": "not approved: reference (n) -> REFER (v)"
+ },
+ {
+  "para": 40,
+  "sentence": "Calculation notes",
+  "rule": "1.1",
+  "msg": "not approved: calculation (n) -> CALCULATE (v)"
+ },
+ {
+  "para": 41,
+  "sentence": "The numerical checks include coordinate signs, subpixel fitting and marginalizat",
+  "rule": "1.1",
+  "msg": "not approved: coordinate (v) -> SYNCHRONIZED (adj)"
+ },
+ {
+  "para": 43,
+  "sentence": "The files below contain the calculation details:",
+  "rule": "1.1",
+  "msg": "not approved: calculation (n) -> CALCULATE (v)"
+ },
+ {
+  "para": 49,
+  "sentence": "The catalog references are [Condon et al.",
+  "rule": "GR-6",
+  "msg": "Latin abbreviation"
+ }
+]

@@ -1,0 +1,3 @@
+{
+  "scope": "Replace CASA positions with matched-epoch WSClean positions while holding uncertainty model and injection bias correction fixed. Isolates position sensitivity; not a separate accepted error calibration."
+}

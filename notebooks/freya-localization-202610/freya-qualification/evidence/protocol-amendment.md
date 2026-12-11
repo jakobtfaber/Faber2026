@@ -1,0 +1,5 @@
+# PSF restoration correction, before new image offsets were inspected
+
+The WSClean 2.6 automatic whole-PSF Gaussian fit gives implausible restoring beams: field 122 x 55 arcsec; voltage 73 x 27 arcsec. A Gaussian fit restricted to the connected central PSF component above 40 percent of its peak yields projected x/y widths 31.8/18.3 and 28.5/15.9 arcsec, consistent in scale with the earlier CASA beam. This uses PSF information only, not astrometric residuals.
+
+Retain automatic-beam outputs as diagnostics. Restore existing CLEAN models with the independently fitted central PSF beam using WSClean -restore, with no new deconvolution or source rejection. Use these corrected restoration images for the original frozen sample and constant-offset protocol. Compare dirty-image positions. Catalog membership, role assignment, and detection rule remain fixed. This amendment remains exploratory, not preregistered. Gaussian beam/noise positional scales remain approximate; no coverage claim follows from them.
