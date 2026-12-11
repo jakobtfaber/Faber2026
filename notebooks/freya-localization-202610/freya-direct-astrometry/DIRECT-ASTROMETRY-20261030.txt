@@ -1,0 +1,4 @@
+Freya usable model-conditioned localization: direct-astrometry-20261030/REPORT.md
+Read direct-astrometry-20261030/freya_direct_localization.html
+Paste-ready text: direct-astrometry-20261030/manuscript-localization.tex
+95 percent credible ellipse semiaxes 8.1 and 5.8 arcsec, PA 87 degrees east of north. Requires stated planar-field, scatter-prior and linear-time assumptions. Original notebooks and failed earlier qualification retained. No manuscript edits.

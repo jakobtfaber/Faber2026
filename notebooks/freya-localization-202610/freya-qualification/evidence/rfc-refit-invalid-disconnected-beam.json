@@ -1,0 +1,110 @@
+[
+  {
+    "sample": "original-six",
+    "estimator": "dirty",
+    "prediction": [
+      {
+        "correction": -0.8336945627950144,
+        "calibration_sigma": 0.8459099631334114,
+        "conditional_total_sigma": 0.8629845193387131,
+        "intrinsic_sigma": 0.0
+      },
+      {
+        "correction": 1.0680130955328062,
+        "calibration_sigma": 2.388230408914087,
+        "conditional_total_sigma": 2.390603368968882,
+        "intrinsic_sigma": 0.0
+      }
+    ]
+  },
+  {
+    "sample": "original-six",
+    "estimator": "image",
+    "prediction": [
+      {
+        "correction": -0.7748075755848632,
+        "calibration_sigma": 0.8459099631334114,
+        "conditional_total_sigma": 0.8629845193387131,
+        "intrinsic_sigma": 0.0
+      },
+      {
+        "correction": 1.1081630686172337,
+        "calibration_sigma": 2.388230408914087,
+        "conditional_total_sigma": 2.390603368968882,
+        "intrinsic_sigma": 0.0
+      }
+    ]
+  },
+  {
+    "sample": "original-six",
+    "estimator": "psf_fit",
+    "prediction": [
+      {
+        "correction": -0.7099867754668729,
+        "calibration_sigma": 0.8459099631334114,
+        "conditional_total_sigma": 0.8629845193387131,
+        "intrinsic_sigma": 0.0
+      },
+      {
+        "correction": 1.1534604081882507,
+        "calibration_sigma": 2.388230408914087,
+        "conditional_total_sigma": 2.390603368968882,
+        "intrinsic_sigma": 0.0
+      }
+    ]
+  },
+  {
+    "sample": "include-J0606",
+    "estimator": "dirty",
+    "prediction": [
+      {
+        "correction": -0.06778478551833433,
+        "calibration_sigma": 0.6960120446596377,
+        "conditional_total_sigma": 0.7166668551015805,
+        "intrinsic_sigma": 0.0
+      },
+      {
+        "correction": 1.767685797136058,
+        "calibration_sigma": 1.9700935483368156,
+        "conditional_total_sigma": 1.9729694804689117,
+        "intrinsic_sigma": 0.0
+      }
+    ]
+  },
+  {
+    "sample": "include-J0606",
+    "estimator": "image",
+    "prediction": [
+      {
+        "correction": -0.44471512310300315,
+        "calibration_sigma": 0.6960120446596377,
+        "conditional_total_sigma": 0.7166668551015805,
+        "intrinsic_sigma": 0.0
+      },
+      {
+        "correction": 1.3695578684724932,
+        "calibration_sigma": 1.9700935483368156,
+        "conditional_total_sigma": 1.9729694804689117,
+        "intrinsic_sigma": 0.0
+      }
+    ]
+  },
+  {
+    "sample": "include-J0606",
+    "estimator": "psf_fit",
+    "prediction": [
+      {
+        "correction": -0.1451010972431999,
+        "calibration_sigma": 0.6960120446596377,
+        "conditional_total_sigma": 0.7166668551015805,
+        "intrinsic_sigma": 0.0
+      },
+      {
+        "correction": 1.8750579026441603,
+        "calibration_sigma": 1.9700935483368156,
+        "conditional_total_sigma": 1.9729694804689117,
+        "intrinsic_sigma": 0.0
+      }
+    ]
+  }
+]

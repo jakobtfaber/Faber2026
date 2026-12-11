@@ -1,0 +1,24 @@
+**Verdict: PASS for conditional quotation. No blocking error found.** Signs, epoch bookkeeping, covariance assembly, and the stated interval meaning are internally consistent across the script, the JSON products, the report, and the LaTeX paragraph.
+
+**What I verified**
+
+- **Correction sign.** The script defines the offset field as measured minus catalog and applies the burst position as raw minus the predicted offset. The time term is added to the offset before subtraction, in the direction the references drift. Both are correct. The signed-offset recovery check in numerical-verification.json passed.
+- **Epoch arithmetic.** The early window mean equals the centre of the seven first integrations, the burst sits 0.0309 s after it, and the interpolation fraction, the 8.45 arcsec RA-angle drift, and the 0.0706 arcsec east correction all reproduce from the metadata. The weighted mean differs by under a microsecond. The report's "about 2.6 arcsec" is the drift at reference declinations; at the burst declination it is 2.3 arcsec. Not an error, but the prose could say which.
+- **Bias.** Reference biases are subtracted from calibration injections only. Burst recovery bias is removed nonparametrically with inflated residuals plus mean uncertainty. Validation injections do not enter the fit.
+- **Catalog covariance.** NVSS quoted errors already contain the Condon floor. The code only lifts the diagonal to the floor where rounding undershoots and adds a uniformly marginalized common fraction to the two NVSS sources. No double counting. RFC catalog errors are negligible and correctly excluded from the common term.
+- **Model and region meaning.** The extra scatter term enters both the reference covariance and the target predictive covariance. The 95 percent ellipse is a covariance-shaped region containing 95.1 percent of posterior-predictive draws, as stated, not an HDR or a Gaussian ellipse. The position angle convention is east of north. The RA-seconds bounds match the east bounds divided by cos δ.
+- **Numerics.** Grid 48 to 96, correlation nodes 5 to 7, and scatter maximum 30 to 100 arcsec move the centre by under 0.01 arcsec and the semimajor axis by 0.1 arcsec. Stable.
+- **Evidence.** Fresh recoveries: 1378 of 1400 inside the doubled working 95 percent ellipse, all recoveries succeeded. Separate-seed simulations with true scatter up to 3 arcsec give 95 percent coverage at or above nominal in every planar case. The curvature stress case keeps the 95 percent region covered but collapses 68 percent coverage, which the text correctly refuses to advertise.
+
+**Required limitations when quoting**
+
+1. The result is conditional on a locally planar offset field. All six references lie south of Freya, so the plane is an extrapolation and arbitrary curvature is unconstrained.
+2. The 68 percent intervals are model-conditional credible intervals and should not be presented as calibrated coverage.
+3. The 95 percent tails depend on the weakly constrained scatter prior. Scale-3 gives 6.1 by 4.5 arcsec. The scale-10 ellipse is the conservative choice, not a measurement.
+4. The time correction assumes a constant drift rate over 1.9 s with unknown physical origin.
+
+**Unverified within this bundle**
+
+- The CASA versus WSClean reproduction of the drift and the error sign convention of the injection files are asserted, not shown here. The passing signed-offset check makes a sign inversion unlikely.
+- The simulation ran at 28 scatter nodes, coarser than the headline 96, though sensitivity shows that difference is immaterial.
+- Minor wording: the 1400 injections include 200 on the burst image, so the LaTeX line attributing all of them to the reference-error model is slightly loose.

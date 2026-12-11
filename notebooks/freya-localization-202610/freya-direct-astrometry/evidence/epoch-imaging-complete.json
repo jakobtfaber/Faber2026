@@ -1,0 +1,5 @@
+{
+  "status": "completed",
+  "n_images": 6,
+  "method": "CASA tclean niter=0; source-centred PSFs and images; same weighting and uv selection; explicit FK5 phase centres, output converted to ICRS"
+}

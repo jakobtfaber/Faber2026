@@ -1,0 +1,42 @@
+[
+  {
+    "image": "field-wide",
+    "header_beam_arcsec": [
+      121.79259379246606,
+      54.90599539949388
+    ],
+    "header_pa_deg": -155.232197717087,
+    "central_connected_gaussian_projected_xy_arcsec": [
+      31.787361003696343,
+      18.313128454014578
+    ],
+    "central_beam_shape_arcsec_deg": [
+      31.937766237007782,
+      18.049545178280784,
+      -96.74777619830397
+    ],
+    "fit_status": 1,
+    "pixels": 39,
+    "status": "PSF shape diagnostic only, not a replacement for predictive errors"
+  },
+  {
+    "image": "voltage-wide",
+    "header_beam_arcsec": [
+      72.52181610111072,
+      26.820153223092394
+    ],
+    "header_pa_deg": 178.177059316652,
+    "central_connected_gaussian_projected_xy_arcsec": [
+      28.528432441179703,
+      15.855329838399038
+    ],
+    "central_beam_shape_arcsec_deg": [
+      28.680839199170034,
+      15.57794609910861,
+      -97.04318231836574
+    ],
+    "fit_status": 1,
+    "pixels": 29,
+    "status": "PSF shape diagnostic only, not a replacement for predictive errors"
+  }
+]

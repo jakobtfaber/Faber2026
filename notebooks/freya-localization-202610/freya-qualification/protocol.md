@@ -1,0 +1,11 @@
+# Freya localization qualification attempt — 2026-10-30
+
+Exploratory follow-up. The six RFC offsets, revised localization, and model sensitivities have already been seen. NVSS candidate positions and catalog fields have been inspected; their DSA offsets have not yet been measured for this attempt.
+
+Question: can near-simultaneous local continuum sources independently constrain astrometric transfer at Freya's declination? Compare the same-calibration field with the voltage-derived burst image. Do not infer equivalence solely from a common calibration-table filename.
+
+Catalog sample, frozen before measuring offsets: within 1.5 degrees of Freya, integrated NVSS flux >50 mJy, deconvolved major-axis limit <20 arcsec and unresolved flags on both axes. Reject catalog blends with another >10%-flux catalog component within 60 arcsec. These are pragmatic exploratory quality cuts, not preregistered scientific acceptance criteria. Sort selected catalog rows by RA then Dec; alternate rows are calibration and validation sets. Keep assignment even if detection fails. Validation sources must not influence fitting/model choices; report any later exposure.
+
+Image detection eligibility: finite 80-arcsec search box, interior local maximum, peak/rms >=10 using a local background annulus. No rejection based on measured astrometric offset. Report failures, source profiles and restored/dirty-image sensitivity. NVSS RA error is seconds of time: multiply by 15 cos(dec) for sky arcseconds; Dec error is arcseconds. NVSS finite resolution and correlated/systematic catalog errors limit interpretation.
+
+Baseline model: local constant astrometric offset, without fitting a spatial gradient to a small sample. Compare independent validation residuals including catalog measurement uncertainty. Retain RA-linear RFC estimate as a diagnostic only. A materially inconsistent field-versus-burst or held-out result prevents promoting subarcsecond errors. A larger error is not automatically a calibrated confidence region. If existing data cannot justify calibration transfer and predictive uncertainty, retain a failed qualification outcome and state the exact missing evidence; do not tune cuts until validation passes.

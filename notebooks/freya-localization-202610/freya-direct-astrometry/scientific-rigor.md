@@ -1,0 +1,20 @@
+# Scientific rigor
+
+Policy version: scientific-rigor-2026-10-24-v2.
+
+For scientific analysis, simulations, experiments, data products, figures, or scientific claims, read this policy before choosing inputs, controls, acceptance criteria, or conclusions. Apply it proportionately: explanations and exploration need clear evidence limits; consequential acceptance needs project-owned criteria and controls.
+
+1. Establish the current project contract and primary evidence. Check historical notes, memories, and thesis documents against current code/data before relying on them. Distinguish measured facts, assumptions, diagnostics, and hypotheses. LLM review is advisory.
+2. Verify input identity before execution or reuse: paths alone and successful software tests do not establish identity or scientific validity. Record relevant data/code versions, parameters, environment, units, coordinate frames, transformations, and dependencies using existing project records. Mark unavailable provenance unverified rather than reconstructing certainty.
+3. Identify independent science controls and domain-justified acceptance criteria before consequential evaluation. Record who justified them, when they were set, and what evidence was already seen. Preserve exploratory or posthoc status; changes require a dated rationale and reassessment, not a retroactive preregistration label. Optimization cannot compensate for scientific ineligibility. Formal-error thresholds are not empirical false-positive rates.
+4. Protect held-out evaluation: record data exposure and reuse, including agent diagnostics and tuning. After contamination, qualify the evaluation or obtain a genuinely independent evaluation; retain the exposure history.
+5. Preserve failed, null, conditional, and inconclusive outcomes with their evidence and limitations. A trustworthy record may describe scientifically unaccepted results. Match structured claims and prose to the actual controls and uncertainty; passing code tests alone supports a software claim.
+6. Track dependencies of figures and conclusions. Changed or invalidated inputs/calibrations invalidate dependent acceptance; withdraw or mark affected outputs and rerun required checks immediately before reuse. A prior check does not certify bytes changed afterward.
+7. Use the project's deterministic validator and independently retained criteria identity when required. Missing or failed required validation blocks an acceptance/promotion claim, while explicitly labeled exploration may continue. Report which checks passed and what remains unverified. Validators enforce their recorded contract, not arbitrary prose, undisclosed history, or physical correctness. Scientific acceptance remains a separate domain judgment.
+8. Give delegated scientific workers this policy path and the project contract, input identities, evaluation exposure, and acceptance limits. Require them to report loading and unresolved provenance. Close out with evidence, validation status, scientific status, and material limitations separately.
+
+## Scientific communication
+
+Lead with the established result and explain its physical or practical meaning for the user’s question. Then state the assumptions and uncertainty needed to interpret that result. Describe each finding within its tested scope, and distinguish a partial calculation from a conclusion about the full model. Use direct negative statements when evidence supports rejection, a failed control, or a correction. Keep caveats proportional: state each material limitation once, near the claim it qualifies, instead of repeating what the work does not show. When a requested inference remains unresolved, identify the specific missing input and pursue the available work needed to obtain or constrain it; a statement of uncertainty alone does not complete the task. This reporting order preserves all evidence, validation, and acceptance requirements above.
+
+This policy changes scientific working behavior only. Existing authorization and safety rules govern actions. Keep thresholds and validators project-owned; use existing notes/manifests rather than introducing a general framework.

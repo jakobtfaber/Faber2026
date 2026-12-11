@@ -1,0 +1,15 @@
+I could not load any of the audit inputs. The session is running in restricted mode, which confines the file tools to the repository working directory, and every path you listed lives under the scratch directory outside it:
+
+```
+/Users/jakobfaber/Developer/scratch/2026-10/freya-direct-astrometry/...
+```
+
+The first read, of the scientific-rigor guide, was refused with this error, and the remaining twelve evidence files sit in the same tree, so they will fail the same way. I have no shell tool in this session to work around it.
+
+Nothing has been audited yet, and I have not edited anything. To proceed, one of these is needed:
+
+- **Relaunch without the restricted flag**, or start the session from the scratch directory, then rerun the same request.
+- **Copy or symlink** the freya-direct-astrometry directory into the Faber2026 repo, for example under a scratch or docs path, and I will read from there.
+- **Paste the contents** of the rigor guide and the evidence files into the chat.
+
+Once the files are reachable, I will confirm loading of the rigor guide, then assess signs, bias and catalog covariance handling, epoch correction, the meaning of the model and credible region, evidence support, and overstated claims, and return either a blocking error or a conditional PASS with explicit limitations.

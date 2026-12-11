@@ -1,0 +1,37 @@
+{
+  "status": "empirical linear-time interpolation from near-burst reference window",
+  "reference_window": "first seven full-voltage integrations",
+  "burst_minus_reference_mean_seconds": 0.030858993530273438,
+  "interpolation_fraction": 0.030655660515892,
+  "late_minus_early_ra_angle_north_arcsec": [
+    8.453877174166646,
+    0.02990707944766613
+  ],
+  "target_correction_arcsec": [
+    0.07056066369977063,
+    0.0009168212745694637
+  ],
+  "target_cov_arcsec2": [
+    [
+      0.00011037458047770755,
+      4.440013059437308e-06
+    ],
+    [
+      4.440013059437309e-06,
+      1.750955583676035e-05
+    ]
+  ],
+  "constant_sky_shift_alternative_arcsec": [
+    0.08019355518358087,
+    0.0010308658714664387
+  ],
+  "residual_chi2_diagnostic": 0.9690570508815998,
+  "df": 10,
+  "assumptions": [
+    "coherent drift represented by constant RA-angle and Dec rate over 1.9 seconds",
+    "reference window mean only 0.0309 seconds before burst; interpolation is small",
+    "split noise covariance approximated by four times full-integration empirical covariance",
+    "correlation with near-burst reference positions neglected; independent addition is conservative for the shared early-noise component"
+  ],
+  "not_claimed": "physical origin of the drift or absence of arbitrary subintegration-time variations"
+}

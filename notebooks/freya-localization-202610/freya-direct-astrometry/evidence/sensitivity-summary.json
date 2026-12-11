@@ -1,0 +1,155 @@
+[
+  {
+    "file": "epoch-posterior-plane-scale3.0-grid48-corr5.json",
+    "model": "plane",
+    "prior_scale": "half Student t, df=3, scale 3.0 arcsec for each intrinsic scatter; uniform intrinsic correlation; uniform catalogue common-correlation fraction; flat spatial coefficients",
+    "position_difference_from_headline_arcsec": [
+      0.1449225234027326,
+      -0.1692756225282037
+    ],
+    "marginal_68_halfwidth_arcsec": [
+      1.7097673684993617,
+      1.187257091495934
+    ],
+    "ellipse95_semiaxes_arcsec": [
+      6.477901595915802,
+      4.394026179902237
+    ]
+  },
+  {
+    "file": "epochmix-posterior-constant-scale3.0-grid48-corr5.json",
+    "model": "constant",
+    "prior_scale": "half Student t, df=3, scale 3.0 arcsec for each intrinsic scatter; uniform intrinsic correlation; uniform catalogue common-correlation fraction; flat spatial coefficients",
+    "position_difference_from_headline_arcsec": [
+      0.4282584413919091,
+      0.3331025450497965
+    ],
+    "marginal_68_halfwidth_arcsec": [
+      0.6031195794247264,
+      0.3205081309122838
+    ],
+    "ellipse95_semiaxes_arcsec": [
+      2.1206725280412186,
+      1.2634762977155032
+    ]
+  },
+  {
+    "file": "epochmix-posterior-north-scale3.0-grid48-corr5.json",
+    "model": "north",
+    "prior_scale": "half Student t, df=3, scale 3.0 arcsec for each intrinsic scatter; uniform intrinsic correlation; uniform catalogue common-correlation fraction; flat spatial coefficients",
+    "position_difference_from_headline_arcsec": [
+      -0.0015974694857774081,
+      0.030117172508785123
+    ],
+    "marginal_68_halfwidth_arcsec": [
+      1.2889656591531036,
+      0.709257918670397
+    ],
+    "ellipse95_semiaxes_arcsec": [
+      4.505556370764937,
+      2.832123073566076
+    ]
+  },
+  {
+    "file": "epochmix-posterior-plane-scale1.0-grid48-corr5.json",
+    "model": "plane",
+    "prior_scale": "half Student t, df=3, scale 1.0 arcsec for each intrinsic scatter; uniform intrinsic correlation; uniform catalogue common-correlation fraction; flat spatial coefficients",
+    "position_difference_from_headline_arcsec": [
+      0.02733305950053968,
+      0.01564850895041774
+    ],
+    "marginal_68_halfwidth_arcsec": [
+      1.2613007007325354,
+      0.7891840009653135
+    ],
+    "ellipse95_semiaxes_arcsec": [
+      4.13850427918931,
+      2.994824178639913
+    ]
+  },
+  {
+    "file": "epochmix-posterior-plane-scale10.0-grid48-corr5.json",
+    "model": "plane",
+    "prior_scale": "half Student t, df=3, scale 10.0 arcsec for each intrinsic scatter; uniform intrinsic correlation; uniform catalogue common-correlation fraction; flat spatial coefficients",
+    "position_difference_from_headline_arcsec": [
+      0.0010523963809108308,
+      0.002253021376816164
+    ],
+    "marginal_68_halfwidth_arcsec": [
+      1.6534468698892022,
+      1.0425482931029908
+    ],
+    "ellipse95_semiaxes_arcsec": [
+      7.954071933716827,
+      5.71098888075724
+    ]
+  },
+  {
+    "file": "epochmix-posterior-plane-scale10.0-grid96-corr7-max100.0.json",
+    "model": "plane",
+    "prior_scale": "half Student t, df=3, scale 10.0 arcsec for each intrinsic scatter; uniform intrinsic correlation; uniform catalogue common-correlation fraction; flat spatial coefficients",
+    "position_difference_from_headline_arcsec": [
+      0.0,
+      1.144999685326866e-11
+    ],
+    "marginal_68_halfwidth_arcsec": [
+      1.6561086436855323,
+      1.0456323283021653
+    ],
+    "ellipse95_semiaxes_arcsec": [
+      8.064014304324736,
+      5.704581964743717
+    ]
+  },
+  {
+    "file": "epochmix-posterior-plane-scale3.0-grid48-corr5.json",
+    "model": "plane",
+    "prior_scale": "half Student t, df=3, scale 3.0 arcsec for each intrinsic scatter; uniform intrinsic correlation; uniform catalogue common-correlation fraction; flat spatial coefficients",
+    "position_difference_from_headline_arcsec": [
+      0.0073364091698819136,
+      0.0005755214510330234
+    ],
+    "marginal_68_halfwidth_arcsec": [
+      1.5057737255128973,
+      0.9629855703641376
+    ],
+    "ellipse95_semiaxes_arcsec": [
+      6.081245237126272,
+      4.457301754734937
+    ]
+  },
+  {
+    "file": "epochmix-posterior-plane-scale3.0-grid80-corr7.json",
+    "model": "plane",
+    "prior_scale": "half Student t, df=3, scale 3.0 arcsec for each intrinsic scatter; uniform intrinsic correlation; uniform catalogue common-correlation fraction; flat spatial coefficients",
+    "position_difference_from_headline_arcsec": [
+      0.00783014678420983,
+      0.002390542365522127
+    ],
+    "marginal_68_halfwidth_arcsec": [
+      1.5047140019181555,
+      0.961630516911056
+    ],
+    "ellipse95_semiaxes_arcsec": [
+      6.090511198227343,
+      4.434883447149691
+    ]
+  },
+  {
+    "file": "epochwide-posterior-plane-scale10.0-grid48-corr5-max30.0.json",
+    "model": "plane",
+    "prior_scale": "half Student t, df=3, scale 10.0 arcsec for each intrinsic scatter; uniform intrinsic correlation; uniform catalogue common-correlation fraction; flat spatial coefficients",
+    "position_difference_from_headline_arcsec": [
+      0.09276216907266119,
+      0.06264032495585048
+    ],
+    "marginal_68_halfwidth_arcsec": [
+      1.6358908853984107,
+      1.0652911630303188
+    ],
+    "ellipse95_semiaxes_arcsec": [
+      7.807128389194095,
+      5.79353335099084
+    ]
+  }
+]

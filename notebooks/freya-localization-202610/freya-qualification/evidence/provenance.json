@@ -1,0 +1,801 @@
+{
+  "python": "3.8.13 (default, Mar 28 2022, 11:38:47) \n[GCC 7.5.0]",
+  "executable": "/home/ubuntu/anaconda3/envs/casa38/bin/python3",
+  "platform": "Linux-4.15.0-213-generic-x86_64-with-glibc2.17",
+  "packages": {
+    "numpy": "1.21.6",
+    "scipy": "1.7.3",
+    "astropy": "5.0.4",
+    "pandas": "1.4.1"
+  },
+  "wsclean": "2.6 (2018-06-11), from execution logs",
+  "scope": "Input identity and reproducibility receipt, not raw-data certification",
+  "field_source_hashes": "field-copy-hashes.json",
+  "files": [
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag_full.ms/ANTENNA/table.dat",
+      "size": 3074,
+      "sha256": "aeadea8a84dc6e94184a36133f041a5d068b53ebe73512178d47e5cf2000d99c"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag_full.ms/ANTENNA/table.f0",
+      "size": 20504,
+      "sha256": "b1395d885fe97f56a86a954ff487637b4623f91be1c4105ca2a6653739bb9b0b"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag_full.ms/ANTENNA/table.info",
+      "size": 20,
+      "sha256": "2e6837789cd3ba36bb60a9871db174b4d14842bd7953249d117ccc2cc6f0a271"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag_full.ms/DATA_DESCRIPTION/table.dat",
+      "size": 997,
+      "sha256": "796c1cea4e414ab3288a5ff45dc0904b7cf2ef127a8442677afe21d03251189b"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag_full.ms/DATA_DESCRIPTION/table.f0",
+      "size": 1032,
+      "sha256": "0ca3b05656e0357a38cf1fefaadad6aa92b86feca4113296f885e39ee9a14ce1"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag_full.ms/DATA_DESCRIPTION/table.info",
+      "size": 20,
+      "sha256": "2e6837789cd3ba36bb60a9871db174b4d14842bd7953249d117ccc2cc6f0a271"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag_full.ms/FEED/table.dat",
+      "size": 4311,
+      "sha256": "c1c79d3caa22eaa72c33e40b1f8df9eca59e780ac0fb0031ca544c901e16f247"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag_full.ms/FEED/table.f0",
+      "size": 18944,
+      "sha256": "fb6a9e86dd4c72d3f8e3e19516066f0cf7ff379bf27b0f6848cb2a519065ef40"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag_full.ms/FEED/table.f0i",
+      "size": 14056,
+      "sha256": "ecb9b610515e22e0442c81d2a03e3f03cf8ac6bbd24cc6e62bbd1ac10d0827c2"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag_full.ms/FEED/table.info",
+      "size": 20,
+      "sha256": "2e6837789cd3ba36bb60a9871db174b4d14842bd7953249d117ccc2cc6f0a271"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag_full.ms/FIELD/table.dat",
+      "size": 3466,
+      "sha256": "62fb781064069f713c5f4dabecb93fe9e05797e173db33828874711d77454fba"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag_full.ms/FIELD/table.f0",
+      "size": 4616,
+      "sha256": "577afd0493358b2fdd47e8753013e9c61e1da2a15b985c444f3bccdd6656768f"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag_full.ms/FIELD/table.f0i",
+      "size": 108,
+      "sha256": "fc15e1e7b3ae369d2012e4a1ba32b31a36c51c33ba16eb43aad5ca714cc8ac2d"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag_full.ms/FIELD/table.info",
+      "size": 20,
+      "sha256": "2e6837789cd3ba36bb60a9871db174b4d14842bd7953249d117ccc2cc6f0a271"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag_full.ms/FLAG_CMD/table.dat",
+      "size": 2423,
+      "sha256": "39feac3ac32f7dc8d27756f046029b50a7481014a71ce8501dddb771e6a2e51e"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag_full.ms/FLAG_CMD/table.f0",
+      "size": 2436,
+      "sha256": "4032ba2427f09a414258cc382ab23277ed72be91679882ea7a9217efd1f0c990"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag_full.ms/FLAG_CMD/table.info",
+      "size": 20,
+      "sha256": "2e6837789cd3ba36bb60a9871db174b4d14842bd7953249d117ccc2cc6f0a271"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag_full.ms/HISTORY/table.dat",
+      "size": 2592,
+      "sha256": "7fe4bc20a4a2d64f3046b3984e30e034a793302049cb64ae846f193c9e4f2f0a"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag_full.ms/HISTORY/table.f0",
+      "size": 8960,
+      "sha256": "e9864e8de0ac1aea17c21e6fb963d95993121c75b152c7f2461f75858240ac33"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag_full.ms/HISTORY/table.info",
+      "size": 20,
+      "sha256": "2e6837789cd3ba36bb60a9871db174b4d14842bd7953249d117ccc2cc6f0a271"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag_full.ms/OBSERVATION/table.dat",
+      "size": 2880,
+      "sha256": "be85d4c802fb6b1db9b611cea44103cf54c68d6c659fe60c4ebc73f733a55b4a"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag_full.ms/OBSERVATION/table.f0",
+      "size": 6664,
+      "sha256": "1b1f797301bc84ce5618d4f777b9ecbfd8a94cc78a9aca17637dd6470fb67eab"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag_full.ms/OBSERVATION/table.info",
+      "size": 20,
+      "sha256": "2e6837789cd3ba36bb60a9871db174b4d14842bd7953249d117ccc2cc6f0a271"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag_full.ms/POINTING/table.dat",
+      "size": 3424,
+      "sha256": "3d62de9a7c7fa401cbb54859cad4f2e869456c0cb9cb8cc95b596f72e4bd5ed0"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag_full.ms/POINTING/table.f0",
+      "size": 39030,
+      "sha256": "422c1c02f114acfc58df3dc8e7c36f49eb4f6d4e2dd381c85f2f827fbd44b1dc"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag_full.ms/POINTING/table.f0i",
+      "size": 16,
+      "sha256": "9e73a19e2dba94935096ffb602105e47bdeae4bd43323bd1cfb2cb9ed22fe100"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag_full.ms/POINTING/table.f1",
+      "size": 33280,
+      "sha256": "441943dffb6ca16bbfff42aeefe10710363ea99a296fb60cfbcef1be6d457758"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag_full.ms/POINTING/table.info",
+      "size": 20,
+      "sha256": "2e6837789cd3ba36bb60a9871db174b4d14842bd7953249d117ccc2cc6f0a271"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag_full.ms/POLARIZATION/table.dat",
+      "size": 1306,
+      "sha256": "15911ead160a051be5e74bf29ea247ee29b93c2a36c717e8a6b0334aedb5befe"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag_full.ms/POLARIZATION/table.f0",
+      "size": 1800,
+      "sha256": "da9ff2a756ea6442fc46855f104f893eef78ef94fd00b067e1dc738783c90257"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag_full.ms/POLARIZATION/table.f0i",
+      "size": 60,
+      "sha256": "454aae0cec367af5ea768c388725e78f71441dca84ddd040078bed492da2363b"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag_full.ms/POLARIZATION/table.info",
+      "size": 20,
+      "sha256": "2e6837789cd3ba36bb60a9871db174b4d14842bd7953249d117ccc2cc6f0a271"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag_full.ms/PROCESSOR/table.dat",
+      "size": 1344,
+      "sha256": "3edede27c6f4db48c0833467010a6414146f8e2cbd48bd6a3a494ab42bc2038b"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag_full.ms/PROCESSOR/table.f0",
+      "size": 1540,
+      "sha256": "1c555948f7252c699f544e381915290fc6c5829012c2c54c490a7bf70f87d07e"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag_full.ms/PROCESSOR/table.info",
+      "size": 20,
+      "sha256": "2e6837789cd3ba36bb60a9871db174b4d14842bd7953249d117ccc2cc6f0a271"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag_full.ms/SOURCE/table.dat",
+      "size": 5442,
+      "sha256": "2202bc702f582ddda5baf64b8a8dfdcec91f5538fdd6a97a71cdaf1f36004925"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag_full.ms/SOURCE/table.f0",
+      "size": 13184,
+      "sha256": "9a9ef32a63f5bc4149be4661fd00322b33ac1da6d0431fa29af86b383e52c1df"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag_full.ms/SOURCE/table.f0i",
+      "size": 48,
+      "sha256": "69101773777ac755aadc362136553df4ff5289d4540fecbce964d0f58821b691"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag_full.ms/SOURCE/table.info",
+      "size": 20,
+      "sha256": "2e6837789cd3ba36bb60a9871db174b4d14842bd7953249d117ccc2cc6f0a271"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag_full.ms/SPECTRAL_WINDOW/table.dat",
+      "size": 5126,
+      "sha256": "90ffd17d1b31ec1f7245bd55c3aa08649963f48bdd68135242d428bc68da9dc4"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag_full.ms/SPECTRAL_WINDOW/table.f0",
+      "size": 6408,
+      "sha256": "4e1dffd601d29cf9cf71d63ba353ad12ef058614963bfb99e5bc714030d0fe6f"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag_full.ms/SPECTRAL_WINDOW/table.f0i",
+      "size": 24624,
+      "sha256": "6f85ce9e20aae47abdd5554c29af7c42a3c2edb4f01719e0d76b4ed9855f388e"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag_full.ms/SPECTRAL_WINDOW/table.info",
+      "size": 20,
+      "sha256": "2e6837789cd3ba36bb60a9871db174b4d14842bd7953249d117ccc2cc6f0a271"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag_full.ms/STATE/table.dat",
+      "size": 2016,
+      "sha256": "8733f2570f5bb1bfc308eb44b40c6647cc02711c628e66de663207cc0f8886a6"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag_full.ms/STATE/table.f0",
+      "size": 1548,
+      "sha256": "ad737ef6c117ebb2a2fbad24fe817404647f5231e48c6ae31511753cabfaf8eb"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag_full.ms/STATE/table.info",
+      "size": 20,
+      "sha256": "2e6837789cd3ba36bb60a9871db174b4d14842bd7953249d117ccc2cc6f0a271"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag_full.ms/table.dat",
+      "size": 11178,
+      "sha256": "2a2f34e22f259985e953c46e57f38cec42a8a9cc734b6d700881bc13eeac4d58"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag_full.ms/table.f0",
+      "size": 63050,
+      "sha256": "caf18e043f33751195cbf5cc0afc62a5eb198b471fe23e4af11183858de4fdc7"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag_full.ms/table.f1",
+      "size": 426496,
+      "sha256": "341b7e4bd3a37c8ba223166e5f53f10b0c8193caaa334f20bfef3975033164e6"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag_full.ms/table.f10",
+      "size": 323,
+      "sha256": "c47bc73e50e29074c81c34f0f00a05896d8f8024e524c16e3b3ceea73cc23793"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag_full.ms/table.f11",
+      "size": 475,
+      "sha256": "f58d1195af586af77dec6d9f544000af4f337f67c86b0d9a2412af6a2da14b2c"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag_full.ms/table.f11_TSM1",
+      "size": 93192192,
+      "sha256": "d8474b7e90d6dbade0bb886e6371043692363e848a279b4eba9694aeba2a3e70"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag_full.ms/table.f2",
+      "size": 483,
+      "sha256": "4a006c28c8c88aefae1e972db8e567e7afc5a28bd35d4736d38fbe053d611ef3"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag_full.ms/table.f2_TSM1",
+      "size": 385769984,
+      "sha256": "8cf3211f81fd3c71aa5c68eee6a00e4b2dc282f010358ac9b6016865442cb955"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag_full.ms/table.f3",
+      "size": 483,
+      "sha256": "ef0f517f2dde48cc36b1af8bb360372b20fed32390b43fb4a475248960fe6d6f"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag_full.ms/table.f3_TSM1",
+      "size": 6027840,
+      "sha256": "afb1195967bc969dd46e21e1f8e65e36539ec8c1d11f7d3c76918533e7802b95"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag_full.ms/table.f4",
+      "size": 331,
+      "sha256": "bf9ed40b0581f60071c24ae96b6425730123d6a18d2cffcc48f2ed2b0b7a2541"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag_full.ms/table.f5",
+      "size": 490,
+      "sha256": "42339401aa869e43e59fd8acb5bc766152d3dc948e1638644030771231fa22bd"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag_full.ms/table.f5_TSM1",
+      "size": 192884992,
+      "sha256": "0bcdc1db45b8f2c956ea23806990115482c2d6a9ec6fa81e221d18056ff56157"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag_full.ms/table.f6",
+      "size": 276,
+      "sha256": "93c7d675112b35ac50c6e6cf3222ce2cf8e818af78dec3357304ffe8b9b3563d"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag_full.ms/table.f6_TSM0",
+      "size": 737280,
+      "sha256": "a6f4d720632166addfd5a8d74a2688c4dc199d028fdc3a43f9e23c9f1613254c"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag_full.ms/table.f7",
+      "size": 470,
+      "sha256": "8f337459bf93f70299d184f27ed0de8cffb7c5db1106b7291f0d5bea30ded1e5"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag_full.ms/table.f7_TSM1",
+      "size": 246656,
+      "sha256": "58fbbe4d033957ba9b33faf2df9fc49522a72be0e0bb4da73e1c02cff65852bd"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag_full.ms/table.f8",
+      "size": 472,
+      "sha256": "435b9cdd1918f896ce41dc84dc26305abec246ebcf16c138319751bbce01470c"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag_full.ms/table.f8_TSM1",
+      "size": 246656,
+      "sha256": "4ae68208f230afc6aa594f85b819a1c9f8d024b7839c981a676bb705a34335a8"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag_full.ms/table.f9",
+      "size": 319,
+      "sha256": "19d32e1ccf43a2753929ca8ce5f8c02f5d0a219996ae8bd4112bd2494e87df09"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag_full.ms/table.info",
+      "size": 176,
+      "sha256": "04b3b5a24a2ad2e2e3d3bf2bc84d979a3c9eac9ea7083b42a8ffaa0ed3ad1e9f"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag.B0/ANTENNA/table.dat",
+      "size": 2815,
+      "sha256": "7f221b9d96f80f6f3e3991855160a0ea5c1787aee2a29731d5edbdeb08865323"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag.B0/ANTENNA/table.f0",
+      "size": 20504,
+      "sha256": "571e5416dda84d3b37415bc13dc5a056dc8ccabfacedf99fad9b7978d2a743e7"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag.B0/ANTENNA/table.info",
+      "size": 20,
+      "sha256": "2e6837789cd3ba36bb60a9871db174b4d14842bd7953249d117ccc2cc6f0a271"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag.B0/FIELD/table.dat",
+      "size": 3459,
+      "sha256": "7c99fdac9ff825efde45ab6f262ece49bef113b4042ea90e721e1917a1b06a36"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag.B0/FIELD/table.f0",
+      "size": 4616,
+      "sha256": "cd7ac1157b23c4edcd82ca679b076e49d9398ae62763da33101e50fa692b807d"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag.B0/FIELD/table.f0i",
+      "size": 108,
+      "sha256": "fdb2602836dafa74fd22d1560c6786d817258d8c02b0187a8a93972c315aa928"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag.B0/FIELD/table.info",
+      "size": 20,
+      "sha256": "2e6837789cd3ba36bb60a9871db174b4d14842bd7953249d117ccc2cc6f0a271"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag.B0/HISTORY/table.dat",
+      "size": 2585,
+      "sha256": "6e6bc988cbd90ad39771815626174b8dda30da2857a7fd5f763b38f9f5cb5b50"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag.B0/HISTORY/table.f0",
+      "size": 3328,
+      "sha256": "2a2d01bfec5de3623c0eaf57635c219fe4fa93423eec2d2ec9d0ecd80856fd6a"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag.B0/HISTORY/table.info",
+      "size": 20,
+      "sha256": "2e6837789cd3ba36bb60a9871db174b4d14842bd7953249d117ccc2cc6f0a271"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag.B0/OBSERVATION/table.dat",
+      "size": 2873,
+      "sha256": "e909a697fbb84ed282e0b1b8244f9a270a5d2ecb6ae278dbccba14600cab799f"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag.B0/OBSERVATION/table.f0",
+      "size": 9740,
+      "sha256": "a71f3d4f90e5cf2a4ff4ad575d8fa9d4f858131b97125750c6801f83621d6047"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag.B0/OBSERVATION/table.info",
+      "size": 20,
+      "sha256": "2e6837789cd3ba36bb60a9871db174b4d14842bd7953249d117ccc2cc6f0a271"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag.B0/SPECTRAL_WINDOW/table.dat",
+      "size": 5119,
+      "sha256": "f446fb2410df5b280e6a1557067aff37acafa64086f84ed4a46eeb4f20206682"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag.B0/SPECTRAL_WINDOW/table.f0",
+      "size": 6408,
+      "sha256": "43c206f4ec9e18e7b2ffa677073adea50c735794aafa2ecbbc63a94bcee83427"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag.B0/SPECTRAL_WINDOW/table.f0i",
+      "size": 24624,
+      "sha256": "b3bc96887c11d6f4e92751170dd08742adc62b9e7fda7d24709be4574dcbba0a"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag.B0/SPECTRAL_WINDOW/table.info",
+      "size": 20,
+      "sha256": "2e6837789cd3ba36bb60a9871db174b4d14842bd7953249d117ccc2cc6f0a271"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag.B0/table.dat",
+      "size": 3715,
+      "sha256": "ac772c4af3a310c9f7c2f2e123764601f250eb28029cc53dd4981e4449f283a3"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag.B0/table.f0",
+      "size": 13312,
+      "sha256": "06e787ed627963208cc2ef3b74cfb24625845a4e0984ff9c7b62eb55d4c37cdf"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag.B0/table.f0i",
+      "size": 2905356,
+      "sha256": "cfc7893271615c9c335256e132b12c4e9eb7975f64acd4e83e806503675469b7"
+    },
+    {
+      "path": "/media/ubuntu/data/localization_processing/230325aaag/230325aaag.B0/table.info",
+      "size": 38,
+      "sha256": "9554c63f9e027a5015e199e61f5ee4c184c5ba5c25b8f1634ce91f676476608b"
+    },
+    {
+      "path": "active_antennas.py",
+      "size": 704,
+      "sha256": "1e4493131e6a7bea5574c9307c56dc4ca343e69c6b02b89f00c09cf040547bb0"
+    },
+    {
+      "path": "beam_check.py",
+      "size": 1432,
+      "sha256": "80f8440eb986ae3ff79f219eed7f0a061c7893c952d1822d87caca070bfed4b5"
+    },
+    {
+      "path": "bridge_candidates.py",
+      "size": 583,
+      "sha256": "78d2620d847bc7f50ce256405a992354decc495c100b9cf18a3954cc2184e7df"
+    },
+    {
+      "path": "bridge_compare.py",
+      "size": 1265,
+      "sha256": "25a5e48d0d62ff200a72875270a692ee7ca0ad1f399ea758e9070fb88273e2d6"
+    },
+    {
+      "path": "build_qualification_notebook.py",
+      "size": 2877,
+      "sha256": "e401ef3ee6d20ee01614b5e586568d47a5f76dc84f6d53c29543c1038497e80d"
+    },
+    {
+      "path": "calibrate_full.py",
+      "size": 181,
+      "sha256": "1887c4a97b22fe985fef2812bbce501147186ce95f93c413d7fd00eab7c17967"
+    },
+    {
+      "path": "candidates.py",
+      "size": 1231,
+      "sha256": "8727636620489f96d1cda44305d4ed375b7f6b40d3a66fa5f2713e31c0942e10"
+    },
+    {
+      "path": "check_extra_antenna.py",
+      "size": 388,
+      "sha256": "236910a066ed1cf33907039a210cbdaa0206743b601e644154bacd7fece4ca8f"
+    },
+    {
+      "path": "check_time.py",
+      "size": 249,
+      "sha256": "a4762627bd32bb089857933248b758e6b297201703afc191b5a0a46a838083df"
+    },
+    {
+      "path": "compare_transfer.py",
+      "size": 1373,
+      "sha256": "9fbb9f40366aab853aa4211ad57639fd635e3d7b2f18f4bb202600cef8eeceee"
+    },
+    {
+      "path": "evaluate_local.py",
+      "size": 1729,
+      "sha256": "738e962a16ab7fdf2d333e6c963e9ff49cc768f5ae20a5adbfd966656713a6df"
+    },
+    {
+      "path": "finish_images.py",
+      "size": 1378,
+      "sha256": "8981c2b4584bee39d7578dbec358ad6f2a45134d531633bd8abc0d908fdb9e50"
+    },
+    {
+      "path": "freeze_sample.py",
+      "size": 926,
+      "sha256": "22320f1058e2bfa2c739acde40c87d923140231d0a6be76690ccd672a7708a00"
+    },
+    {
+      "path": "image_field.py",
+      "size": 1184,
+      "sha256": "d5263b33e32096dd3a09b63d97a097f9bf8e00439e455674e2207ecd14beb874"
+    },
+    {
+      "path": "measure_catalog.py",
+      "size": 2613,
+      "sha256": "1c07d564323f7ab1f73d4ce6ebfd091632357096cc00f1308f46686724d93234"
+    },
+    {
+      "path": "nearby_source.py",
+      "size": 433,
+      "sha256": "5e2a2ab6b9c45cd9f069fb865cee69b123ddd2563197afe92ac9c59bd07e6495"
+    },
+    {
+      "path": "peak_reference_check.py",
+      "size": 991,
+      "sha256": "7c3b8c3ad5c1b40b26ccea43cbba31de4e6ec613d43a425f7805fe5d35438002"
+    },
+    {
+      "path": "provenance.py",
+      "size": 1245,
+      "sha256": "788e0c4506ab01c0b3783dc209590ee526b8deeb2e0dad083ec4f18a67c0f8e4"
+    },
+    {
+      "path": "rebuild_full.py",
+      "size": 363,
+      "sha256": "3501f600fa3cdc1afbcbaa7f9b6adbd9f8d0700d7766b7ca63b70aa1b3cb46d3"
+    },
+    {
+      "path": "rfc_audit.py",
+      "size": 1989,
+      "sha256": "077bba75b89633734beffb8316b04678992f714a3c7f0f45b3d6dcb77f079ec3"
+    },
+    {
+      "path": "rfc_noise.py",
+      "size": 2721,
+      "sha256": "f383d8d85f177f24b90abf510f7ee95db16b33303efbb2fb1d5d1b17520aed9b"
+    },
+    {
+      "path": "transfer_audit.py",
+      "size": 1161,
+      "sha256": "8c3edfc2bb98e99f5da7b0fda413c040fe1872c9ff813188582197cf4c3a24f1"
+    },
+    {
+      "path": "variance_sensitivity.py",
+      "size": 1693,
+      "sha256": "5c942d6352ab036da96f29b69629f00ae382ff1b13a0048741a966b3459cdf9a"
+    },
+    {
+      "path": "write_report.py",
+      "size": 7931,
+      "sha256": "2f0a7dc9b1273226c1121230600105bf3628683af9ea94d154df0514d2dbcda9"
+    },
+    {
+      "path": "bridge-field-dirty-measurements.csv",
+      "size": 2413,
+      "sha256": "a53775d3073ca7742d8c3de583382dc4e770ce1656b0c51689ac3eb75650ef02"
+    },
+    {
+      "path": "bridge-field-measurements.csv",
+      "size": 2508,
+      "sha256": "cd67b21263a67f4ed0452fd825090cd479d6b55b2182250f3843c74dc4800637"
+    },
+    {
+      "path": "bridge-voltage-dirty-measurements.csv",
+      "size": 2466,
+      "sha256": "df365e253ba41441ccf11e6106ea6535b69916be3a71011cec646b45ef4a1173"
+    },
+    {
+      "path": "bridge-voltage-measurements.csv",
+      "size": 2534,
+      "sha256": "e435941d92b15629c502dcabd922b64855ff3909ee9b15a24cba355e1fdd2082"
+    },
+    {
+      "path": "bridge_sample.csv",
+      "size": 1375,
+      "sha256": "9f6857c268a3092b9bfed2a2d37488ad7fcc932d2235725f9c6f97f74548e1db"
+    },
+    {
+      "path": "burstwide-measurements.csv",
+      "size": 2533,
+      "sha256": "1fa63fc4b92d5b6d839180f029b24b8ecc4ff0c379d53710a7ce9130a768aa04"
+    },
+    {
+      "path": "field-dirty-measurements.csv",
+      "size": 2649,
+      "sha256": "7927592ecf348e9dacf00a3cc0e5a6546741b4f79e1f5151e41c11c095f96534"
+    },
+    {
+      "path": "field-measurements.csv",
+      "size": 2771,
+      "sha256": "8513a3e13dab821d6e8443ab86dbb7bd82408ba8978b1bd48627f83f8f966080"
+    },
+    {
+      "path": "frozen_sample.csv",
+      "size": 1466,
+      "sha256": "0773c2bba5b7910624bf7938654eb096936c7e06303d65478c03ee38c7415071"
+    },
+    {
+      "path": "nvss_candidates.csv",
+      "size": 10120,
+      "sha256": "a41e7893181cbfba4c15a3cb7de99116b7633a1e810b29a39feff4866466983a"
+    },
+    {
+      "path": "voltage-dirty-measurements.csv",
+      "size": 2677,
+      "sha256": "cc9ab765fcf782cf0989a1cb0f2265a5be7881c8cbbe1b6151170ec84671f6ea"
+    },
+    {
+      "path": "voltage-measurements.csv",
+      "size": 2768,
+      "sha256": "ede5f5c02e3070ed1512b1b770397cf522659cdb1972e7d5018c1f616df02206"
+    },
+    {
+      "path": "active-antennas.json",
+      "size": 2582,
+      "sha256": "377243d91a9e4105e5955832551a1a1f937cbf332de1dad96f3ee08f687a0cb7"
+    },
+    {
+      "path": "bridge-comparison.json",
+      "size": 3002,
+      "sha256": "3cc9bf477fa0bb6160d455eb808dfce1cd066b563968501f6493b08c4d1ae5a6"
+    },
+    {
+      "path": "casa-partial-status.json",
+      "size": 208,
+      "sha256": "edce39bfd8fbd3650fb068ac42fec186eddc3b88eefd2f212267f01d7c2aa522"
+    },
+    {
+      "path": "extra-antenna.json",
+      "size": 65,
+      "sha256": "bdf291abf0bf3e7f4598722d106db00f9d5091d1db9200a91a6d0ad27754fdc2"
+    },
+    {
+      "path": "field-copy-hashes.json",
+      "size": 9556,
+      "sha256": "96705534bf19b1046274c8fc031c7a58250c4242469feed4322004b033982e1e"
+    },
+    {
+      "path": "image-processing-complete.json",
+      "size": 65,
+      "sha256": "df543e2500a4f9f2a1d04382c930c45f10fdea5246273dc0401aea5e89d3ab3e"
+    },
+    {
+      "path": "local-validation.json",
+      "size": 338,
+      "sha256": "487601587ca6bd072a6bfce1cca828d045797c3d0777cd0eec86a12afafde9b0"
+    },
+    {
+      "path": "peak-reference-check.json",
+      "size": 588,
+      "sha256": "5ff5aefb8e6306f42d016e8a12d1471a3b1c9471ffdad1c6f1047297817d4d66"
+    },
+    {
+      "path": "qualification-summary.json",
+      "size": 1462,
+      "sha256": "7735eaf4110788e2ac189b2f3037d38db7b677e8be69fe3fbd7df6c8202bbaee"
+    },
+    {
+      "path": "rfc-audit.json",
+      "size": 4644,
+      "sha256": "767048818bfbde3988ff44cc177d375ddd723cc19e023f9e2f726191c22aa279"
+    },
+    {
+      "path": "rfc-noise-invalid-disconnected-beam.json",
+      "size": 3252,
+      "sha256": "a4fbf684d7e87017430272c02e0bb98043632e97a3aa50facd9de459bf82ab38"
+    },
+    {
+      "path": "rfc-noise.json",
+      "size": 3797,
+      "sha256": "dc6134cd8224944190fabd5c38c4c407d2c24435ee9d58ae3752fd386f467dbe"
+    },
+    {
+      "path": "rfc-refit-invalid-disconnected-beam.json",
+      "size": 2878,
+      "sha256": "07eb48a7dd1e2c9028dc19cc25b5630da950382cd828a4d778c2ede11f187608"
+    },
+    {
+      "path": "rfc-refit.json",
+      "size": 2917,
+      "sha256": "e4046d38229db1568a3b8b5a1e654e18611664a14fcf1bbe07e38195a0c32222"
+    },
+    {
+      "path": "transfer-metadata.json",
+      "size": 179211,
+      "sha256": "320e941121a8f44fe400317c63860eefd7715f9e8429268c7328f617ac67925f"
+    },
+    {
+      "path": "transfer-validation.json",
+      "size": 3318,
+      "sha256": "ba9db9fb3c872bb0afdae6b9cb79e5b317b4f02041bccb378cbc2a4dc234631d"
+    },
+    {
+      "path": "variance-sensitivity.json",
+      "size": 141,
+      "sha256": "a45099e15694a4a865480f2cd40183885b295246d371c1faa8e47ebcd715225e"
+    },
+    {
+      "path": "wide-beam-check.json",
+      "size": 1042,
+      "sha256": "136d2ec897b8c79fd632dbe008d5e662334e82f223c94ab5551f6a5ded7e9064"
+    },
+    {
+      "path": "REPORT.md",
+      "size": 6851,
+      "sha256": "f82693a1822b77c6fefae3745dd30f53a4661fa66958829d5b66e74ec75547f3"
+    },
+    {
+      "path": "REPRODUCE.md",
+      "size": 2602,
+      "sha256": "776155a04dbd3f4970cdab3ae2918159d8cb061fee8c4f91fbdc4802bf4c3d03"
+    },
+    {
+      "path": "bridge-protocol.md",
+      "size": 829,
+      "sha256": "3c92b9477dee0fe43c683976a39b0bd35cb7c31e084536f4e399bb5356ad6923"
+    },
+    {
+      "path": "evidence-notes.md",
+      "size": 3979,
+      "sha256": "155d866715c65766fa8013600667a1b06dc3eb8fc0d33430b06ba9aab10ea7c2"
+    },
+    {
+      "path": "method-review-disposition.md",
+      "size": 1320,
+      "sha256": "401872bc616c72b9094e9dc78b5db6a3e7aa8102b0b169c701b791a73bf39ef1"
+    },
+    {
+      "path": "protocol-amendment.md",
+      "size": 1009,
+      "sha256": "f18646bd68374caa515556ff7584498bca8f9fc1e80326b47ba7f3797a246b6d"
+    },
+    {
+      "path": "protocol.md",
+      "size": 2214,
+      "sha256": "269da087054973187c5c51b8cb926bfef0c66c2909d7520ba74e927e448ada35"
+    },
+    {
+      "path": "result-review-disposition.md",
+      "size": 2113,
+      "sha256": "a843fa81f88308d1b7c7b608966d233c375b8da038e3f1a7a2a6bf627564a2cd"
+    },
+    {
+      "path": "field-wide-centralbeam-image.fits",
+      "size": 268441920,
+      "sha256": "0969ef05ee4b3b25faed5aac26e43389b9366c26e4624755d0a50e18bdd3b1df"
+    },
+    {
+      "path": "voltage-wide-centralbeam-image.fits",
+      "size": 268441920,
+      "sha256": "6aa43790975783aacb536b9499d5b01b14a9c6de03bb70970945f9f72ffbfffe"
+    },
+    {
+      "path": "field-wide-dirty.fits",
+      "size": 268441920,
+      "sha256": "610068d492a870539df52ee262f17f5dad5a94578267ceddfd0fdd3067235135"
+    },
+    {
+      "path": "voltage-wide-dirty.fits",
+      "size": 268441920,
+      "sha256": "29f7c0b7d1544a2066dcaf31b40382244b78b4b5b908c29358411d37666a97bd"
+    },
+    {
+      "path": "wsclean-smoke-dirty.fits",
+      "size": 270720,
+      "sha256": "607374daed31af192145569a42a68ba89ed806cdf9d1037cf0076fe137f40c9b"
+    },
+    {
+      "path": "field-wide-psf.fits",
+      "size": 268441920,
+      "sha256": "622f8631c881dbc11150831ccd1f5ef4ba128d3d7ba1af83033bb0c5ecf1b00f"
+    },
+    {
+      "path": "voltage-wide-psf.fits",
+      "size": 268441920,
+      "sha256": "072ac603ba2fe3b05c128e26225fe62f20ecd9ea1f60e5f762749a14f3ea44f4"
+    }
+  ]
+}

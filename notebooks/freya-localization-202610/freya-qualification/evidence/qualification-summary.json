@@ -1,0 +1,49 @@
+{
+  "status": "not manuscript-quotable",
+  "scientific_phase": "exploration",
+  "manuscript_changed": false,
+  "new_total_uncertainty_accepted": false,
+  "sample_counts": [
+    {
+      "image": "field",
+      "input_fits": "field-wide-centralbeam-image.fits",
+      "eligible": 1,
+      "calibration": 1,
+      "validation": 0,
+      "largest_background_snr": 14.610764727848595
+    },
+    {
+      "image": "field-dirty",
+      "input_fits": "field-wide-dirty.fits",
+      "eligible": 0,
+      "calibration": 0,
+      "validation": 0,
+      "largest_background_snr": 5.2288695358629305
+    },
+    {
+      "image": "voltage",
+      "input_fits": "voltage-wide-centralbeam-image.fits",
+      "eligible": 0,
+      "calibration": 0,
+      "validation": 0,
+      "largest_background_snr": 4.274615324354619
+    },
+    {
+      "image": "voltage-dirty",
+      "input_fits": "voltage-wide-dirty.fits",
+      "eligible": 0,
+      "calibration": 0,
+      "validation": 0,
+      "largest_background_snr": 3.964221047688013
+    },
+    {
+      "image": "burstwide",
+      "input_fits": "../230325aaag/images/frb-image.fits",
+      "eligible": 0,
+      "calibration": 0,
+      "validation": 0,
+      "largest_background_snr": 2.9184769088786653
+    }
+  ],
+  "reason": "The frozen local-reference and transfer tests do not establish predictive astrometric uncertainty. Background scales, finite-sample scatter, imaging sensitivity and calibration transfer remain unresolved."
+}

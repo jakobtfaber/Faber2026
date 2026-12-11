@@ -1,0 +1,4821 @@
+{
+  "calibration": [
+    {
+      "error_arcsec": [
+        -0.07833310456340063,
+        0.017129924393939563
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5278.125941619406,
+        9547.026702719642
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.09020640183524695,
+        -0.0013179351708000834
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5773.831626001712,
+        9796.456395175383
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.2550650733799668,
+        -0.1848426340192246
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5198.498680864501,
+        9771.15914010828
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.04165389798581477,
+        -0.06634706579100018
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5272.566587048792,
+        9926.481735450401
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.16026284769481758,
+        0.07268914257349707
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5228.722942521119,
+        9496.72962153325
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.26054745838746896,
+        -0.08019352477266493
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5716.999563875373,
+        9740.124425201671
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.3852891731653061,
+        -0.09299149947022839
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5437.7355244197715,
+        9529.98057135648
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.03152160006271493,
+        0.01160355397476752
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5124.811996411816,
+        9582.48563650024
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.2921263412951366,
+        -0.10315273036318172
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5562.940795732915,
+        9866.035853739035
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.23911178341199746,
+        -0.033351063934534915
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5710.895887516785,
+        9349.15853109583
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.06990102114892201,
+        -0.01750753838581226
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5715.391071634223,
+        9633.775644327387
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.17842171793987024,
+        -0.05899817740014908
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5617.175657952037,
+        9865.813983662487
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.3131991587934254,
+        -0.1688202355090047
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5632.137395294266,
+        9683.448526779956
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.11313751930072005,
+        -0.18096663010189107
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5484.954180259575,
+        9793.69474282547
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.0996709762984462,
+        -0.07401094998438305
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5269.263911501679,
+        9309.908681457762
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.2751757505647619,
+        0.03388789735760033
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5679.936149545063,
+        9403.364321969302
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.25185595160879704,
+        -0.051971188163782524
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5548.3610685534595,
+        9438.74233621253
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.06051920372331737,
+        -0.05242421177768087
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5166.233094846799,
+        9840.158528068245
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.02909858021120946,
+        -0.032032111626164345
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5151.826770088298,
+        9785.870676055123
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.002404913000021618,
+        0.12548202856336318
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5782.087224921427,
+        9622.7751359468
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.18088448861570136,
+        -0.23000225868345903
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5614.423796302399,
+        9534.264402209868
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.39750225275564516,
+        0.09248057120704355
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5396.182194463968,
+        9389.339450829524
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.3511349333261727,
+        -0.034276667264607125
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5357.152257488236,
+        9406.971540969103
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.04331795260143748,
+        0.05047004727253167
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5776.96894543149,
+        9474.600883098314
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.5038906928116584,
+        0.15523210194444265
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5550.897870208766,
+        9521.134524317768
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.3008477974862731,
+        -0.09254939568397896
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5717.366929077928,
+        9823.395437187095
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.02559745072765758,
+        -0.02554062386907944
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5561.347877842296,
+        9924.088037422609
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.13585760076390152,
+        -0.04224151472832783
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5298.437598466565,
+        9852.391843140504
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.3802334839071753,
+        -0.07211657064165342
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5716.4850226747785,
+        9455.354859784793
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.03905354300311898,
+        0.15882570187988698
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5238.316438020953,
+        9695.39821426848
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.07367769907401672,
+        0.06491227897116364
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5103.449303731195,
+        9597.30032819481
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.14777278735652496,
+        -0.07543483126616671
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5613.30464827759,
+        9719.928039238059
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.11575121081521547,
+        -0.06918094531353286
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5633.3817528083755,
+        9903.846540882425
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.20267221527776744,
+        0.10174455207653242
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5306.195716432708,
+        9811.516962420214
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.1751464755112412,
+        0.12970710117241357
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5166.9900996670385,
+        9797.557596626322
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.35262800980143977,
+        0.00799046100363136
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5574.696269979043,
+        9481.268243296037
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.09206710489399458,
+        0.1771935775145142
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5155.957007618138,
+        9654.99060602558
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.09528678981179735,
+        0.06697782593130233
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5337.191289926067,
+        9275.405794935346
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.110715630557574,
+        -0.12434021848075953
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5312.007164803408,
+        9741.777741436197
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.11626647844400768,
+        0.0033267617090267944
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5722.632059871479,
+        9480.265068886905
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.041174861293685534,
+        -0.19883950637690737
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5263.88903690061,
+        9744.456486531206
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.09514287865247507,
+        -0.028842384750427094
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5635.698539565463,
+        9779.980729466353
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.8539286343657105,
+        0.007345793868901212
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5505.404973885398,
+        9538.989825370265
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.3654671396921416,
+        -0.15184692816806797
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5080.56325982854,
+        9499.022556194599
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.013343839339995722,
+        -0.056198116393672295
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5334.43819825725,
+        9934.714422009125
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.18833209783626223,
+        0.1045542713958051
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5079.462232085667,
+        9773.449368111122
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.056531674118152,
+        0.054342498061190264
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5581.215962160675,
+        9492.405765909805
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.7864641024105679,
+        0.24381420463806708
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5382.914148191348,
+        9736.310606027466
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.1009997128924778,
+        -0.13031502664124134
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5419.015483008921,
+        9743.709316940969
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.33462912588405747,
+        -0.14064109963519322
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5621.574391984738,
+        9511.813605715111
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.03184430261052925,
+        0.13459210574284922
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5724.1362956276425,
+        9697.013824353546
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.00790674934383731,
+        -0.06672799216391258
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5746.362650693863,
+        9449.759864790527
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.09370903506872508,
+        0.10766277719216423
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5324.034249876635,
+        9332.360150614832
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.417377840385047,
+        -0.011471813940622813
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5507.235863169955,
+        9869.787628595988
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.33901631912785596,
+        0.03965091766283543
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5247.515505191612,
+        9922.941901832775
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.014861922302102959,
+        -0.007258704517285437
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5582.814358559269,
+        9660.335772938799
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.002694410694711886,
+        0.2768220500049028
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5209.370439813414,
+        9683.69537478324
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.1177282240091464,
+        -0.00749652854327574
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5081.283680196043,
+        9684.293606189609
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.02826748898733488,
+        -0.02904102947488479
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5656.894410002369,
+        9377.613430213012
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.5652674787150586,
+        0.0803497753341736
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5431.245984598846,
+        9864.887777247848
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.6472768162906898,
+        0.1874358538667972
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5529.0538121923155,
+        9405.850834602079
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.01519256114472302,
+        -0.046938645723744676
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5809.76597249261,
+        9637.856948680213
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.07126508782425967,
+        -0.1408232035682468
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5162.280701488203,
+        9460.586265330465
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.17771362412007125,
+        -0.07868058925110549
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5748.653635614717,
+        9619.9517863399
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.052065404530874874,
+        0.03775077693358925
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5697.463038621015,
+        9856.113845755632
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.2804558103576759,
+        -0.042511332575975475
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5359.000216895469,
+        9508.754772089187
+      ]
+    },
+    {
+      "error_arcsec": [
+        1.4681654785550038,
+        0.1610045808859799
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5475.276607734408,
+        9947.660908540534
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.0029241591867715383,
+        0.09354402686583076
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5153.027447498474,
+        9501.687562912273
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.27906736929172304,
+        -0.20545430608880635
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5584.95332732167,
+        9526.47501574994
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.10942787152051726,
+        -0.031575735956987226
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5302.277702110505,
+        9940.791036300852
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.02897406915047376,
+        -0.1262372020336737
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5164.4212759458505,
+        9535.402592454251
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.2693081787925101,
+        0.06140729638941601
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5188.398647087732,
+        9785.968587257155
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.5216408414022957,
+        -0.17253068889113518
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5440.696199007566,
+        9836.830427568593
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.21206041179515744,
+        -0.05672794534986273
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5434.806572955331,
+        9914.713105567282
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.343393095445427,
+        0.019043925081026678
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5793.39623563277,
+        9797.336025412069
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.1268804833638268,
+        -0.024407378120772306
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5717.958790252927,
+        9776.138004466948
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.05254386789968144,
+        -0.12157486871224289
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5099.778202199209,
+        9698.272626660068
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.004122107138346962,
+        0.02262113663597392
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5773.196796216962,
+        9555.440905011857
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.5777363312747136,
+        -0.15433654563886257
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5605.744061766372,
+        9597.493363725762
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.026055828648838854,
+        -0.03679232092904573
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5252.333234953415,
+        9807.737359847972
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.0661950361792304,
+        -0.07409554785103353
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5824.899299627208,
+        9742.847650341828
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.1292265369726755,
+        0.07825383614358736
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5294.9166311820945,
+        9722.652725868169
+      ]
+    },
+    {
+      "error_arcsec": [
+        -1.154392384667929,
+        -0.055560161762347376
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5449.384674388098,
+        9414.830072152738
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.38898825945437876,
+        0.01881762611806901
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5721.298733664575,
+        9403.004443784357
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.7935437979053283,
+        0.1405110308654892
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5480.124530507632,
+        9451.289102871164
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.8862679098834377,
+        -0.08932208357527074
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5457.7214423401665,
+        9336.590242286144
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.2848180321740337,
+        0.008943446588978264
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5607.614504388764,
+        9926.420788896998
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.066247929668694,
+        -0.07156981938016363
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5194.42312144907,
+        9700.06378564632
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.32186550106069195,
+        0.07273897029195323
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5618.003728586491,
+        9496.177833794281
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.1583572166596722,
+        0.08796216265145922
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5340.219807616,
+        9332.327125013662
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.012482022625643444,
+        -0.1938703999994837
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5123.1448118741955,
+        9639.043849709393
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.16932317762836543,
+        -0.17025316835680118
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5224.666349506958,
+        9589.445728437886
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.5823487939679071,
+        -0.14417435880857046
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5498.6393656744085,
+        9860.332673199235
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.32152538985557916,
+        -0.10191368486920072
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5239.2372125598695,
+        9869.297313352301
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.07881553776293569,
+        -0.009364127144865246
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5579.236111414,
+        9748.884904852346
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.8514111319847801,
+        -0.14311326322313447
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5439.960602080737,
+        9883.144678298047
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.22632343966173832,
+        0.007240244122458793
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5839.365438637881,
+        9617.405080793893
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.0137618050787288,
+        -0.09168532816359519
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5492.837553044593,
+        9775.001890241909
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.006529638984511159,
+        -0.05631579142343241
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5732.521672968438,
+        9867.016877609612
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.018224464773801366,
+        0.1645165834607992
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5110.131518749417,
+        9678.091788846048
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.1737527682950086,
+        -0.043687711195228685
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5161.486626804447,
+        9906.555949571522
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.38561815359756535,
+        0.12048167377052865
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5525.780276550473,
+        9500.67915146617
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.03883038760404903,
+        -0.08195206648232602
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5134.284465340566,
+        9683.185809644774
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.060547006550214034,
+        0.02463854571399196
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5288.38789269932,
+        9493.69845347691
+      ]
+    },
+    {
+      "error_arcsec": [
+        2.615808826156988,
+        0.4906529238041248
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5465.083135799405,
+        9791.273843325287
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.13369167520794933,
+        0.009080986229729103
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5541.404427975873,
+        9286.044677987995
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.020269985854926002,
+        0.049141326330645746
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5643.588178450947,
+        9817.952237981099
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.15440712804525045,
+        -0.017692939906509518
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5722.351150688237,
+        9717.49155483053
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.2949207320799716,
+        0.11122716892988514
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5425.1617207591635,
+        9340.153338805056
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.02674485007147939,
+        -0.08643501107715663
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5591.925358737079,
+        9714.130917052204
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.23499165318430718,
+        0.032000331541598266
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5617.7307412755945,
+        9379.02772075195
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.12797873720040054,
+        0.04781881031380455
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5163.577422383141,
+        9817.742124243829
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.13532121476091313,
+        0.08253516390392703
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5661.068645168246,
+        9617.60315496485
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.0024598326421053952,
+        0.05947029744474929
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5122.9372021287145,
+        9597.305104448998
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.2271503184112593,
+        -0.07988468645784103
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5281.971100155824,
+        9758.596565071022
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.24225815538852677,
+        -0.030935412286963383
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5805.422069396617,
+        9672.706252446767
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.11940942796365006,
+        0.0330890498780426
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5135.192458661704,
+        9799.03390517628
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.13337830070207213,
+        0.10773197030174833
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5251.86723224855,
+        9681.191182505654
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.09585690338744411,
+        0.04653815451220917
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5361.595624075444,
+        9840.591900266449
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.14528964339335199,
+        -0.06734737065239267
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5634.228838850162,
+        9546.002812302087
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.2866686208554824,
+        0.15823689784855416
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5411.088120273967,
+        9394.746463183585
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.07790579044235675,
+        -0.015392094262986591
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5276.861841733664,
+        9873.898657368001
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.0915018832867024,
+        -0.006447967567095224
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5653.220127121931,
+        9597.143555345043
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.04331806337836637,
+        -0.009637957048510282
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5732.476858549069,
+        9376.066292930022
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.03682409099057207,
+        0.05400345229596809
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5667.385458843624,
+        9804.762012316663
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.0675587920050561,
+        0.10773800436994001
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5370.922058362924,
+        9762.07089444224
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.1617320855279915,
+        0.02939634246818634
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5638.532709690788,
+        9463.880484285812
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.016508832563533176,
+        -0.049416535409311756
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5190.55845198857,
+        9718.829570019745
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.06014340883521091,
+        -0.11623069629929761
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5406.66151353232,
+        9311.906586535413
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.20671409462605253,
+        -0.06249124336332165
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5071.568082782736,
+        9566.316053751876
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.08253047646986304,
+        -0.00040796188793237463
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5215.5454452299755,
+        9413.863219011548
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.4623364399915132,
+        -0.1273871410529933
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5451.187383635256,
+        9862.770717189114
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.2829842641036331,
+        -0.13616564194140435
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5725.421203366593,
+        9595.857369866797
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.05821256809780238,
+        0.09199619091801273
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5338.814892366526,
+        9378.651784863809
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.0714429987913655,
+        -0.06714047701815196
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5714.539044318573,
+        9658.797913664268
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.0043897599533216786,
+        0.12628523226292385
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5176.017811062502,
+        9680.138943019574
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.0586404516268477,
+        0.13666783436079008
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5217.801243076404,
+        9838.900248226322
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.29890732131903563,
+        0.09691397148229024
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5595.419731691762,
+        9809.639381640016
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.16753740662393773,
+        -0.056721110892540984
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5457.4352073319415,
+        9431.927642626073
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.0954117897977719,
+        0.11279866270090151
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5316.437834820525,
+        9366.632075872645
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.012720081067419325,
+        -0.045066992403469446
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5664.816567596119,
+        9888.83233536884
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.06942020424167752,
+        0.1344097706229092
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5691.969882951021,
+        9521.759757693728
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.05421655217200255,
+        0.14109537140179865
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5607.576215202047,
+        9824.793028378392
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.07707453648128505,
+        -0.19388921719911228
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5160.032655650221,
+        9552.61725191232
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.1668654812373988,
+        0.009093093651051695
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5734.651229796941,
+        9704.731235069808
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.0912166582434938,
+        -0.1153789641467737
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5271.216645726822,
+        9726.49929959323
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.22951736260637237,
+        0.1901682470979217
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5414.973410052429,
+        9497.254248850282
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.01890756446935179,
+        -0.007004079899462335
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5315.738024456034,
+        9859.431873585892
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.19043906799961674,
+        -0.13988737270023513
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5671.252972119011,
+        9661.986154291724
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.45892232105163605,
+        0.008683210121597432
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5446.980672367735,
+        9361.715441174261
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.1053722563771989,
+        -0.10823550732861444
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5122.3937625111,
+        9831.610465950449
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.4957961327290748,
+        0.00849672441214814
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5390.728464140963,
+        9474.002470086472
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.6467381557289809,
+        0.17824905440329447
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5402.629280746993,
+        9915.667635679292
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.12071059155385974,
+        -0.2101628993211254
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5789.11253382374,
+        9657.099642179204
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.09994756718993011,
+        0.0030215157276656467
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5582.4189858200725,
+        9267.408342304061
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.12327052969343896,
+        -0.020580821243851084
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5675.515511610843,
+        9594.330895995647
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.006897380968539667,
+        -0.01627761850497348
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5343.704377857264,
+        9475.47279170374
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.03961754805535595,
+        0.41666305740866977
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5523.249588245363,
+        9466.765156450821
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.5518092229457072,
+        -0.19094287391823617
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5358.744005740766,
+        9578.368336784139
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.1499856762195705,
+        0.0856494363194512
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5163.069537814528,
+        9683.333291142937
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.2605876261435253,
+        -0.07024586152246863
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5568.2066429620445,
+        9396.408851035696
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.5279795336458724,
+        -0.18103787786761052
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5526.160660798726,
+        9868.484233474728
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.028966616125495687,
+        -0.07152813488801951
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5275.409117575525,
+        9788.20769107742
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.15553742904901688,
+        -0.01966028278553693
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5161.997302167494,
+        9481.619300592414
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.3623415378462711,
+        -0.008467232472053223
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5408.22200357967,
+        9266.2370688282
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.1726254957503096,
+        -0.026791511075755912
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5485.624273022793,
+        9297.094325631082
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.09997729641743427,
+        -0.014036557714720259
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5329.7850964732215,
+        9486.039948991818
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.0331993866048193,
+        -0.03650780667838701
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5716.8603516224175,
+        9501.414072876523
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.10209716834367095,
+        0.14867412196027968
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5123.600424242371,
+        9673.735889526755
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.11128943016199933,
+        0.049391804320658435
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5147.0515598986685,
+        9448.206206938426
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.11533982201034934,
+        0.1452251209321463
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5265.835883164517,
+        9413.670486916388
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.33298510656537655,
+        0.005304673278649675
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5486.530337778832,
+        9255.73109687549
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.4192547162470469,
+        -0.014209041028367743
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5316.551506203157,
+        9298.499976418061
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.007409797862811392,
+        -0.013381283634955148
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5373.102354842506,
+        9713.328951578773
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.1187328843437807,
+        0.014898966554209804
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5565.36253217046,
+        9751.378628365124
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.4184391222733815,
+        0.012339886830205747
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5495.537854997203,
+        9312.380153771697
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.03224726312408547,
+        -0.08725883331275078
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5313.541255589712,
+        9446.36112445257
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.07412053383951521,
+        -0.12364552763797694
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5788.5331951493245,
+        9768.004633606644
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.2103691555411597,
+        -0.23880188072841946
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5220.163938192201,
+        9709.513066737552
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.1260694994019683,
+        0.018328618587609907
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5146.6896969434165,
+        9478.668303555442
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.13762041553223814,
+        -0.0007213705033502363
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5769.6911278735815,
+        9669.945399217504
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.012666194634228597,
+        -0.02612132701618842
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5621.709091220826,
+        9814.618619373638
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.10404181281585774,
+        0.06987557330728261
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5655.313139980645,
+        9836.641250123625
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.06741719565295191,
+        -0.003544130086638796
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5184.1538673318455,
+        9838.193919231464
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.35809973254750826,
+        0.12607289676577862
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5687.486892769683,
+        9751.059112766905
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.07454025042016713,
+        -0.15811430442684576
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5745.835586694483,
+        9636.289866086327
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.030530190818377764,
+        0.16015469699194795
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5768.388571844537,
+        9840.418391688841
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.061314205196708785,
+        -0.12163933245787674
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5318.60609339416,
+        9805.928278399133
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.11226115559562606,
+        -0.04401317527188343
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5158.472668128367,
+        9881.242000486747
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.021178560692428038,
+        -0.11941205450973529
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5067.763235879499,
+        9629.226236797704
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.01994840101859943,
+        -0.04567655788969638
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5245.56177424295,
+        9949.26076513816
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.36110567907069846,
+        0.054646597233766595
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5411.194948688284,
+        9946.238692977504
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.17605551215335982,
+        -0.05099022572482429
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5329.0167887520665,
+        9408.394507339683
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.058912435690262124,
+        0.0266844163125381
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5246.9915480689015,
+        9756.479433293798
+      ]
+    },
+    {
+      "error_arcsec": [
+        -1.0830379612202208,
+        -0.04089746829770371
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5516.117490680081,
+        9832.32128460663
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.3297243546607087,
+        -0.03231406763837613
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5497.059801711052,
+        9751.077692726265
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.2938879753382905,
+        0.0315515791429261
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5200.532684639177,
+        9893.346360152145
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.1756953051451533,
+        0.09465472084918578
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5428.554478845182,
+        9927.17710502727
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.009313207600509146,
+        -0.015642629938083432
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5479.893228807435,
+        9425.999360342688
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.8288172467479853,
+        0.10628515809981649
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5535.788299758027,
+        9722.006938716193
+      ]
+    }
+  ],
+  "validation": [
+    {
+      "error_arcsec": [
+        0.16201618050661296,
+        -0.08306005806032368
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5658.623896871093,
+        9651.396925426463
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.6657249963330271,
+        0.17199906916688676
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5397.534882970562,
+        9841.244271584923
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.032773670409016235,
+        -0.030190483437987532
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5305.797288666293,
+        9473.856787653489
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.18294621153798243,
+        0.005946439041427185
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5731.580268328385,
+        9523.624223798794
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.16937937479903797,
+        0.021905884655992164
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5648.7321057219515,
+        9432.244280205407
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.17795298688755554,
+        -0.07064466711126739
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5489.11536293041,
+        9887.225334826775
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.06710651526836671,
+        -0.08913342773646785
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5225.835160924165,
+        9455.832359070235
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.7346835563050929,
+        0.07543643623512562
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5420.312656432065,
+        9257.955406068453
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.2716131077580025,
+        0.1115717369713397
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5302.662190406113,
+        9898.686082255652
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.20919537342162942,
+        -0.017445446403976616
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5532.694880024851,
+        9348.788800645234
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.1754372233152803,
+        0.03512142355234803
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5241.622993050006,
+        9445.212370536248
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.4372924689008336,
+        -0.12961827992862376
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5450.270958114851,
+        9747.87385713288
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.09352325235293822,
+        -0.08259274180465326
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5745.841265570746,
+        9564.579344676862
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.05422465579886085,
+        -0.05492527101278043
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5525.44040914761,
+        9777.589790615028
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.0646991800383349,
+        -0.13018565186729655
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5702.2569447446485,
+        9366.914301645998
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.1679969602168415,
+        -0.03191526997297521
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5764.851979097713,
+        9683.35514982253
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.04779577993183401,
+        -0.10687854525573968
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5519.338404420575,
+        9344.694657652872
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.052901038377124475,
+        0.06339703574853842
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5408.815745300292,
+        9438.848655066527
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.04166413483779311,
+        -0.10644701159133534
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5133.989942924774,
+        9451.002200615356
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.129879317048476,
+        -0.038922744762154654
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5120.147391911196,
+        9782.03244904762
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.05611389785754578,
+        -0.013078837773224461
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5258.867889339629,
+        9954.749337709509
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.3983228840380935,
+        -0.0054628849841693375
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5598.764552504445,
+        9949.039124540343
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.11251963068118824,
+        0.05296302496245221
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5170.488051582007,
+        9888.44327553242
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.28341557298906284,
+        -0.07756666034593955
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5424.289579987554,
+        9789.944895017994
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.5245242032426792,
+        -0.007457575344831006
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5291.857646149691,
+        9917.913319098094
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.11482799903024955,
+        0.03180051914646147
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5213.187086560032,
+        9944.525078422947
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.18339043509754865,
+        0.0030242968632013243
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5361.681795915913,
+        9471.09351805281
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.0056587707288352765,
+        0.11233271642590456
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5553.6739498027755,
+        9354.441485170688
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.1415838007698552,
+        -0.009168722563417072
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5232.245026224979,
+        9339.198159784079
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.03542343452494991,
+        -0.016392639070513092
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5531.586170312473,
+        9538.078543169786
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.08969610335588359,
+        0.04707548358273838
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5684.04038083689,
+        9786.143436641596
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.03956699347964955,
+        -0.08797177924046636
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5189.708320228171,
+        9362.510484762131
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.008717445606105899,
+        0.007220184346271695
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5282.119955602193,
+        9427.404892326067
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.07949458625032664,
+        -0.15663884900438552
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5095.816214821171,
+        9716.767152801682
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.10025702909018497,
+        0.00041949698116225674
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5661.659023832703,
+        9705.555834967829
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.12876636837754077,
+        0.009988489691025577
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5217.661206402264,
+        9370.995623712384
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.09792345579470638,
+        0.01841884947486231
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5436.675455174212,
+        9778.802973944337
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.053889855989812094,
+        0.008307031547130247
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5274.761028490554,
+        9439.168600168465
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.3028113583626399,
+        -0.1725954934001254
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5370.617492208229,
+        9927.318033839845
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.023813636587446535,
+        0.05082703578967275
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5154.33893949925,
+        9762.123945229727
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.05669404993956415,
+        -0.018947971760146932
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5754.852598576417,
+        9437.753356990179
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.027147435624839303,
+        0.14335195065903752
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5459.528666523636,
+        9809.44913944496
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.6910583714500722,
+        0.046363363463145894
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5384.011495046552,
+        9415.67487300789
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.13513348995570437,
+        -0.05002618640411518
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5175.475821407767,
+        9913.210221171996
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.04315121901266716,
+        -0.09635482467175702
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5131.275435743728,
+        9554.132754660506
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.07818902914136046,
+        -0.01073196553540074
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5160.799056761123,
+        9376.030768988352
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.3764275998164133,
+        0.12599478703984504
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5626.06485588267,
+        9705.336596686688
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.03147869329002938,
+        0.08999198307951649
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5337.293626803538,
+        9290.478069613046
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.006389277272696856,
+        -0.05975564654902858
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5150.5442264825315,
+        9726.358857313595
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.16761752509151928,
+        -0.10283519274149855
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5303.418952490048,
+        9430.297812943147
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.1264961461742518,
+        -0.10675881156234533
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5162.223770096081,
+        9431.06301280892
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.11026215303893903,
+        -0.009628088719872332
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5663.657784546506,
+        9504.080091006379
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.14380503973255634,
+        -0.02813162127226178
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5283.780344195033,
+        9686.474484511056
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.2148723698855061,
+        0.10170570562640835
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5305.085499149684,
+        9407.811549803737
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.4856661283490021,
+        -0.28860192819477326
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5605.595277562998,
+        9656.67744800464
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.1110519626466806,
+        0.005024664063602864
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5192.547689873614,
+        9417.854043417681
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.09243783631508502,
+        0.05815876594803926
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5294.249221646613,
+        9822.131897158884
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.18648880021564423,
+        -0.01900555245467239
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5665.941578820596,
+        9869.743982641652
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.11042235864691073,
+        0.03808784065855613
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5616.5930144689755,
+        9852.430116674834
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.06333979004299435,
+        0.046132332010388834
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5244.0494995297995,
+        9557.018750912936
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.21338624613558665,
+        -0.21903754388661684
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5822.754855117337,
+        9784.617581924755
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.03693564936760547,
+        0.15982577644749305
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5377.413362232943,
+        9903.695036569103
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.15315261363796334,
+        -0.4739203493722883
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5320.610454631126,
+        9648.907341039303
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.34545453108008223,
+        0.005412245861686172
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5510.4920810354815,
+        9427.173800802475
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.034166158587682745,
+        -0.05703626268982981
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5272.2851923183625,
+        9773.385573399464
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.06326253173954244,
+        -0.04676413144400535
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5580.177427894446,
+        9923.994922522317
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.20051666438285368,
+        -0.005184040176552519
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5225.587082503398,
+        9400.697041287858
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.13856346017306703,
+        0.013237256975587098
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5115.342717853513,
+        9810.877073462569
+      ]
+    },
+    {
+      "error_arcsec": [
+        -1.4905018363026612,
+        -0.32632612255235977
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5445.643447728313,
+        9895.600972584532
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.4263426471639184,
+        0.09718444420105794
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5534.357971917748,
+        9308.797231931965
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.22098052396609855,
+        -0.1605439890073614
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5090.744039196873,
+        9543.680539785837
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.013398859479417867,
+        -0.008095794230633283
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5149.548480354298,
+        9402.846689419148
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.20742374726448884,
+        -0.3431524726416009
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5387.827058884041,
+        9558.384186785208
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.163302410821471,
+        0.07420984602482171
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5822.2450541319,
+        9511.37037637246
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.21090935716829465,
+        -0.049970195255402874
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5519.261146652375,
+        9328.291061081134
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.13406548188409736,
+        0.0667650856996684
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5476.602575739075,
+        9385.259760121087
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.2008208233033822,
+        -0.14230793163325856
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5715.493885694049,
+        9615.142629037166
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.08667967590949219,
+        0.015074948517445778
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5061.070612673292,
+        9591.826392728046
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.18286005956362436,
+        0.05947308350378361
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5545.094846978237,
+        9935.439770309491
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.049344660767714134,
+        -0.022119546818472727
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5246.4270581626615,
+        9521.369920483017
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.18741546482991422,
+        0.17207036469054307
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5703.777633999665,
+        9532.155529210186
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.12384510836891692,
+        0.08833198787457248
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5680.357169087022,
+        9816.63060127099
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.08530961824048881,
+        -0.10106765639520937
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5759.849417032573,
+        9553.891509588846
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.16394734473610975,
+        -0.02940062795010859
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5485.41006370944,
+        9505.547710924911
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.4991977092271102,
+        0.0774082996416108
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5538.142156157975,
+        9739.41359852703
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.15076012725953297,
+        0.05314701879763634
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5306.566731850276,
+        9782.02279162882
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.006265825929202075,
+        0.002034866808070226
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5092.46730405172,
+        9491.210233924305
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.030843050240291908,
+        -0.36824733070632465
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5211.281546350623,
+        9649.144617663458
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.12441687618625781,
+        0.040099972192574586
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5212.73817236418,
+        9434.19597275302
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.2412656810325602,
+        0.0009319979701148013
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5374.404605896305,
+        9262.27291563375
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.08182605635865443,
+        -0.15492484111858515
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5112.1492209882,
+        9480.706166677763
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.7977917730971914,
+        0.11720186674674704
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5531.926988111788,
+        9486.112537643416
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.05944332862596013,
+        0.0787224640307473
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5211.942675495146,
+        9508.778235163169
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.124152007858983,
+        -0.015271482068583688
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5402.247389082941,
+        9531.232530490595
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.003140180060053893,
+        -0.026376678537061746
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5692.372727136375,
+        9893.238242181144
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.14775761400389498,
+        -0.1423829509592415
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5622.484550531263,
+        9660.874557650952
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.020367945980973166,
+        -0.024921024991059935
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5757.409682114175,
+        9859.78851418718
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.22646539727232498,
+        -0.09627382437121781
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5702.379747435547,
+        9815.054216024535
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.29932926427880213,
+        -0.05066141795138847
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5496.5911659994445,
+        9846.990903038775
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.01642685047031097,
+        0.06338800002932166
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5213.507378887074,
+        9666.656118464289
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.04320250230499131,
+        0.010510308653067322
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5740.141369852177,
+        9386.425553264162
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.06848756206038976,
+        0.024856029599172217
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5342.309625932332,
+        9305.57752814257
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.060015713052655274,
+        0.07778510722165517
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5569.938797367393,
+        9525.961651962762
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.00013126013704612552,
+        -0.016167782051459145
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5270.550810782056,
+        9380.300697285646
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.07352992321622905,
+        0.13721676119038204
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5787.391996580808,
+        9634.099373139046
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.1605887699335883,
+        -0.044352749878110255
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5639.290375663363,
+        9346.335617667877
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.1468968136828634,
+        -0.04583184594156955
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5357.87296557638,
+        9302.021501896217
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.07375707961220107,
+        -0.06641045501167932
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5370.359899464863,
+        9883.139507302158
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.023691579620990694,
+        0.05144092597406116
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5169.674633303658,
+        9757.981498138322
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.21303051855195465,
+        -0.1586927733246189
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5219.271253594938,
+        9768.47841029573
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.15051044679615108,
+        -0.005050530098844262
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5610.491171042173,
+        9364.494133457067
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.6696395687773623,
+        0.012532991473686
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5403.639457689359,
+        9863.205162297623
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.37934566852796225,
+        0.05320736697930124
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5538.255112475336,
+        9507.92763074657
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.8121969836619665,
+        0.03313681518871556
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5534.489172858308,
+        9571.93545835991
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.020492348225237506,
+        -0.016290513834929535
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5573.768925758099,
+        9846.47943206384
+      ]
+    },
+    {
+      "error_arcsec": [
+        -1.2016384724251807,
+        -0.20136534888974697
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5429.308726169602,
+        9304.41857322604
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.3234285982565322,
+        -0.07049169557695761
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5593.043937809529,
+        9510.284009820061
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.20212675960379525,
+        0.037137805233598435
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5468.0175687547135,
+        9755.720129561805
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.07758966720748474,
+        0.09735112316780062
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5631.739686514766,
+        9640.258937469916
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.19378967215159107,
+        0.01631656481052011
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5743.694044161871,
+        9817.805970235779
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.08862859420355532,
+        -0.07661381746190338
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5162.995702523175,
+        9776.02834049258
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.29123009224843655,
+        0.12326045076715517
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5777.742563245827,
+        9692.223424644762
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.03439028172473301,
+        -0.037867760234689456
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5776.3428298578565,
+        9811.42337474571
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.3368261686913703,
+        0.0884487748196767
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5109.984459251387,
+        9455.517652492317
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.10831195689840287,
+        -0.08645180911564014
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5697.47524407023,
+        9569.997245433318
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.23475740786628335,
+        -0.09429472254007183
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5619.091368484397,
+        9397.926324228887
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.21599318196873873,
+        0.0895387637737219
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5625.489036345453,
+        9838.952721403677
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.25300018148793546,
+        -0.24468486097899064
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5194.093471017034,
+        9592.142064845213
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.20185982119452225,
+        -0.05646998885165529
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5578.760017494893,
+        9609.014388960228
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.19021494691841634,
+        0.07679281273226121
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5208.509313916084,
+        9807.922380367196
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.15317971654895354,
+        0.21444628695880086
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5309.663774337182,
+        9569.657588281167
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.043233610932044114,
+        0.037136907977495026
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5277.817978515286,
+        9298.000940357297
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.3869497075106213,
+        -0.03671068635593085
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5381.455354857484,
+        9362.026671224652
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.009373199721621884,
+        0.05604157717774299
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5287.50504133316,
+        9360.964438553105
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.2611048287301857,
+        0.07323655232430588
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5361.267612437097,
+        9864.484714823138
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.020436317302814165,
+        -0.008922938179014463
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5649.948024067062,
+        9518.832561524554
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.0726695688038749,
+        -0.020729876409787178
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5276.382017649509,
+        9334.786216553066
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.039702005469562984,
+        0.185944096270867
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5777.17782215388,
+        9523.860812431858
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.03313828250366649,
+        -0.05213231256530171
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5416.05302397513,
+        9914.216903550909
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.11321312135354934,
+        -0.054627837616172174
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5714.809508082379,
+        9861.62220666168
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.06887217903385949,
+        -0.005283825685429088
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5754.947795329781,
+        9528.475340613139
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.38529403571114323,
+        0.21753875375986922
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5615.331863280019,
+        9763.303728588928
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.052133799576392484,
+        0.003416863039564807
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5543.050675188592,
+        9404.145085084994
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.05300038774041188,
+        -0.028461109599160556
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5263.998692857941,
+        9517.554564559117
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.3643584998316848,
+        -0.1292295841030965
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5398.07873039977,
+        9949.860885015742
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.09394886455341854,
+        -0.14155038120085123
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5793.945534560359,
+        9752.536543297001
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.16099336630213545,
+        -0.006739252441343216
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5543.722128161602,
+        9422.133228374207
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.05410387266136956,
+        0.035608149018284296
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5656.699961622988,
+        9575.521576503921
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.039187907311766836,
+        0.0012996687274701363
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5272.2786440842365,
+        9903.599558594391
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.28484562868164953,
+        0.35532427007156914
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5323.335972744406,
+        9683.133212163191
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.22551483703676156,
+        0.10873276848625534
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5127.04284270865,
+        9733.59218954042
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.1890352397614221,
+        -0.023471009560908643
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5661.737933967102,
+        9675.537613252449
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.0802386090093227,
+        0.004288097765628792
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5733.508747201676,
+        9688.739789228974
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.19105268727282762,
+        0.08038764393166639
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5850.980713644237,
+        9677.466018414325
+      ]
+    },
+    {
+      "error_arcsec": [
+        1.074420122624633,
+        0.5117776045670226
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5447.722571958433,
+        9443.702398028663
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.06044341696791207,
+        0.06957116522524118
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5227.478588833472,
+        9801.0152384013
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.07338089174575704,
+        0.24520195037098255
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5284.391147959795,
+        9936.234544294071
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.1571602946278148,
+        -0.11477448929479771
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5823.479947643019,
+        9725.779458520095
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.09042306354159249,
+        0.07417941824213398
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5756.082058215648,
+        9762.148891898652
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.025476662892807374,
+        0.14312469262144342
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5683.117279689541,
+        9629.484657025465
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.31916627390712027,
+        -0.12140021671194137
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5594.648989521916,
+        9636.444136914924
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.8685882968677586,
+        -0.012776634571277085
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5387.3698527006845,
+        9286.186653660914
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.054543086574704636,
+        -0.17901582260986865
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5521.936360593784,
+        9394.257178892238
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.059459829917923604,
+        -0.09417230666201461
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5223.29403988601,
+        9861.22699712164
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.13688062702194959,
+        -0.1417169995742106
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5126.466599572837,
+        9621.282757325383
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.038588819332475065,
+        -0.05081458223494528
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5644.016385742035,
+        9792.822882308985
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.9244529750676216,
+        0.06804589198857243
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5459.142910343609,
+        9264.049895955035
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.24096992297653652,
+        -0.03581647177243226
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5362.18179508931,
+        9488.832770994366
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.1436568305843622,
+        -0.054567998615867364
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5489.168892897491,
+        9904.52172617083
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.17836802591941966,
+        -0.02216492519410167
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5596.319132050858,
+        9300.662870718454
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.2401631180395917,
+        0.049295691570022504
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5131.345212268388,
+        9843.491579348267
+      ]
+    },
+    {
+      "error_arcsec": [
+        -1.4331026924693104,
+        -0.17865097604003702
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5440.2330372804445,
+        9372.66407171136
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.23026345381185814,
+        0.06881169007126296
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5636.316945613619,
+        9409.409093807242
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.06825287028408865,
+        0.08656329459770129
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5585.590325082715,
+        9898.20392542633
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.14266009453957024,
+        -0.05609815865394306
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5724.503664841725,
+        9915.33547219807
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.3552157864006572,
+        -0.28211839428104635
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5216.62477742708,
+        9599.471869669314
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.006678874398086536,
+        -0.04465959325998242
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5634.56439647026,
+        9883.201349907396
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.06927982919742337,
+        0.09114623211810154
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5706.26860486463,
+        9436.765291459866
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.011630993729959682,
+        0.09483219755226098
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5309.516348042635,
+        9550.78216245908
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.05434641638751278,
+        -0.04562838470723552
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5339.27173882404,
+        9825.938831906109
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.00709543070911791,
+        -0.012465374066868871
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5738.22048155932,
+        9606.173208133114
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.4528242093635422,
+        -0.0608260249446132
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5426.871588749693,
+        9504.456223922343
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.0022390499990558306,
+        -0.012769326771085441
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5272.30238330088,
+        9669.821946309148
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.8172242725057878,
+        0.6753030206653321
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5449.213071071402,
+        9473.998417585479
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.05511034306913305,
+        0.13449207999013862
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5637.204829744017,
+        9951.105778015226
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.06474720661072837,
+        0.03010991465347975
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5548.793276954351,
+        9909.051869743624
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.11921750240202154,
+        -0.0005323773247400548
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5757.731451442631,
+        9708.011980525116
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.0566161962699247,
+        -0.14883807236987223
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5745.364990938516,
+        9681.323607545526
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.4424365536607168,
+        -0.09109610617302732
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5381.48725717913,
+        9334.205289527694
+      ]
+    },
+    {
+      "error_arcsec": [
+        1.1325506304596324,
+        0.06388031966602054
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5470.10898929803,
+        9290.545159113657
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.451786126268032,
+        -0.06000718681249933
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5508.694641344928,
+        9921.055991445235
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.0765151185806264,
+        0.024815655753817906
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5671.638199700345,
+        9304.778472677452
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.23189971527004521,
+        -0.07011590043998503
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5181.934017707428,
+        9587.078959110975
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.025597025809328783,
+        -0.1376660810966984
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5236.025158172197,
+        9931.719793212254
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.17396626237153534,
+        -0.05463444124155735
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5631.772593058688,
+        9371.620980931315
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.7425858612181516,
+        0.019978541127271973
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5429.591171341216,
+        9437.991879368978
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.2683692766689427,
+        -0.034853734304915396
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5315.26553085082,
+        9770.112416318272
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.05123756015934958,
+        -0.019684441912497425
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5567.255560403911,
+        9355.778357508168
+      ]
+    },
+    {
+      "error_arcsec": [
+        -0.04522787210710553,
+        -0.16514837309321861
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5295.637501580909,
+        9625.83276085185
+      ]
+    },
+    {
+      "error_arcsec": [
+        0.05409662035090602,
+        0.04567082152142287
+      ],
+      "success": true,
+      "boundary": false,
+      "background_pixel": [
+        5133.217350361331,
+        9661.76394416035
+      ]
+    }
+  ],
+  "median_error_arcsec": [
+    -0.01269313785082396,
+    -0.010184961291955511
+  ],
+  "cov_arcsec2": [
+    [
+      0.11439993900040969,
+      0.013960746478532236
+    ],
+    [
+      0.013960746478532236,
+      0.013615868180517516
+    ]
+  ],
+  "failure_count": 0
+}

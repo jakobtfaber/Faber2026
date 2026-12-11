@@ -1,0 +1,7 @@
+# Freya Localization Working Archive (October 2026)
+
+This directory is a **read-only historical archive** preserving the October 2026 Freya localization notebooks, checks, and review outputs across four sibling scratch snapshots (`freya-direct-astrometry/`, `freya-localization-fix/`, `freya-localization-review/`, and `freya-qualification/`). The archived scripts and notebooks are preserved verbatim as historical provenance and are **not** intended to be re-executed directly from a clean Git checkout.
+
+## Excluded Large / Third-Party Files & Path Layout Notes
+- **Excluded from Git:** Binary FITS images (`local-burst-psf.fits`, `local-burst-image.fits`), >2 MB SVG exports (`posterior-localization.svg`; the rendered `posterior-localization.png` is retained), third-party reference papers/catalogs (`nvss-paper.*`, `rfc_2026c_cat.txt`), and raw execution logs. Consequently, cells or helper scripts referencing `posterior-localization.svg` or the omitted `.fits` files (such as `freya-direct-astrometry/evidence/verify_numerics.py`) require those external inputs to re-execute.
+- **Relative path layout:** Historical provenance verifiers (`freya-direct-astrometry/evidence/make_provenance.py` and `freya-qualification/evidence/verify_artifacts.py`) reference the prior notebook at its original scratch relative path `../revision-20261030/freya_localization_revised.ipynb`. In this consolidated archive, that exact file (matching the expected SHA-256) lives at `freya-localization-fix/freya_localization_revised.ipynb`.

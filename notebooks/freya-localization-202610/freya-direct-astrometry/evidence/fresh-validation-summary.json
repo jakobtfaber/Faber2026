@@ -1,0 +1,163 @@
+[
+  {
+    "source_index": 0,
+    "image": "epoch-ref-0-image.fits",
+    "n": 200,
+    "mean_error_arcsec": [
+      0.019214425791195186,
+      0.014032444550396999
+    ],
+    "cov_arcsec2": [
+      [
+        0.20582043669909256,
+        0.026205602333584432
+      ],
+      [
+        0.026205602333584432,
+        0.05462043121010894
+      ]
+    ],
+    "fraction_inside_working_gaussian_68": 0.865,
+    "fraction_inside_working_gaussian_95": 0.995,
+    "binomial_undercoverage_p_diagnostic": 0.9999649473337512,
+    "failure_count": 0
+  },
+  {
+    "source_index": 1,
+    "image": "epoch-ref-1-image.fits",
+    "n": 200,
+    "mean_error_arcsec": [
+      -0.1174116932348232,
+      -0.0013434218719402325
+    ],
+    "cov_arcsec2": [
+      [
+        0.6214353229678239,
+        0.043485623800911415
+      ],
+      [
+        0.043485623800911415,
+        0.16646260062054719
+      ]
+    ],
+    "fraction_inside_working_gaussian_68": 0.895,
+    "fraction_inside_working_gaussian_95": 0.995,
+    "binomial_undercoverage_p_diagnostic": 0.9999649473337512,
+    "failure_count": 0
+  },
+  {
+    "source_index": 2,
+    "image": "epoch-ref-2-image.fits",
+    "n": 200,
+    "mean_error_arcsec": [
+      -0.02295144517374012,
+      -0.010618551958387646
+    ],
+    "cov_arcsec2": [
+      [
+        0.2359164600580344,
+        0.025350337711106747
+      ],
+      [
+        0.025350337711106747,
+        0.03656663608471744
+      ]
+    ],
+    "fraction_inside_working_gaussian_68": 0.855,
+    "fraction_inside_working_gaussian_95": 0.985,
+    "binomial_undercoverage_p_diagnostic": 0.9976637058099361,
+    "failure_count": 0
+  },
+  {
+    "source_index": 3,
+    "image": "epoch-ref-3-image.fits",
+    "n": 200,
+    "mean_error_arcsec": [
+      0.04525702864425611,
+      0.0003020926976252494
+    ],
+    "cov_arcsec2": [
+      [
+        0.141490376490256,
+        0.011352700781905816
+      ],
+      [
+        0.011352700781905816,
+        0.021030755430285607
+      ]
+    ],
+    "fraction_inside_working_gaussian_68": 0.905,
+    "fraction_inside_working_gaussian_95": 0.98,
+    "binomial_undercoverage_p_diagnostic": 0.9909516236038985,
+    "failure_count": 0
+  },
+  {
+    "source_index": 4,
+    "image": "epoch-ref-4-image.fits",
+    "n": 200,
+    "mean_error_arcsec": [
+      0.10037993000477878,
+      -0.003716361474591748
+    ],
+    "cov_arcsec2": [
+      [
+        1.4863286481441136,
+        0.11289651653628531
+      ],
+      [
+        0.11289651653628531,
+        0.27441810541197803
+      ]
+    ],
+    "fraction_inside_working_gaussian_68": 0.91,
+    "fraction_inside_working_gaussian_95": 0.995,
+    "binomial_undercoverage_p_diagnostic": 0.9999649473337512,
+    "failure_count": 0
+  },
+  {
+    "source_index": 5,
+    "image": "epoch-ref-5-image.fits",
+    "n": 200,
+    "mean_error_arcsec": [
+      0.006963630514102295,
+      0.018674939574576433
+    ],
+    "cov_arcsec2": [
+      [
+        0.14322318996535452,
+        0.0033229798089335384
+      ],
+      [
+        0.0033229798089335384,
+        0.028083579664218056
+      ]
+    ],
+    "fraction_inside_working_gaussian_68": 0.885,
+    "fraction_inside_working_gaussian_95": 0.98,
+    "binomial_undercoverage_p_diagnostic": 0.9909516236038985,
+    "failure_count": 0
+  },
+  {
+    "source_index": 6,
+    "image": "local-burst-image.fits",
+    "n": 200,
+    "mean_error_arcsec": [
+      0.03381685417649241,
+      0.002147206326104576
+    ],
+    "cov_arcsec2": [
+      [
+        0.07105443579163183,
+        0.006974779645983648
+      ],
+      [
+        0.006974779645983648,
+        0.01168428503191461
+      ]
+    ],
+    "fraction_inside_working_gaussian_68": 0.885,
+    "fraction_inside_working_gaussian_95": 0.96,
+    "binomial_undercoverage_p_diagnostic": 0.7866952972152961,
+    "failure_count": 0
+  }
+]

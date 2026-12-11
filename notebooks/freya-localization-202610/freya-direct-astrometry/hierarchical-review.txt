@@ -1,0 +1,33 @@
+Review complete. Version confirmed as `scientific-rigor-2026-10-24-v2`; protocol.md carries the 2026-10-30 model specification and the code implements it. Three of the four data files named in the script are absent from the working directory, and the one present has no RFC rows, so the RFC-substituted run is unverified from here.
+
+**What is correct**
+
+- **Matrix ordering** is consistent throughout. Observations are interleaved as (east, north) per source, the design matrix Z puts east coefficients in the first p columns and north in the last p, Y is raveled in the same order, and the prediction matrix H and all 2x2 block insertions follow that layout.
+- **Marginal likelihood** is right for a flat coefficient prior: log weight minus one half of log det V, log det A, and the profiled chi-square. The Gauss-Legendre weights for the uniform correlation on [-1,1] and the common fraction on [0,1] are correctly normalized, as is the half-t density.
+- **Covariance accounting does not double count.** The base block holds recovery covariance plus quoted catalog variance, clipped up to the Condon floor only along deficient eigendirections. The common term adds catrho times the floor off-diagonally and subtracts the same on-diagonal, so marginal variances are independent of catrho and only the cross-source correlation changes. The matrix remains positive definite for every catrho, and the slogdet assertion guards that. Nothing is added at the target. RFC rows get zero common term and zero clipping because Gc is zeroed, which is what you intended.
+- **Common-frame error is not averaged away.** With the common component partly in the column space of Z, GLS carries it into the intercept covariance. With RFC rows present it becomes partially identified by the ICRF-tied sources, which is physically right.
+- **Posterior predictive, not fitted mean.** The target covariance is H A⁻¹ Hᵀ plus the intrinsic scatter block, so the burst gets its own realization of the extra spatial residual.
+- **Projection and sign.** The gnomonic forward and inverse formulas are correct, the Jacobian finite differences are numerically adequate, east is positive toward increasing RA, and the position angle is east of north. Corrected position equals voltage minus correction, which matches Y defined as voltage minus catalog.
+- **Credible ellipse** is a valid Mahalanobis-depth credible region about the median, with the mass check reported. It is not an HPD region when the draws are heavy-tailed, and the manuscript should say "credible ellipse containing 68/95 percent of the posterior-predictive draws", not "1-sigma error ellipse".
+
+**Actual bugs or inconsistencies**
+
+1. **Burst recovery bias is counted twice.** Source offsets Y keep whatever template bias the estimator has, so the intercept absorbs a common bias and it cancels when subtracted from the burst. The burst injection errors are then added with their raw mean, which subtracts that bias a second time. In the present source file the per-source medians are below 0.07 arcsec, so this is small, but it is a sign-sensitive systematic. Center the burst errors on their mean, or subtract each source's injection mean from Y and keep the burst errors raw. One or the other, not neither.
+2. **Catalog key is absent in the data on disk.** The present source-fits.json has no "catalog" field and all six rows still carry NVSS positions and errors, so this file would silently run as six NVSS sources. The RFC run needs a prefixed data set with "catalog" set to something other than "NVSS" and RFC errors converted from milliarcseconds to arcseconds. I could not verify that file exists.
+3. **Offset sign convention is unverified.** The code assumes offset_arcsec is voltage minus catalog with ra/dec being the catalog position. The fit record only stores pixel dx, dy, so the file does not establish this. If the fitter wrote catalog minus voltage, every correction flips sign. This is the single highest-leverage thing to check.
+
+**Minor points, no change required**
+
+- Sample covariances from the calibration-half injections are used as known. Their estimation uncertainty is not propagated. The extra scatter prior partly absorbs this.
+- Five Gauss-Legendre nodes in correlation is coarse if the likelihood in rho is peaked. The protocol's quadrature-refinement check covers it.
+- With a flat coefficient prior the marginal likelihood is not comparable across constant, north, and plane models. That is fine because the protocol treats them as sensitivity cases, but do not quote Bayes factors from it.
+- The 68 percent "halfwidth" is a symmetrized half-range of asymmetric quantiles. The quantiles themselves are already reported, so quote those.
+
+**Minimal necessary validation**
+
+- Confirm the offset sign by recomputing one source's offset from the fitter's dx, dy and pixel scale against the stored ra/dec.
+- Confirm the RFC input file carries the catalog key and arcsecond units, and that the four RFC rows show zero common term in the assembled covariance.
+- Report the mean of the burst calibration errors alongside the result so the double-counted bias in item 1 is visible, or fix it.
+- The protocol's existing checks remain: prior scales 1 and 10 arcsec, quadrature refinement, synthetic coverage with the actual geometry, and validation-half recoveries.
+
+The conditional planar result with priors stated is quotable once the sign convention and the RFC input file are confirmed, with the ellipse described as a posterior-predictive credible region conditional on a smooth planar field.

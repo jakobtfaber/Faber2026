@@ -1,0 +1,56 @@
+[
+  {
+    "source_index": 0,
+    "catalog": "RFC",
+    "matching_separation_arcsec": 0.3855741743030567,
+    "offset_arcsec": [
+      -0.6627443058565091,
+      1.2926583597332137
+    ]
+  },
+  {
+    "source_index": 1,
+    "catalog": "RFC",
+    "matching_separation_arcsec": 1.3204668305952547,
+    "offset_arcsec": [
+      -0.39078186921825214,
+      0.6583023189434904
+    ]
+  },
+  {
+    "source_index": 2,
+    "catalog": "NVSS",
+    "matching_separation_arcsec": 135.98107241294693,
+    "offset_arcsec": [
+      -0.6845645448909887,
+      0.7914735689983398
+    ]
+  },
+  {
+    "source_index": 3,
+    "catalog": "RFC",
+    "matching_separation_arcsec": 0.38678921082986467,
+    "offset_arcsec": [
+      -0.4012666619311819,
+      1.2019266059350469
+    ]
+  },
+  {
+    "source_index": 4,
+    "catalog": "NVSS",
+    "matching_separation_arcsec": 1159.2843186450948,
+    "offset_arcsec": [
+      -1.4267275514965507,
+      0.5966410971643743
+    ]
+  },
+  {
+    "source_index": 5,
+    "catalog": "RFC",
+    "matching_separation_arcsec": 0.7505721226879701,
+    "offset_arcsec": [
+      -0.26620871300911697,
+      1.2874047567265758
+    ]
+  }
+]

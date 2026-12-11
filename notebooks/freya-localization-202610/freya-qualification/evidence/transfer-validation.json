@@ -1,0 +1,106 @@
+{
+  "status": "diagnostic; no uncertainty coverage inferred",
+  "field_eligible": 1,
+  "voltage_eligible": 0,
+  "eligible_pairs": [],
+  "field_restoration_sensitivity": [
+    {
+      "ra": 83.41416667,
+      "dec": 73.94505556,
+      "east_dirty_minus_restored_arcsec": -1.754675513222523,
+      "north_dirty_minus_restored_arcsec": -0.04068960874305816,
+      "restored_status": "low_snr",
+      "dirty_status": "low_snr"
+    },
+    {
+      "ra": 83.60145833,
+      "dec": 73.52547222,
+      "east_dirty_minus_restored_arcsec": -0.05610012135515302,
+      "north_dirty_minus_restored_arcsec": -0.009510835771687098,
+      "restored_status": "low_snr",
+      "dirty_status": "low_snr"
+    },
+    {
+      "ra": 85.20941667,
+      "dec": 75.32919444,
+      "east_dirty_minus_restored_arcsec": -0.970563975282746,
+      "north_dirty_minus_restored_arcsec": -0.16477564869956662,
+      "restored_status": "low_snr",
+      "dirty_status": "low_snr"
+    },
+    {
+      "ra": 85.38083333,
+      "dec": 73.16433333,
+      "east_dirty_minus_restored_arcsec": 0.12450751639997448,
+      "north_dirty_minus_restored_arcsec": 0.05564425445577892,
+      "restored_status": "low_snr",
+      "dirty_status": "low_snr"
+    },
+    {
+      "ra": 90.2655,
+      "dec": 73.69130556,
+      "east_dirty_minus_restored_arcsec": -0.4854547480334945,
+      "north_dirty_minus_restored_arcsec": -0.04228925899487401,
+      "restored_status": "eligible",
+      "dirty_status": "low_snr"
+    },
+    {
+      "ra": 90.53866667,
+      "dec": 75.06611111,
+      "east_dirty_minus_restored_arcsec": -5.364749431713354,
+      "north_dirty_minus_restored_arcsec": -1.606019109467482,
+      "restored_status": "low_snr",
+      "dirty_status": "low_snr"
+    }
+  ],
+  "voltage_restoration_sensitivity": [
+    {
+      "ra": 83.41416667,
+      "dec": 73.94505556,
+      "east_dirty_minus_restored_arcsec": -0.6718819158817269,
+      "north_dirty_minus_restored_arcsec": -0.3088175115494032,
+      "restored_status": "low_snr",
+      "dirty_status": "low_snr"
+    },
+    {
+      "ra": 83.60145833,
+      "dec": 73.52547222,
+      "east_dirty_minus_restored_arcsec": -0.012936178964831235,
+      "north_dirty_minus_restored_arcsec": 0.1530868282096538,
+      "restored_status": "low_snr",
+      "dirty_status": "low_snr"
+    },
+    {
+      "ra": 85.38083333,
+      "dec": 73.16433333,
+      "east_dirty_minus_restored_arcsec": -0.07967382957893765,
+      "north_dirty_minus_restored_arcsec": 0.3285198623253094,
+      "restored_status": "low_snr",
+      "dirty_status": "low_snr"
+    },
+    {
+      "ra": 90.2655,
+      "dec": 73.69130556,
+      "east_dirty_minus_restored_arcsec": -0.689515926922077,
+      "north_dirty_minus_restored_arcsec": -0.1361967369052205,
+      "restored_status": "low_snr",
+      "dirty_status": "low_snr"
+    },
+    {
+      "ra": 90.3635,
+      "dec": 74.31838889,
+      "east_dirty_minus_restored_arcsec": 0.9642068146522487,
+      "north_dirty_minus_restored_arcsec": 0.10587691943523936,
+      "restored_status": "low_snr",
+      "dirty_status": "low_snr"
+    },
+    {
+      "ra": 90.53866667,
+      "dec": 75.06611111,
+      "east_dirty_minus_restored_arcsec": -0.43228027509750433,
+      "north_dirty_minus_restored_arcsec": -0.27179734003261125,
+      "restored_status": "low_snr",
+      "dirty_status": "low_snr"
+    }
+  ]
+}

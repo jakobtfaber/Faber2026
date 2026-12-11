@@ -1,0 +1,122 @@
+{
+  "status": "Additional exploratory controls; not a local Freya uncertainty fit or calibrated transfer bound",
+  "rows": [
+    {
+      "ra": 88.22083333,
+      "dec": 72.67930556,
+      "both_pass_background_cut": true,
+      "voltage_minus_field_arcsec": [
+        0.11037298735967915,
+        0.33656859508115244
+      ],
+      "field_dirty_minus_restored_arcsec": [
+        -0.04598410208007553,
+        0.05382438328807737
+      ],
+      "voltage_dirty_minus_restored_arcsec": [
+        -0.058078181957934794,
+        0.009941872162543053
+      ]
+    },
+    {
+      "ra": 88.637125,
+      "dec": 71.7635,
+      "both_pass_background_cut": true,
+      "voltage_minus_field_arcsec": [
+        -0.7929353004297285,
+        0.10778684988616694
+      ],
+      "field_dirty_minus_restored_arcsec": [
+        0.059588230992537516,
+        0.014273050255096509
+      ],
+      "voltage_dirty_minus_restored_arcsec": [
+        -0.16919327512406612,
+        -0.06668043667533419
+      ]
+    },
+    {
+      "ra": 91.86170833,
+      "dec": 71.26597222,
+      "both_pass_background_cut": false,
+      "voltage_minus_field_arcsec": [
+        0.687782410256625,
+        0.027821849210407312
+      ],
+      "field_dirty_minus_restored_arcsec": [
+        -0.135217072367934,
+        -0.17145294023661783
+      ],
+      "voltage_dirty_minus_restored_arcsec": [
+        -0.6776589746811857,
+        -0.16261297484913706
+      ]
+    },
+    {
+      "ra": 92.70395833,
+      "dec": 72.81472222,
+      "both_pass_background_cut": false,
+      "voltage_minus_field_arcsec": [
+        -1.2585340503433233,
+        -2.121096653264454
+      ],
+      "field_dirty_minus_restored_arcsec": [
+        -0.0705009018438762,
+        0.13724692900514612
+      ],
+      "voltage_dirty_minus_restored_arcsec": [
+        1.1343876106017163,
+        2.21589981659311
+      ]
+    },
+    {
+      "ra": 93.557125,
+      "dec": 70.73569444,
+      "both_pass_background_cut": false,
+      "voltage_minus_field_arcsec": [
+        -0.6111741295339204,
+        -0.19319743987816607
+      ],
+      "field_dirty_minus_restored_arcsec": [
+        0.1821269993418897,
+        0.0208180468817577
+      ],
+      "voltage_dirty_minus_restored_arcsec": [
+        -0.6112210184635332,
+        -0.02666121871066307
+      ]
+    },
+    {
+      "ra": 93.90108333,
+      "dec": 71.03752778,
+      "both_pass_background_cut": true,
+      "voltage_minus_field_arcsec": [
+        -0.6329058122792365,
+        -0.13672812966777148
+      ],
+      "field_dirty_minus_restored_arcsec": [
+        -0.08957923229909731,
+        -0.0710235242644317
+      ],
+      "voltage_dirty_minus_restored_arcsec": [
+        -0.08609257653651325,
+        0.034064854471581585
+      ]
+    }
+  ],
+  "paired_count": 3,
+  "unweighted_mean_difference_arcsec": [
+    -0.43848937511642855,
+    0.10254243843318263
+  ],
+  "range_difference_arcsec": [
+    [
+      -0.7929353004297285,
+      -0.13672812966777148
+    ],
+    [
+      0.11037298735967915,
+      0.33656859508115244
+    ]
+  ]
+}

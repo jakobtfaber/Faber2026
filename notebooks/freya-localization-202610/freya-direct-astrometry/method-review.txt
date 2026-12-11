@@ -1,0 +1,37 @@
+Both files read. The policy is scientific-rigor-2026-10-24-v2. The protocol file carries no version string, so I can only identify it by content, and you should add one before citing it.
+
+## The predictive formula
+
+The formula is correct, and the two routes agree. With rows of Y following N_q(x_i B, Σ), the reference prior proportional to |Σ|^(-(q+1)/2) gives a posterior predictive for a new row at x0 that is multivariate t with location x0 B̂, degrees of freedom ν − q + 1, and scale matrix (1 + h) S/(ν − q + 1), where h = x0ᵀ(XᵀX)⁻¹x0. The frequentist statement is that the squared prediction residual, normalized by (1 + h)S, times (ν − q + 1)/q follows F(q, ν − q + 1). That is the Hotelling T² prediction region, and it is the same ellipse. So the plane fit needs no prior-sensitivity argument for the regression part.
+
+The consequence of the numbers is the real issue. Two degrees of freedom for the predictive t means infinite variance and very heavy tails, and leverage at the target is large because you extrapolate about two reference half-ranges in declination.
+
+| Model | ν | predictive df | F(2, df) at 95% | rough h at Freya |
+|---|---|---|---|---|
+| Plane, p=3 | 3 | 2 | 19.0 | ~2 to 3 |
+| Constant, p=1 | 5 | 4 | 6.9 | 0.17 |
+
+Taking the 0.4 arcsec scatter as illustrative only, the plane model gives a 95% region with semi-axes of several arcsec, and the constant model gives roughly 2 arcsec. Neither value should be quoted until computed from the actual S and X. The plane model is a defensible conditional route, but six points cannot usefully constrain a gradient under this extrapolation, and the width of the plane interval is the honest statement of that. Report both, with the plane result as the model-conditioned headline because it nests the constant model, and record now, before fitting, that this is the decision rule. A declination-only slope with p=2 is a reasonable third sensitivity case since the extrapolation is almost entirely in declination.
+
+## Assumptions the plane route must test
+
+- **Same geometry and calibration.** Verify by record, not by path, that the gated and full datasets share phase centre, delays, calibration solutions, and coordinate convention. This is the policy item 2 identity check.
+- **Time stationarity of the offset.** References measure the offset averaged over the full integration, while the burst samples one instant. Split the full data in time and refit the references per chunk. The chunk-to-chunk scatter is a floor that the regression cannot see and must be added as a separate term.
+- **Flux independence.** Check reference residuals against flux. A trend would mean the offset includes a template or sidelobe effect that does not transfer to the burst.
+- **Smoothness and residual structure.** Plot residuals against position after the plane fit. Six points cannot detect curvature, so state that curvature beyond the reference footprint is assumed absent.
+- **PSF for the burst.** The gated image has its own PSF and noise. Burst injection tests must be in the gated image with the gated PSF, at the burst flux.
+- **Sub-pixel injection fidelity.** Injection is linear in a dirty image, but interpolating the PSF to sub-pixel shifts can bias recovered positions at the tenth of a pixel level. Generate templates at exact offsets or use an oversampled PSF, and verify with a zero-noise injection.
+
+## Heteroscedasticity, the common floor, and the burst noise
+
+Each reference residual contains three parts: the injection-measured recovery error at that source's flux, the NVSS per-source error from the catalog, and any unmodelled excess such as ionospheric structure. The t formula treats the sum as homoscedastic. The simplest defensible check is to compare the quadrature sum of the known per-source terms with the residual scatter S/ν. If known terms are roughly equal across sources and match the residual scatter, the homoscedastic t is adequate and there is no excess to model. If the residual scatter exceeds them, the excess dominates and the t is still the right tool. Only if the known terms differ by more than about a factor of two across sources do you need the heavier option, which is a hierarchical model with a known per-source covariance plus a shared 2×2 excess covariance, sampled by MCMC and with the prior on the excess stated and varied. Do not weight the regression by catalog errors alone, since that discards the excess and manufactures precision.
+
+The NVSS common-frame term is not reduced by averaging over six sources. It is absorbed into the fitted intercept, so it does not affect the Freya position expressed in the NVSS frame. It only enters once, un-averaged, if you report the position in an absolute frame. Take the published value, record its source, and add it as a single Gaussian draw.
+
+The t predictive already includes one reference-like measurement error for the new point. Adding the full burst recovery error on top is slightly conservative when the burst is noisier than the references, which is the expected case. State that choice. Combine everything by Monte Carlo: draw from the t predictive, add a draw from the empirical burst injection errors, add the time-stationarity floor and the frame term if applicable, and read off 68 and 95 percent regions from the samples. That is the entire implementation, with no tuning parameters.
+
+## Simulation validation
+
+Use the real reference geometry and resample the measured injection errors nonparametrically, which preserves tails. Simulate three truths: constant offset, plane with a gradient sized from plausible ionospheric values at your frequency, and a non-planar field such as a quadratic or travelling-disturbance sinusoid with a few degrees wavelength. For each truth, generate reference offsets as truth plus resampled recovery error plus catalog draw, generate the target as truth plus burst injection error, fit both models, and record coverage at 68 and 95 percent over about ten thousand draws. Expected outcomes: the plane model near nominal under planar truth, the constant model undercovering under gradient truth, and both undercovering under curved truth. The last row is the quantitative content of "model-conditioned," and the report should show it rather than claim unconditional coverage. Also record the power of the Hotelling test on the slope block at N=6, which will be low, to pre-empt any argument that a non-significant slope justifies the constant model.
+
+Two policy points. All reference offsets are already exposed, so every modelling choice here is post hoc and should be dated as such in the protocol, including the headline rule above. And the earlier annular test stays in the record as a failed estimator, not as a superseded one.
