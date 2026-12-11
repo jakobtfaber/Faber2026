@@ -134,6 +134,14 @@ def test_analysis_changes_use_three_routed_lanes() -> None:
     assert jobs["registry-validation"]["if"] == (
         "needs.changes.outputs.lane == 'registry'"
     )
+    registry_commands = _run_commands(jobs["registry-validation"])
+    fetch_idx = next(
+        i for i, cmd in enumerate(registry_commands) if "fetch_provenance_commits.py" in cmd
+    )
+    pytest_idx = next(
+        i for i, cmd in enumerate(registry_commands) if "test_results_registry.py" in cmd
+    )
+    assert fetch_idx < pytest_idx
     for name in (
         "analysis-tests",
         "checkout-inventory-tests",

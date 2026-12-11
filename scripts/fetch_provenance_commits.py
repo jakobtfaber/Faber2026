@@ -22,44 +22,33 @@ def required_commits(registry: dict[str, object]) -> dict[str, tuple[str, ...]]:
 
 
 def main() -> int:
-    repositories = {
-        "analysis": ROOT / "analysis",
-        "manuscript": ROOT,
-    }
-    # Registry provenance refs for "analysis" name commits of the retired
-    # standalone Faber2026-analysis repository. Since the monorepo
-    # consolidation, analysis/ has no repository of its own, so those exact
-    # objects are fetched from the archived original into this repository's
-    # object store instead of from origin.
-    remotes = {
-        "analysis": "https://github.com/jakobtfaber/Faber2026-analysis.git",
-        "manuscript": "origin",
-    }
     registry = tomllib.loads(REGISTRY.read_text())
-    for repository, commits in required_commits(registry).items():
-        missing = [
-            commit
-            for commit in commits
-            if subprocess.run(
-                ["git", "-C", str(repositories[repository]), "cat-file", "-e", commit],
-                check=False,
-                capture_output=True,
-            ).returncode
-        ]
-        if missing:
-            subprocess.run(
-                [
-                    "git",
-                    "-C",
-                    str(repositories[repository]),
-                    "fetch",
-                    "--no-tags",
-                    "--depth=1",
-                    remotes[repository],
-                    *missing,
-                ],
-                check=True,
-            )
+    commits = sorted(
+        {commit for values in required_commits(registry).values() for commit in values}
+    )
+    missing = [
+        commit
+        for commit in commits
+        if subprocess.run(
+            ["git", "-C", str(ROOT), "cat-file", "-e", f"{commit}^{{commit}}"],
+            check=False,
+            capture_output=True,
+        ).returncode
+    ]
+    if missing:
+        subprocess.run(
+            [
+                "git",
+                "-C",
+                str(ROOT),
+                "fetch",
+                "--no-tags",
+                "--depth=1",
+                "origin",
+                *missing,
+            ],
+            check=True,
+        )
     return 0
 
 
