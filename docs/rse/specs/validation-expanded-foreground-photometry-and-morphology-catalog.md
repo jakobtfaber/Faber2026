@@ -1,10 +1,25 @@
-# Validation Complete: Expanded Foreground Photometry, Morphology, and Virial Radius Catalog
+# Validation Failed: Expanded Foreground Photometry, Morphology, and Virial Radius Catalog
 
 > Validated against `docs/rse/specs/expanded_foreground_photometry_and_morphology_catalog.md`,
 > `pipeline/galaxies/foreground/data/expanded_catalog_cross_references.csv`, and
 > `analysis/scripts/build_expanded_foreground_provenance.py` at commit `93b75419` on 2026-07-20.
 
-## Overall Status: ✅ Ready / Verified
+## Overall Status: FAILED — superseded; do not use
+
+[Repair ticket 01](../../../analysis/docs/rse/wayfinder/tickets/expanded-foreground-catalog-repair-01-fail-close-validation.md)
+records why this validation is invalid: wrong Moster input units, an incorrect
+Cluver equation label and missing rest-frame condition, incomplete and
+non-deterministic matches, an invalid Stern interpretation, a wrong morphology
+summary, an absent pinned CSV, and an unversioned Figure 3 input.
+
+This copy is superseded by the
+[failed validation record](../../../analysis/docs/rse/specs/validation-expanded-foreground-photometry-and-morphology-catalog.md)
+under `analysis/`, which lists each error. No passing validation of the expanded
+catalog has replaced it.
+
+## Original findings (2026-07-20), kept as history only
+
+The statements and `PASSED` marks below are the original text. They are not valid.
 
 All catalog cross-references, GSC 2.4.2 ReadMe morphology classifications, mid-IR photometry ($W1, W2$), Cluver+14 Eq. 2 stellar masses, Moster+13 SHMR halo masses, Dutton–Macciò 14 virial radii, and Stern+12 AGN checks have been verified and match canonical pipeline estimators.
 
